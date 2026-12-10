@@ -100,7 +100,7 @@
                 <a href="corporate.html" class="text-brand-gold font-bold transition-colors">Corporate</a>
                 <a href="flipbook.html" class="text-brand-light hover:text-brand-gold transition-colors">Gallery</a>
                 <a href="contact.html" class="text-brand-light hover:text-brand-gold transition-colors">Contact</a>
-                <a href="/baketobaseline/index.html" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
+                <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
                     Free Guide
                 </a>
             </div>
@@ -120,7 +120,7 @@
             <a href="corporate.html" class="block py-2.5 text-brand-gold font-bold">Corporate Events</a>
             <a href="flipbook.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Gallery</a>
             <a href="contact.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Contact</a>
-            <a href="/baketobaseline/index.html" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
+            <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
                 Free Guide
             </a>
         </div>
@@ -318,7 +318,7 @@
                             Share your team size and target timeline. We will send over a custom proposal and confirm date availability within one business day.
                         </p>
 
-                        <form class="space-y-3.5 font-sans text-xs" onsubmit="handleCorporateInquiry(event)">
+                        <form id="corporate-proposal-form" class="space-y-3.5 font-sans text-xs" onsubmit="handleCorporateInquiry(event)">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block font-bold uppercase tracking-wider text-brand-oak text-[10px] mb-1">Your Name *</label>
@@ -367,12 +367,30 @@
                             </div>
 
                             <div class="pt-2">
-                                <button type="submit" class="w-full flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md whitespace-nowrap">
+                                <button type="submit" id="corp-submit-btn" class="w-full flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md whitespace-nowrap">
                                     <span>Submit Proposal Request</span>
                                     <span class="shrink-0">&rarr;</span>
                                 </button>
                             </div>
                         </form>
+
+                        <!-- ON-BRAND CONFIRMATION CARD -->
+                        <div id="corp-success-card" class="hidden text-center py-6 space-y-3.5">
+                            <span class="inline-block bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-brand-gold/40">
+                                ✦ Proposal Request Sent
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-brand-oak">
+                                Thank you, <span id="corp-success-name" class="italic text-brand-gold-dark">Friend</span>!
+                            </h3>
+                            <p class="font-sans text-xs text-brand-dark/80 leading-relaxed">
+                                We have received your proposal request for <strong id="corp-success-company" class="text-brand-oak"></strong> (<span id="corp-success-format"></span>). Dimple will review your team details and send over availability and pricing within one business day.
+                            </p>
+                            <div class="pt-2">
+                                <button type="button" onclick="resetCorporateForm()" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-sm">
+                                    Submit Another Request &rarr;
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mt-4 text-center">
@@ -551,12 +569,53 @@
         function handleCorporateInquiry(event) {
             event.preventDefault();
             const form = event.target;
-            const name = form.name.value;
-            const company = form.company.value;
+            const submitBtn = document.getElementById('corp-submit-btn');
+            const name = form.name.value.trim();
+            const company = form.company.value.trim();
+            const email = form.email.value.trim();
+            const teamSize = form.team_size.value;
             const format = form.format.value;
+            const timing = form.timing.value.trim();
+            const notes = form.notes.value.trim();
 
-            alert('Thank you, ' + name + '! We have received your inquiry for ' + company + ' (' + format + '). A tailored proposal will be sent to your work email shortly.');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.querySelector('span').textContent = 'Sending...';
+            }
+
+            const fullMessage = 'Inquiry Type: [Corporate Proposal] ' + company + ' (' + teamSize + ')' +
+                '\nFormat: ' + format +
+                (timing ? '\nTarget Timing: ' + timing : '') +
+                (notes ? '\nTeam Notes: ' + notes : '');
+
+            const formData = new URLSearchParams();
+            formData.append('entry.1970984314', name + ' (' + company + ')');
+            formData.append('entry.719407846', email);
+            formData.append('entry.1879664664', fullMessage);
+
+            fetch('https://docs.google.com/forms/d/e/1FAIpQLSfYp6vrF3BwghbYRRIUeYa834LJ9KhvYZGAoKr22FDIMPy1ww/formResponse', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            }).finally(() => {
+                document.getElementById('corp-success-name').textContent = name || 'Friend';
+                document.getElementById('corp-success-company').textContent = company;
+                document.getElementById('corp-success-format').textContent = format;
+                form.classList.add('hidden');
+                document.getElementById('corp-success-card').classList.remove('hidden');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('span').textContent = 'Submit Proposal Request';
+                }
+            });
+        }
+
+        function resetCorporateForm() {
+            const form = document.getElementById('corporate-proposal-form');
             form.reset();
+            document.getElementById('corp-success-card').classList.add('hidden');
+            form.classList.remove('hidden');
         }
 
         document.addEventListener('contextmenu', (e) => {
