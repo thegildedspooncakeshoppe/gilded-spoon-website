@@ -93,7 +93,7 @@
                 <a href="corporate.html" class="text-brand-light hover:text-brand-gold transition-colors">Corporate</a>
                 <a href="flipbook.html" class="text-brand-light hover:text-brand-gold transition-colors">Gallery</a>
                 <a href="contact.html" class="text-brand-light hover:text-brand-gold transition-colors">Contact</a>
-                <a href="/baketobaseline/index.html" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
+                <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
                     Free Guide
                 </a>
             </div>
@@ -113,7 +113,7 @@
             <a href="corporate.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Corporate Events</a>
             <a href="flipbook.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Gallery</a>
             <a href="contact.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Contact</a>
-            <a href="/baketobaseline/index.html" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
+            <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
                 Free Guide
             </a>
         </div>
@@ -657,7 +657,7 @@
                     </div>
 
                     <div class="pt-2 flex flex-col sm:flex-row items-center gap-2">
-                        <button type="submit" class="w-full flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-xs sm:text-sm font-bold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md whitespace-nowrap">
+                        <button type="submit" id="shoppe-submit-btn" class="w-full flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-xs sm:text-sm font-bold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md whitespace-nowrap">
                             <span>Submit Request</span>
                             <span class="shrink-0">&rarr;</span>
                         </button>
@@ -666,6 +666,24 @@
                         </button>
                     </div>
                 </form>
+
+                <!-- ON-BRAND CONFIRMATION VIEW -->
+                <div id="shoppe-success-view" class="hidden text-center py-4 space-y-3">
+                    <span class="inline-block bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-brand-gold/40">
+                        ✦ Request Sent
+                    </span>
+                    <h4 class="font-serif text-xl sm:text-2xl font-bold text-brand-oak">
+                        Thank you, <span id="shoppe-success-name" class="italic text-brand-gold-dark">Friend</span>!
+                    </h4>
+                    <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
+                        We have received your custom inquiry for <strong id="shoppe-success-product" class="text-brand-oak"></strong>. Dimple will review your note and reach out shortly.
+                    </p>
+                    <div class="pt-2">
+                        <button type="button" onclick="closeShoppeModal()" class="bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-sm">
+                            Return to Shoppe &rarr;
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -765,18 +783,52 @@
                 shoppeModal.classList.remove('opacity-100');
                 shoppeModal.classList.add('opacity-0', 'pointer-events-none');
                 document.body.style.overflow = 'auto';
-                document.getElementById('shoppe-form').reset();
+                const form = document.getElementById('shoppe-form');
+                const successView = document.getElementById('shoppe-success-view');
+                if (form) {
+                    form.reset();
+                    form.classList.remove('hidden');
+                }
+                if (successView) successView.classList.add('hidden');
             }
         }
 
         function handleShoppeInquiry(event) {
             event.preventDefault();
             const form = event.target;
-            const name = form.name.value;
-            const product = form.product_type.value;
+            const submitBtn = document.getElementById('shoppe-submit-btn');
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const phone = form.phone.value.trim();
+            const product = form.product_type.value.trim();
+            const details = form.details.value.trim();
 
-            alert('Thank you, ' + name + '! We have received your inquiry for ' + product + '. We will reach out to you shortly.');
-            closeShoppeModal();
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.querySelector('span').textContent = 'Sending...';
+            }
+
+            const fullMessage = 'Inquiry Type: [Shoppe Inquiry] ' + product + '\nPhone: ' + phone + (details ? '\nOrder / Date Notes: ' + details : '');
+            const formData = new URLSearchParams();
+            formData.append('entry.1970984314', name);
+            formData.append('entry.719407846', email);
+            formData.append('entry.1879664664', fullMessage);
+
+            fetch('https://docs.google.com/forms/d/e/1FAIpQLSfYp6vrF3BwghbYRRIUeYa834LJ9KhvYZGAoKr22FDIMPy1ww/formResponse', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            }).finally(() => {
+                document.getElementById('shoppe-success-name').textContent = name || 'Friend';
+                document.getElementById('shoppe-success-product').textContent = product;
+                form.classList.add('hidden');
+                document.getElementById('shoppe-success-view').classList.remove('hidden');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('span').textContent = 'Submit Request';
+                }
+            });
         }
 
         if (shoppeModal) {
