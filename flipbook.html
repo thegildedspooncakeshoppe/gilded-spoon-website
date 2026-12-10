@@ -103,7 +103,7 @@
 </head>
 <body class="font-sans bg-brand-light text-brand-dark antialiased bg-texture select-none">
 
-   <!-- STANDARDIZED NAVIGATION (FOR SHOPPE.HTML) -->
+   <!-- STANDARDIZED NAVIGATION (GALLERY ACTIVE) -->
     <nav class="sticky top-0 bg-brand-oak/95 backdrop-blur-lg shadow-md z-50 border-b border-brand-gold/10">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
             
@@ -160,7 +160,7 @@
             <span class="text-brand-gold-dark font-caveat text-2xl md:text-3xl block mb-2">Celebration Cakes &amp; Keepsakes</span>
             <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-oak leading-tight tracking-normal mb-3">The Studio Gallery</h1>
             <p class="font-serif italic text-base md:text-lg text-brand-dark leading-relaxed max-w-2xl mx-auto">
-                A visual collection of handcrafted celebration cakes, community volunteer bakes, and tactile pieces, documented through our 5-Layer Sensory Framework.
+                A visual collection of handcrafted celebration cakes, community volunteer bakes, and tactile pieces, documented through our 5-Layer Framework.
             </p>
         </div>
     </header>
@@ -241,23 +241,23 @@
                         <!-- 5 Layers Structured List -->
                         <div class="space-y-3.5 text-xs sm:text-sm font-sans text-brand-light/95 leading-relaxed bg-brand-oak p-5 sm:p-6 rounded-2xl border border-brand-gold/30 shadow-inner">
                             <div>
-                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 1: The Invitation (The Signal)</strong>
+                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 1: The Invitation (Color &amp; Mood)</strong>
                                 <span id="layer-1" class="text-brand-sand/95"></span>
                             </div>
                             <div>
-                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 2: The Memory (Shape &amp; Movement)</strong>
+                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 2: The Memory (Shape &amp; Rhythm)</strong>
                                 <span id="layer-2" class="text-brand-sand/95"></span>
                             </div>
                             <div>
-                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 3: The Anchor (The Texture)</strong>
+                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 3: The Anchor (Touch &amp; Texture)</strong>
                                 <span id="layer-3" class="text-brand-sand/95"></span>
                             </div>
                             <div>
-                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 4: The Strategy (The Placement)</strong>
+                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 4: The Strategy (Placement &amp; Space)</strong>
                                 <span id="layer-4" class="text-brand-sand/95"></span>
                             </div>
                             <div>
-                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 5: The Magic (The Shift)</strong>
+                                <strong class="text-brand-gold block text-[11px] sm:text-xs tracking-wider uppercase font-bold mb-0.5">Layer 5: The Magic (The Shift &amp; Ritual)</strong>
                                 <span id="layer-5" class="text-brand-sand/95"></span>
                             </div>
                         </div>
@@ -913,6 +913,7 @@
             const activeView = views[currentViewIndex] || views[0];
             
             lightboxImg.src = activeView.src;
+            lightboxImg.alt = data.title + " - " + activeView.label;
             
             const viewsBar = document.getElementById('lightbox-views-bar');
             if (!viewsBar) return;
