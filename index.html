@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -32,8 +32,8 @@
                         'brand-cream': '#FAF7F2'      /* Warm Antique Card Cream */
                     },
                     fontFamily: {
-                        'serif': ['"Fraunces"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
                         'caveat': ['"Caveat"', 'cursive'],
                         'badge': ['"Plus Jakarta Sans"', 'sans-serif']
                     }
@@ -43,6 +43,23 @@
     </script>
     <style>
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 35% 45%, rgba(248, 243, 234, 0.72) 0%, rgba(244, 239, 230, 0.32) 62%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .bg-botanical-dark {
+            background-color: #1F281E;
+            background-image: radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+                              radial-gradient(circle at 82% 78%, rgba(193, 119, 103, 0.09) 0%, transparent 48%),
+                              linear-gradient(160deg, #1D251C 0%, #2A3428 55%, #1E271D 100%);
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.28), inset 0 0 0 5px rgba(250, 247, 242, 0.6), inset 0 0 0 6px rgba(212, 175, 55, 0.16);
+        }
 
         /* Comprehensive Image Protection */
         img {
@@ -113,23 +130,23 @@
     </nav>
 
     <!-- HERO SECTION -->
-    <header class="relative overflow-hidden bg-brand-oak pt-14 pb-16 md:pt-20 md:pb-24 border-b border-brand-gold/10">
+    <header class="relative overflow-hidden bg-botanical-parchment pt-14 pb-16 md:pt-20 md:pb-24 border-b border-brand-gold/25">
         <div class="max-w-6xl mx-auto px-6 relative z-10">
             <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <div class="text-left">
-                    <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold block mb-2.5 leading-snug">Tactile Cake Art and Low-Stress Making</span>
-                    <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-sand mb-4 leading-tight">
-                        Rest your mind. <br><span class="italic text-brand-gold">Work with your hands.</span>
+                    <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2.5 leading-snug">Tactile Cake Art and Low-Stress Making</span>
+                    <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-oak font-bold mb-4 leading-tight">
+                        Rest your mind. <br><span class="italic text-brand-gold-dark">Work with your hands.</span>
                     </h1>
-                    <p class="font-serif italic text-sm md:text-base text-brand-light/80 mb-8 max-w-xl leading-relaxed">
+                    <p class="font-serif italic text-base md:text-lg text-brand-dark mb-8 max-w-xl leading-relaxed">
                         Welcome to The Gilded Spoon Shoppe, an atelier in McKinney, Texas. Founded by a former nurse, we bring together cake decorating techniques and textured art to give you a quiet place to slow down, work with your hands, and create without the pressure to be perfect.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 text-[11px] tracking-widest font-bold uppercase">
-                        <a href="workshop.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak py-3.5 px-8 rounded-full hover:bg-brand-gold-hover transition-all shadow-md text-center whitespace-nowrap">
+                        <a href="workshop.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand py-3.5 px-8 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md text-center whitespace-nowrap">
                             <span>Book a Workshop Seat</span>
                             <span class="shrink-0">&rarr;</span>
                         </a>
-                        <a href="shoppe.html" class="inline-flex items-center justify-center gap-1.5 border-2 border-brand-light/30 text-brand-light py-3.5 px-8 rounded-full hover:bg-white hover:text-brand-oak transition-all text-center whitespace-nowrap">
+                        <a href="shoppe.html" class="inline-flex items-center justify-center gap-1.5 border-2 border-brand-oak/75 bg-white/80 text-brand-oak py-3.5 px-8 rounded-full hover:bg-brand-oak hover:text-brand-sand transition-all text-center whitespace-nowrap">
                             <span>Shop Studio Kits &amp; Goods</span>
                             <span class="shrink-0">&rarr;</span>
                         </a>
@@ -152,6 +169,7 @@
                 </div>
             </div>
         </div>
+
     </header>
 
     <!-- 1. ARTISTIC PHILOSOPHY: ACROSS ALL MEDIUMS (HOMAGE TO PASTRY CHEFS & BAKERS) -->
@@ -212,6 +230,13 @@
     <section id="pathways" class="py-14 md:py-16 bg-brand-light border-b border-brand-gold/20">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="flex items-center justify-center gap-3 mb-2 text-brand-gold/75" aria-hidden="true">
+                    <span class="h-[1px] w-12 bg-brand-gold/40"></span>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                    <span class="text-[10px] text-brand-gold-dark">✦</span>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
+                    <span class="h-[1px] w-12 bg-brand-gold/40"></span>
+                </div>
                 <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">
                     Our Two Offerings
                 </span>
@@ -224,11 +249,11 @@
             <div class="grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
                 
                 <!-- PATHWAY 1: THE SHOPPE -->
-                <div class="bg-white rounded-3xl p-6 md:p-8 border border-brand-gold/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                <div class="relative bg-brand-cream storybook-frame rounded-3xl p-6 md:p-8 border border-brand-gold/35 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
                     <div>
                         <div class="flex justify-between items-center mb-3">
                             <span class="inline-block bg-brand-gold/20 text-brand-gold-dark font-badge font-bold uppercase tracking-wider text-[10px] px-3 py-1 rounded-full border border-brand-gold/40">Home Editions &bull; Tactile Goods</span>
-                            <span class="font-serif text-xs font-bold text-brand-oak">From $22</span>
+                            <span class="font-sans text-sm sm:text-base font-extrabold text-brand-oak bg-brand-gold/25 border border-brand-gold/50 px-3 py-0.5 rounded-full">From $22</span>
                         </div>
                         <h3 class="font-serif text-xl md:text-2xl font-bold text-brand-oak mb-2">The Handcrafted Shoppe</h3>
                         <p class="text-brand-dark/80 text-xs sm:text-sm leading-relaxed mb-5">
@@ -236,7 +261,7 @@
                         </p>
                         <ul class="text-[11px] sm:text-xs text-brand-dark/80 space-y-2.5 font-sans mb-6">
                             <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>Deconstructed Recipes: Journal &amp; Staging System ($48):</strong> Bound step-by-step recipe journal, tear-away prep &amp; staging pad, and Cook-to-Calm sticker pack. (Standalone journal and refill packs also available).</span></li>
-                            <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>The Keepsake Cake Kit ($68):</strong> Permanent 3D sculpted cake kit with palette knives, pigments, botanicals, and sculpting paste. Ships nationwide.</span></li>
+                            <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>The Keepsake Cake Kit ($68):</strong> Permanent 3D sculpted cake kit with palette knives, sculpting paste, pigments, mixed-media florals (paper, plaster, foam &amp; dried), and textural toppings &amp; sparkle accents. Ships nationwide.</span></li>
                             <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>Bake to Baseline Journal ($40):</strong> Lay-flat spiral-bound book for color and sensory reflections with zero baking required.</span></li>
                         </ul>
                     </div>
@@ -249,11 +274,11 @@
                 </div>
 
                <!-- PATHWAY 2: THE WORKSHOPS -->
-                <div class="bg-brand-oak text-brand-light rounded-3xl p-6 md:p-8 border border-brand-gold/30 shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow">
+                <div class="relative bg-botanical-dark text-brand-light rounded-3xl p-6 md:p-8 border border-brand-gold/40 shadow-md flex flex-col justify-between hover:shadow-lg transition-all">
                     <div>
                         <div class="flex justify-between items-center mb-3">
                             <span class="inline-block bg-brand-dark/40 text-brand-sand font-badge font-bold uppercase tracking-wider text-[10px] px-3 py-1 rounded-full border border-brand-gold/30">Live In-Person Gatherings</span>
-                            <span class="font-serif text-xs font-bold text-brand-sand">Seats from $85</span>
+                            <span class="font-sans text-sm sm:text-base font-extrabold text-brand-oak bg-brand-gold px-3 py-0.5 rounded-full shadow-xs">Seats from $85</span>
                         </div>
                         <h3 class="font-serif text-xl md:text-2xl font-bold text-brand-sand mb-2">Hands-On Workshops</h3>
                         <p class="text-brand-light/85 text-xs sm:text-sm leading-relaxed mb-5">
@@ -319,8 +344,17 @@
         </div>
     </section>
 
+    <!-- PANORAMIC STORYBOOK CHASE BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
+        </div>
+    </div>
+
     <!-- 4. FREE CHEAT SHEET BANNER -->
-    <section class="py-10 bg-brand-gold text-brand-oak text-center px-4 relative overflow-hidden border-t border-brand-oak/10">
+    <section class="py-12 bg-brand-cream text-brand-oak text-center px-4 relative overflow-hidden border-t-2 border-brand-gold/40 shadow-inner">
         <div class="max-w-3xl mx-auto relative z-10">
             <span class="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-oak uppercase block mb-1">Free 1-Page Kitchen Anchor</span>
             <h2 class="font-serif text-xl md:text-2xl font-bold mb-1.5 text-brand-oak">Low-stress baking rituals. Zero pressure.</h2>
@@ -330,8 +364,8 @@
             </p>
             
             <form action="https://docs.google.com/forms/d/e/1FAIpQLSeNhynT2TEUkIBl_H35WhOKU7luGxfFWM2V-Hy9dOH2XJkxZg/formResponse" method="POST" target="_blank" class="flex flex-col md:flex-row gap-2.5 justify-center items-center">
-                <input type="text" name="entry.495745563" placeholder="First name" required class="px-4 py-2.5 rounded-full bg-white text-brand-dark focus:outline-none shadow-inner w-full md:w-[180px] text-xs">
-                <input type="email" name="entry.1413430073" placeholder="Your best email address" required class="px-4 py-2.5 rounded-full bg-white text-brand-dark focus:outline-none shadow-inner w-full md:w-[260px] text-xs">
+                <input type="text" name="entry.495745563" placeholder="First name" required class="px-4 py-2.5 rounded-full bg-brand-light border border-brand-gold/45 text-brand-dark focus:outline-none focus:border-brand-gold shadow-xs w-full md:w-[180px] text-xs">
+                <input type="email" name="entry.1413430073" placeholder="Your best email address" required class="px-4 py-2.5 rounded-full bg-brand-light border border-brand-gold/45 text-brand-dark focus:outline-none focus:border-brand-gold shadow-xs w-full md:w-[260px] text-xs">
                 <button type="submit" class="bg-brand-oak text-brand-light font-sans font-bold py-2.5 px-6 rounded-full hover:bg-brand-dark transition-all shadow-md uppercase tracking-widest text-[10px] w-full md:w-auto whitespace-nowrap">
                     Get Free Cheat Sheet
                 </button>
