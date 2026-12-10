@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -32,8 +32,8 @@
                         'brand-cream': '#FAF7F2'      /* Warm Antique Card Cream */
                     },
                     fontFamily: {
-                        'serif': ['"Fraunces"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
                         'caveat': ['"Caveat"', 'cursive']
                     }
                 }
@@ -42,6 +42,23 @@
     </script>
     <style>
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 50% 42%, rgba(248, 243, 234, 0.78) 0%, rgba(244, 239, 230, 0.35) 65%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .bg-botanical-dark {
+            background-color: #1F281E;
+            background-image: radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+                              radial-gradient(circle at 82% 78%, rgba(193, 119, 103, 0.09) 0%, transparent 48%),
+                              linear-gradient(160deg, #1D251C 0%, #2A3428 55%, #1E271D 100%);
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 0 5px rgba(250, 247, 242, 0.55), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+        }
 
         img {
             -webkit-user-select: none;
@@ -109,11 +126,11 @@
     </nav>
 
     <!-- HEADER -->
-    <header class="text-center py-16 md:py-20 px-6 bg-brand-oak border-b border-brand-gold/10 relative overflow-hidden">
+    <header class="text-center py-16 md:py-20 px-6 bg-botanical-parchment border-b border-brand-gold/25 relative overflow-hidden">
         <div class="max-w-4xl mx-auto px-6 relative z-10">
-            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold block mb-2 leading-snug">Interviews &amp; Publications</span>
-            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-sand leading-tight tracking-normal mb-4">Press &amp; Media</h1>
-            <p class="font-serif italic text-base md:text-lg text-brand-light/80 leading-relaxed max-w-2xl mx-auto">
+            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2 leading-snug">Interviews &amp; Publications</span>
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-oak leading-tight tracking-normal mb-4">Press &amp; Media</h1>
+            <p class="font-serif italic text-base md:text-lg text-brand-dark leading-relaxed max-w-2xl mx-auto">
                 Essays, interviews, and media inquiries exploring tactile art, nursing, and low-pressure making.
             </p>
         </div>
@@ -123,7 +140,7 @@
         <div class="max-w-5xl mx-auto px-6">
 
             <!-- BOLD JOURNEY FEATURE -->
-            <div class="bg-white rounded-3xl border border-brand-gold/30 p-8 md:p-12 shadow-sm mb-12 flex flex-col md:flex-row gap-8 items-center relative overflow-hidden">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-8 md:p-12 shadow-sm mb-12 flex flex-col md:flex-row gap-8 items-center relative overflow-hidden">
                 <div class="absolute top-0 right-0 bg-brand-gold/15 text-brand-gold-dark border-l border-b border-brand-gold/30 font-sans text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-bl-xl shadow-xs z-10">
                     Published Feature
                 </div>
@@ -149,7 +166,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
 
                 <!-- BAKE TO BASELINE SUBSTACK -->
-                <div class="bg-white rounded-3xl border border-brand-gold/20 p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative">
+                <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/25 p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative">
                     <div>
                         <div class="flex justify-between items-center mb-3">
                             <span class="bg-brand-gold/15 text-brand-gold-dark border border-brand-gold/30 font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -181,7 +198,7 @@
                 </div>
 
                 <!-- SPEAKING, PODCASTS & MEDIA INQUIRIES -->
-                <div class="bg-brand-oak text-brand-light rounded-3xl border border-brand-gold/30 p-8 shadow-md flex flex-col justify-between relative overflow-hidden">
+                <div class="bg-botanical-dark text-brand-light rounded-3xl border border-brand-gold/30 p-8 shadow-md flex flex-col justify-between relative overflow-hidden">
                     <div>
                         <div class="flex justify-between items-center mb-3">
                             <span class="bg-brand-gold text-brand-oak font-sans text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs border border-brand-gold/40">
@@ -214,6 +231,15 @@
         </div>
     </main>
     
+    <!-- PANORAMIC STORYBOOK CHASE FOOTER BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
+        </div>
+    </div>
+
     <!-- STANDARDIZED FOOTER -->
     <footer class="bg-brand-dark text-brand-gray border-t border-brand-gold/20 font-sans text-xs">
         <div class="max-w-2xl mx-auto px-6 py-6">
