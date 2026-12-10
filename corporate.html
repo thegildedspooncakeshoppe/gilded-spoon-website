@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -31,8 +31,8 @@
                         'brand-cream': '#FAF7F2'
                     },
                     fontFamily: {
-                        'serif': ['"Fraunces"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
                         'caveat': ['"Caveat"', 'cursive'],
                         'badge': ['"Plus Jakarta Sans"', 'sans-serif']
                     }
@@ -42,6 +42,23 @@
     </script>
     <style>
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 50% 42%, rgba(248, 243, 234, 0.78) 0%, rgba(244, 239, 230, 0.35) 65%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .bg-botanical-dark {
+            background-color: #1F281E;
+            background-image: radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+                              radial-gradient(circle at 82% 78%, rgba(193, 119, 103, 0.09) 0%, transparent 48%),
+                              linear-gradient(160deg, #1D251C 0%, #2A3428 55%, #1E271D 100%);
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 0 5px rgba(250, 247, 242, 0.55), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+        }
 
         img {
             -webkit-user-select: none;
@@ -110,29 +127,29 @@
     </nav>
 
     <!-- EXECUTIVE HERO -->
-    <header class="text-center py-14 md:py-20 px-6 bg-brand-oak border-b border-brand-gold/10 relative overflow-hidden">
+    <header class="text-center py-14 md:py-20 px-6 bg-botanical-parchment border-b border-brand-gold/25 relative overflow-hidden">
         <div class="max-w-4xl mx-auto relative z-10">
-            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold block mb-2 leading-snug">
+            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2 leading-snug">
                 Corporate Team Workshops &amp; Events
             </span>
             
-            <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-sand leading-tight tracking-normal mb-4">
+            <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-oak leading-tight tracking-normal mb-4">
                 Designing Resilience
-                <span class="block text-2xl sm:text-3xl lg:text-4xl font-normal text-brand-gold mt-2 font-serif italic">
+                <span class="block text-2xl sm:text-3xl lg:text-4xl font-normal text-brand-gold-dark mt-2 font-serif italic">
                     A 2-Hour Hands-On Team Reset
                 </span>
             </h1>
             
-            <p class="font-serif italic text-base md:text-lg text-brand-light/85 leading-relaxed max-w-2xl mx-auto mb-7">
+            <p class="font-serif italic text-base md:text-lg text-brand-dark leading-relaxed max-w-2xl mx-auto mb-7">
                 Most projects do not fail from bad planning or poor software. They fail because teams get stressed, burnt out, and talk past each other. Led by a 20-year nurse and sensory artist, we give your people a calm, screen-free reset where working with their hands eases tension naturally.
             </p>
             
             <div class="flex flex-col sm:flex-row justify-center gap-4 text-[11px] font-sans font-bold uppercase tracking-wider">
-                <a href="#booking-block" class="inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak py-3.5 px-8 rounded-full hover:bg-brand-sand transition-all shadow-md text-center whitespace-nowrap">
+                <a href="#booking-block" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand py-3.5 px-8 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md text-center whitespace-nowrap">
                     <span>View Package &amp; Inquire</span>
                     <span class="shrink-0">&rarr;</span>
                 </a>
-                <a href="#side-by-side-overview" class="inline-flex items-center justify-center gap-1.5 border border-brand-gold/40 text-brand-sand py-3.5 px-8 rounded-full hover:bg-brand-card transition-all text-center whitespace-nowrap">
+                <a href="#side-by-side-overview" class="inline-flex items-center justify-center gap-1.5 border-2 border-brand-oak/75 bg-white/80 text-brand-oak py-3.5 px-8 rounded-full hover:bg-brand-oak hover:text-brand-sand transition-all text-center whitespace-nowrap">
                     <span>How It Works</span>
                     <span class="shrink-0">&rarr;</span>
                 </a>
@@ -147,7 +164,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
                 
                 <!-- LEFT COLUMN: WHY TRADITIONAL TEAM BUILDING MISSES THE MARK -->
-                <div class="bg-brand-cream rounded-3xl border border-brand-gold/30 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
                     <div>
                         <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">The Reality Check</span>
                         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-oak mb-3">Why Traditional Team Building Misses the Mark</h2>
@@ -187,7 +204,7 @@
                 </div>
 
                 <!-- RIGHT COLUMN: WHAT TEAMS ACTUALLY DO (THE RESET) -->
-                <div class="bg-brand-oak text-brand-light rounded-3xl border border-brand-gold/30 p-6 sm:p-8 flex flex-col justify-between shadow-md">
+                <div class="bg-botanical-dark text-brand-light rounded-3xl border border-brand-gold/30 p-6 sm:p-8 flex flex-col justify-between shadow-md">
                     <div>
                         <span class="font-caveat text-2xl sm:text-3xl text-brand-gold block mb-1.5 leading-snug">The Practical Antidote</span>
                         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-sand mb-3">
@@ -197,7 +214,7 @@
                             </span>
                         </h2>
                         <p class="text-xs sm:text-sm text-brand-light/85 font-sans leading-relaxed mb-6">
-                            Your team puts down keyboards and spreadsheets for two focused hours. Using artist palette knives, textured sculpting paste, and 3D display blocks, each person sculpts their own permanent keepsake cake art.
+                            Your team puts down keyboards and spreadsheets for two focused hours. Using artist palette knives, textured sculpting paste, mixed-media florals (paper, plaster, foam &amp; dried), and sparkle toppings on 3D cake forms, each person sculpts their own permanent keepsake cake art.
                         </p>
 
                         <div class="space-y-4 text-xs font-sans text-brand-sand/90">
@@ -370,7 +387,7 @@
 
         <!-- SECTION 3: THE 2-HOUR WORKSHOP FLOW -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="bg-brand-cream rounded-3xl border border-brand-gold/30 p-6 sm:p-10 shadow-sm">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-6 sm:p-10 shadow-sm">
                 
                 <div class="text-center max-w-xl mx-auto mb-8">
                     <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">Tight, Respectful Timing</span>
@@ -428,7 +445,7 @@
 
         <!-- SECTION 4: FREQUENTLY ASKED QUESTIONS -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="bg-brand-cream rounded-3xl border border-brand-gold/30 p-6 sm:p-10 shadow-sm">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-6 sm:p-10 shadow-sm">
                 
                 <div class="text-center mb-8">
                     <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">Clear Answers</span>
@@ -471,6 +488,15 @@
         </section>
 
     </main>
+
+    <!-- PANORAMIC STORYBOOK CHASE FOOTER BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
+        </div>
+    </div>
 
     <!-- STANDARDIZED FOOTER -->
     <footer class="bg-brand-dark text-brand-gray border-t border-brand-gold/20 font-sans text-xs">
