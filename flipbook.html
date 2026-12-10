@@ -128,9 +128,9 @@
                 <a href="corporate.html" class="text-brand-light hover:text-brand-gold transition-colors">Corporate</a>
                 <a href="flipbook.html" class="text-brand-gold font-bold transition-colors">Gallery</a>
                 <a href="contact.html" class="text-brand-light hover:text-brand-gold transition-colors">Contact</a>
-                <a href="/baketobaseline/index.html" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
+                <button type="button" onclick="openCheatSheetPopup()" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm uppercase tracking-widest text-xs cursor-pointer">
                     Free Guide
-                </a>
+                </button>
             </div>
 
             <!-- Mobile Hamburger Button -->
@@ -148,9 +148,9 @@
             <a href="corporate.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Corporate Events</a>
             <a href="flipbook.html" class="block py-2.5 text-brand-gold font-bold">Gallery</a>
             <a href="contact.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Contact</a>
-            <a href="/baketobaseline/index.html" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
+            <button type="button" onclick="if(mobileMenu) mobileMenu.classList.add('hidden'); openCheatSheetPopup();" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2 uppercase tracking-widest text-xs cursor-pointer">
                 Free Guide
-            </a>
+            </button>
         </div>
     </nav>
 
@@ -329,6 +329,70 @@
     </footer>
 
     <!-- PORTFOLIO DATA & SCRIPT -->
+    <!-- FLOATING WELCOME POP-UP MODAL: FREE 1-PAGE KITCHEN ANCHOR -->
+    <div id="cheat-sheet-popup" class="fixed inset-0 bg-brand-oak/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="cheat-sheet-modal-title">
+        <div class="relative bg-brand-cream storybook-frame rounded-3xl border-2 border-brand-gold/50 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center transform scale-95 transition-transform duration-300" id="cheat-sheet-popup-card">
+            <!-- Close Button -->
+            <button type="button" onclick="closeCheatSheetPopup()" class="absolute top-3.5 right-4 text-brand-dark/45 hover:text-brand-oak text-2xl font-bold leading-none focus:outline-none transition-colors" aria-label="Close pop-up">
+                &times;
+            </button>
+
+            <!-- Subtle Vintage Key Flourish -->
+            <div class="flex items-center justify-center gap-2 mb-2 text-brand-gold/80" aria-hidden="true">
+                <span class="h-[1px] w-8 bg-brand-gold/40"></span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                <span class="h-[1px] w-8 bg-brand-gold/40"></span>
+            </div>
+
+            <!-- STEP 1: FORM VIEW -->
+            <div id="cheat-sheet-form-view">
+                <span class="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-gold-dark uppercase block mb-1">Free 1-Page Kitchen Anchor</span>
+                <h2 id="cheat-sheet-modal-title" class="font-serif text-2xl sm:text-3xl font-bold mb-2 text-brand-oak leading-tight">
+                    Low-stress baking rituals. Zero pressure.
+                </h2>
+
+                <p class="mb-5 text-xs sm:text-sm text-brand-dark/80 font-sans leading-relaxed">
+                    Download your free 1-page Bake to Baseline Cheat Sheet for calm, low-friction baking strategies.
+                </p>
+
+                <form id="cheat-sheet-form" onsubmit="submitCheatSheetSilently(event)" class="space-y-3 text-left">
+                    <div>
+                        <input type="text" id="cs-first-name" name="entry.495745563" placeholder="First name" required class="w-full px-4 py-2.5 rounded-full bg-brand-light border border-brand-gold/45 text-brand-dark focus:outline-none focus:border-brand-gold shadow-xs text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <input type="email" id="cs-email" name="entry.1413430073" placeholder="Your best email address" required class="w-full px-4 py-2.5 rounded-full bg-brand-light border border-brand-gold/45 text-brand-dark focus:outline-none focus:border-brand-gold shadow-xs text-xs sm:text-sm">
+                    </div>
+                    <button type="submit" id="cs-submit-btn" class="w-full bg-brand-oak text-brand-sand font-sans font-bold py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md uppercase tracking-widest text-[11px] whitespace-nowrap">
+                        Get Free Cheat Sheet &rarr;
+                    </button>
+                </form>
+
+                <button type="button" onclick="closeCheatSheetPopup()" class="mt-3.5 text-[11px] font-serif italic text-brand-dark/55 hover:text-brand-oak underline transition-colors">
+                    No thanks, I&rsquo;ll just browse the atelier
+                </button>
+                <p class="mt-2 text-[9px] text-brand-dark/50 font-sans">We respect your peace. No spam, just quiet creative inspiration.</p>
+            </div>
+
+            <!-- STEP 2: IN-PLACE ATELIER CONFIRMATION VIEW (NO GOOGLE FORMS POPUP!) -->
+            <div id="cheat-sheet-success-view" class="hidden py-2">
+                <span class="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-gold-dark uppercase block mb-1">You&rsquo;re In &bull; Kitchen Anchor Ready</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2 text-brand-oak leading-tight">
+                    Your Cheat Sheet is Ready, <span id="cs-greeting-name" class="italic text-brand-gold-dark">Friend</span>!
+                </h2>
+                <p class="mb-5 text-xs sm:text-sm text-brand-dark/80 font-sans leading-relaxed">
+                    Thank you for joining our quiet corner of the kitchen. Tap below to open your 1-page Bake to Baseline Cheat Sheet right away:
+                </p>
+                <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans font-bold py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md uppercase tracking-widest text-[11px] whitespace-nowrap mb-3">
+                    <span>Open Your Free 1-Page Guide</span>
+                    <span class="shrink-0">&rarr;</span>
+                </a>
+                <button type="button" onclick="closeCheatSheetPopup()" class="block mx-auto text-[11px] font-serif italic text-brand-dark/55 hover:text-brand-oak underline transition-colors">
+                    Return to the atelier
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const hamburgerButton = document.getElementById('hamburger-button');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -991,6 +1055,80 @@
         });
 
         renderGallery();
+
+        // Free 1-Page Kitchen Anchor Pop-Up (triggered on-demand from Free Guide nav button)
+        const cheatSheetPopup = document.getElementById('cheat-sheet-popup');
+        const cheatSheetCard = document.getElementById('cheat-sheet-popup-card');
+
+        function openCheatSheetPopup() {
+            if (!cheatSheetPopup) return;
+            cheatSheetPopup.classList.remove('opacity-0', 'pointer-events-none');
+            cheatSheetPopup.classList.add('opacity-100');
+            if (cheatSheetCard) {
+                cheatSheetCard.classList.remove('scale-95');
+                cheatSheetCard.classList.add('scale-100');
+            }
+        }
+
+        function closeCheatSheetPopup() {
+            if (!cheatSheetPopup) return;
+            cheatSheetPopup.classList.remove('opacity-100');
+            cheatSheetPopup.classList.add('opacity-0', 'pointer-events-none');
+            if (cheatSheetCard) {
+                cheatSheetCard.classList.remove('scale-100');
+                cheatSheetCard.classList.add('scale-95');
+            }
+            try { sessionStorage.setItem('gs_cheatsheet_dismissed', '1'); } catch (e) {}
+        }
+
+        function submitCheatSheetSilently(event) {
+            event.preventDefault();
+            const firstNameInput = document.getElementById('cs-first-name');
+            const emailInput = document.getElementById('cs-email');
+            const submitBtn = document.getElementById('cs-submit-btn');
+
+            const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+            const email = emailInput ? emailInput.value.trim() : '';
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
+
+            // Submit silently to Google Forms in the background (no new tab, no unstyled Google page)
+            const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSeNhynT2TEUkIBl_H35WhOKU7luGxfFWM2V-Hy9dOH2XJkxZg/formResponse';
+            const formData = new URLSearchParams();
+            formData.append('entry.495745563', firstName);
+            formData.append('entry.1413430073', email);
+
+            fetch(formUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            }).finally(() => {
+                const greetingSpan = document.getElementById('cs-greeting-name');
+                if (greetingSpan && firstName) {
+                    greetingSpan.textContent = firstName;
+                }
+                document.getElementById('cheat-sheet-form-view').classList.add('hidden');
+                document.getElementById('cheat-sheet-success-view').classList.remove('hidden');
+                try { sessionStorage.setItem('gs_cheatsheet_dismissed', '1'); } catch (e) {}
+            });
+        }
+
+        if (cheatSheetPopup) {
+            cheatSheetPopup.addEventListener('click', (e) => {
+                if (e.target === cheatSheetPopup) closeCheatSheetPopup();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !cheatSheetPopup.classList.contains('pointer-events-none')) {
+                    closeCheatSheetPopup();
+                }
+            });
+            // Opened on demand via Free Guide button
+        }
+
     </script>
 </body>
 </html>
