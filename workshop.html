@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -30,8 +30,8 @@
                         'brand-cream': '#FAF7F2'      /* Warm Antique Card Cream */
                     },
                     fontFamily: {
-                        'serif': ['"Fraunces"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
                         'caveat': ['"Caveat"', 'cursive']
                     }
                 }
@@ -40,6 +40,23 @@
     </script>
     <style>
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 50% 42%, rgba(248, 243, 234, 0.78) 0%, rgba(244, 239, 230, 0.35) 65%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .bg-botanical-dark {
+            background-color: #1F281E;
+            background-image: radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+                              radial-gradient(circle at 82% 78%, rgba(193, 119, 103, 0.09) 0%, transparent 48%),
+                              linear-gradient(160deg, #1D251C 0%, #2A3428 55%, #1E271D 100%);
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 0 5px rgba(250, 247, 242, 0.55), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+        }
 
         img {
             -webkit-user-select: none;
@@ -108,13 +125,13 @@
     </nav>
 
     <!-- HEADER SECTION -->
-    <header class="text-center py-16 md:py-20 px-6 bg-brand-oak border-b border-brand-gold/10 relative overflow-hidden">
+    <header class="text-center py-16 md:py-20 px-6 bg-botanical-parchment border-b border-brand-gold/25 relative overflow-hidden">
         <div class="max-w-4xl mx-auto relative z-10">
-            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold block mb-2 leading-snug">Tactile Studio Gatherings</span>
-            <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-brand-sand leading-tight tracking-normal mb-4 text-balance">
+            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2 leading-snug">Tactile Studio Gatherings</span>
+            <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-brand-oak leading-tight tracking-normal mb-4 text-balance">
                 A Quiet Place for Busy Minds
             </h1>
-            <p class="font-serif italic text-base md:text-lg text-brand-light/80 leading-relaxed max-w-2xl mx-auto">
+            <p class="font-serif italic text-base md:text-lg text-brand-dark leading-relaxed max-w-2xl mx-auto">
                 Pull up a chair at our studio table for a quiet break from the noise. No baking experience needed, no templates to copy, and you set the pace.
             </p>
         </div>
@@ -123,7 +140,7 @@
     <!-- SECTION 1: WAYS TO GATHER -->
     <section id="tiers" class="py-12 md:py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="bg-brand-cream rounded-3xl border border-brand-gold/30 p-6 sm:p-8 lg:p-10 shadow-sm">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-6 sm:p-8 lg:p-10 shadow-sm">
                 
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">Plan Your Experience</span>
@@ -137,7 +154,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 items-stretch mb-8">
                     
                     <!-- OPTION 1: PUBLIC STUDIO SEATS (KEEPSAKE CAKE ART) -->
-                    <div class="bg-brand-oak text-brand-light p-6 sm:p-7 rounded-2xl border border-brand-gold/30 shadow-md flex flex-col justify-between">
+                    <div class="bg-botanical-dark text-brand-light p-6 sm:p-7 rounded-2xl border border-brand-gold/30 shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center gap-2 mb-2.5">
                                 <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-brand-gold">Option 01</span>
@@ -161,7 +178,7 @@
 
                             <div class="bg-brand-card/70 p-4 rounded-xl border border-brand-gold/15 text-xs font-sans text-brand-sand/90 space-y-2 mb-4">
                                 <strong class="text-brand-gold font-serif block text-xs">Included At Your Seat:</strong>
-                                <p class="leading-relaxed">✦ Complete studio materials, 3D form, palette knives, paste, minerals, and botanicals for your 90-minute session</p>
+                                <p class="leading-relaxed">✦ Complete studio materials: 3D cake form, palette knives, sculpting paste, pigments, mixed-media florals (paper, plaster, foam &amp; dried), and textural toppings &amp; sparkle accents</p>
                                 <p class="leading-relaxed">✦ A sturdy window bakery box to carry your finished sculpture home safely</p>
                                 <p class="text-[11px] text-brand-gold/90 pt-2 border-t border-brand-gold/15">
                                     Studio Perk: Add a take-home DIY Studio Kit at checkout for $50 (Save $18 off $68 retail).
@@ -181,7 +198,7 @@
                     </div>
 
                     <!-- OPTION 2: DECONSTRUCT YOUR OWN RECIPE WORKSHOP (ALL-INCLUSIVE BUNDLE) -->
-                    <div class="bg-brand-oak text-brand-light p-6 sm:p-7 rounded-2xl border-2 border-brand-gold shadow-md flex flex-col justify-between">
+                    <div class="bg-botanical-dark text-brand-light p-6 sm:p-7 rounded-2xl border-2 border-brand-gold shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center gap-2 mb-2.5">
                                 <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-brand-gold">Option 02</span>
@@ -225,7 +242,7 @@
                     </div>
 
                     <!-- OPTION 3: PRIVATE SOCIAL CELEBRATIONS -->
-                    <div class="bg-brand-light text-brand-dark p-6 sm:p-7 rounded-2xl border-2 border-brand-gold shadow-md flex flex-col justify-between">
+                    <div class="bg-brand-light storybook-frame text-brand-dark p-6 sm:p-7 rounded-2xl border-2 border-brand-gold shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center gap-2 mb-2.5">
                                 <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-brand-gold-dark">Option 03</span>
@@ -267,7 +284,7 @@
                     </div>
 
                     <!-- OPTION 4: CORPORATE TEAM EVENTS (GROUP FLAT RATE) -->
-                    <div class="bg-brand-oak text-brand-light p-6 sm:p-7 rounded-2xl border border-brand-gold/30 shadow-md flex flex-col justify-between">
+                    <div class="bg-botanical-dark text-brand-light p-6 sm:p-7 rounded-2xl border border-brand-gold/30 shadow-md flex flex-col justify-between">
                         <div>
                             <div class="flex items-center gap-2 mb-2.5">
                                 <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-brand-gold">Option 04</span>
@@ -339,7 +356,7 @@
     <!-- SECTION 2: WHAT THIS IS ACTUALLY ABOUT -->
     <section class="pb-12 md:pb-14">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="bg-brand-cream rounded-3xl border border-brand-gold/30 p-6 sm:p-10 md:p-12 shadow-sm text-center">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-6 sm:p-10 md:p-12 shadow-sm text-center">
                 
                 <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">Leave Perfectionism at the Door</span>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-oak mb-6">What This Is Actually About</h2>
@@ -359,7 +376,7 @@
                     </p>
 
                     <!-- Quote Box -->
-                    <div class="bg-brand-oak text-brand-light p-6 sm:p-7 rounded-2xl border border-brand-gold/40 my-6 shadow-md text-center">
+                    <div class="bg-botanical-dark text-brand-light p-6 sm:p-7 rounded-2xl border border-brand-gold/40 my-6 shadow-md text-center">
                         <p class="font-serif italic text-base sm:text-lg text-brand-gold mb-2 leading-snug">
                             "You are not here to bake a pastry test or perform for an audience. You are here to give your mind a break, work with your hands, and decide what feels right to you."
                         </p>
@@ -381,7 +398,7 @@
     <section class="pb-12 md:pb-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             
-            <div class="bg-brand-cream rounded-3xl border border-brand-gold/30 p-6 sm:p-8 lg:p-10 shadow-sm">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-6 sm:p-8 lg:p-10 shadow-sm">
                 
                 <div class="text-center max-w-xl mx-auto mb-8">
                     <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">Our Storytelling Process</span>
@@ -476,7 +493,7 @@
                             <h4 class="font-serif text-base font-bold text-brand-oak leading-snug">The Magic</h4>
                             <p class="text-sm font-caveat text-brand-gold-dark mb-2.5">The Shift &amp; Ritual</p>
                             <p class="text-[11px] text-brand-dark/80 leading-relaxed font-sans">
-                                Step back, take a breath, and see what you made with your own two hands. Add a touch of gold luster or a final dried flower to finish it off.
+                                Step back, take a breath, and see what you made with your own two hands. Add a touch of gold luster, sparkle accents, or a final mixed-media bloom to finish it off.
                             </p>
                         </div>
                     </div>
@@ -502,7 +519,7 @@
     </section>
 
     <!-- SECTION 4: FREQUENTLY ASKED QUESTIONS -->
-    <section class="py-16 md:py-20 bg-brand-oak text-brand-sand border-t-2 border-brand-gold/25 relative overflow-hidden">
+    <section class="py-16 md:py-20 bg-botanical-dark text-brand-sand border-t-2 border-brand-gold/25 relative overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
             
             <div class="text-center mb-10">
@@ -519,7 +536,7 @@
 
                 <div class="bg-brand-cream text-brand-dark p-6 sm:p-7 rounded-2xl shadow-md border border-brand-gold/30">
                     <h3 class="font-serif text-base text-brand-gold-dark font-bold mb-2">What materials do we use in the workshops?</h3>
-                    <p class="text-brand-dark/85 leading-relaxed text-xs">For Keepsake Cake Art sessions, we use 3D display blocks, whipped sculpting paste, acrylic color emulsions, palette knives, piping tips, raw mineral accents, and dried botanicals. For <em>Deconstruct Your Own Recipe</em> sessions, every guest receives our 3-piece journal, tear-away staging pad, and sticker pack bundle to map their own recipes.</p>
+                    <p class="text-brand-dark/85 leading-relaxed text-xs">For Keepsake Cake Art sessions, we use 3D cake forms, whipped sculpting paste, acrylic pigments, palette knives, piping tips, mixed-media florals (paper, plaster, foam &amp; dried), and textural toppings &amp; sparkle accents. For <em>Deconstruct Your Own Recipe</em> sessions, every guest receives our 3-piece journal, tear-away staging pad, and sticker pack bundle to map their own recipes.</p>
                 </div>
 
                 <div class="bg-brand-cream text-brand-dark p-6 sm:p-7 rounded-2xl shadow-md border border-brand-gold/30">
@@ -536,7 +553,16 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- PANORAMIC STORYBOOK CHASE FOOTER BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
+        </div>
+    </div>
+
+    <!-- STANDARDIZED FOOTER -->
     <footer class="bg-brand-dark text-brand-gray border-t border-brand-gold/20 font-sans text-xs">
         <div class="max-w-2xl mx-auto px-6 py-6">
             <div class="flex flex-col items-center">
