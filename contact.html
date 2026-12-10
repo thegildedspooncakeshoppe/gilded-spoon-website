@@ -86,7 +86,7 @@
                 <a href="corporate.html" class="text-brand-light hover:text-brand-gold transition-colors">Corporate</a>
                 <a href="flipbook.html" class="text-brand-light hover:text-brand-gold transition-colors">Gallery</a>
                 <a href="contact.html" class="text-brand-gold font-bold transition-colors">Contact</a>
-                <a href="/baketobaseline/index.html" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
+                <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
                     Free Guide
                 </a>
             </div>
@@ -106,7 +106,7 @@
             <a href="corporate.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Corporate Events</a>
             <a href="flipbook.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Gallery</a>
             <a href="contact.html" class="block py-2.5 text-brand-gold font-bold">Contact</a>
-            <a href="/baketobaseline/index.html" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
+            <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
                 Free Guide
             </a>
         </div>
@@ -173,10 +173,28 @@
                     </div>
 
                     <!-- SUBMIT BUTTON -->
-                    <button type="submit" class="w-full bg-brand-oak text-brand-light font-sans font-bold uppercase tracking-wider text-xs py-4 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-colors shadow-md border border-brand-gold/20">
+                    <button type="submit" id="contact-submit-btn" class="w-full bg-brand-oak text-brand-light font-sans font-bold uppercase tracking-wider text-xs py-4 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-colors shadow-md border border-brand-gold/20">
                         Send Message
                     </button>
                 </form>
+
+                <!-- ON-BRAND CONFIRMATION CARD -->
+                <div id="contact-success-card" class="hidden text-center py-6 space-y-4">
+                    <span class="inline-block bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[10px] uppercase tracking-widest px-3.5 py-1 rounded-full border border-brand-gold/40">
+                        ✦ Note Received
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-oak">
+                        Thank you, <span id="contact-success-name" class="italic text-brand-gold-dark">Friend</span>!
+                    </h2>
+                    <p class="font-sans text-xs sm:text-sm text-brand-dark/80 max-w-lg mx-auto leading-relaxed">
+                        Your message has arrived at The Gilded Spoon studio in McKinney. Dimple will review your details and reply to your email shortly.
+                    </p>
+                    <div class="pt-2">
+                        <button type="button" onclick="resetContactForm()" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-sm">
+                            Send Another Note &rarr;
+                        </button>
+                    </div>
+                </div>
 
             </div>
 
@@ -271,9 +289,44 @@
         function handleContactSubmit(event) {
             event.preventDefault();
             const form = event.target;
-            const name = form.name.value;
-            alert('Thank you, ' + name + '! Your message has been received by The Gilded Spoon studio. Dimple will reply shortly.');
+            const submitBtn = document.getElementById('contact-submit-btn');
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const subject = form.subject.value.trim();
+            const message = form.message.value.trim();
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
+
+            const fullMessage = 'Subject: [Contact Page] ' + subject + '\n\n' + message;
+            const formData = new URLSearchParams();
+            formData.append('entry.1970984314', name);
+            formData.append('entry.719407846', email);
+            formData.append('entry.1879664664', fullMessage);
+
+            fetch('https://docs.google.com/forms/d/e/1FAIpQLSfYp6vrF3BwghbYRRIUeYa834LJ9KhvYZGAoKr22FDIMPy1ww/formResponse', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            }).finally(() => {
+                document.getElementById('contact-success-name').textContent = name || 'Friend';
+                form.classList.add('hidden');
+                document.getElementById('contact-success-card').classList.remove('hidden');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }
+            });
+        }
+
+        function resetContactForm() {
+            const form = document.getElementById('contact-form');
             form.reset();
+            document.getElementById('contact-success-card').classList.add('hidden');
+            form.classList.remove('hidden');
         }
     </script>
 </body>
