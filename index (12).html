@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="p:domain_verify" content="8497c86d445458f17cdce81e920478f2"/>
+    <title>The Gilded Spoon Shoppe | Tactile Art, Baking &amp; Studio Workshops</title>
+    <meta name="description" content="A creative atelier in McKinney, Texas. Discover the Deconstructed Recipes journal and staging system, permanent cake sculptures, and hands-on studio workshops designed by a former nurse.">
+    <meta name="keywords" content="deconstructed recipes journal, tare to zero baking, sensory art workshops, permanent cake sculpture, McKinney Texas art studio">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#2A272A',      /* Soft Charcoal */
+                        'brand-light': '#F4EFE6',     /* Warm Antique Cream / Parchment */
+                        'brand-gold': '#D4AF37',      /* Muted Gold */
+                        'brand-gold-hover': '#E2C76A',
+                        'brand-gold-dark': '#8C6D18',
+                        'brand-gray': '#A09DA6',
+                        'brand-terracotta': '#C17767',/* Terracotta accent */
+                        'brand-blush': '#E8D5D1',     /* Soft Blush */
+                        'brand-oak': '#2A3428',       /* Shadowy, Chalky Dark Green (Ancient Oak) */
+                        'brand-sand': '#E3D8C8',      /* Tan/Sand */
+                        'brand-card': '#1E251D',      /* Deep forest overlay for dark cards */
+                        'brand-cream': '#FAF7F2'      /* Warm Antique Card Cream */
+                    },
+                    fontFamily: {
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'caveat': ['"Caveat"', 'cursive'],
+                        'badge': ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 35% 45%, rgba(248, 243, 234, 0.72) 0%, rgba(244, 239, 230, 0.32) 62%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .bg-botanical-dark {
+            background-color: #1F281E;
+            background-image: radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+                              radial-gradient(circle at 82% 78%, rgba(193, 119, 103, 0.09) 0%, transparent 48%),
+                              linear-gradient(160deg, #1D251C 0%, #2A3428 55%, #1E271D 100%);
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.28), inset 0 0 0 5px rgba(250, 247, 242, 0.6), inset 0 0 0 6px rgba(212, 175, 55, 0.16);
+        }
+
+        /* Comprehensive Image Protection */
+        img {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+            -webkit-touch-callout: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-brand-light text-brand-dark antialiased bg-texture select-none">
+
+    <!-- STANDARDIZED CLEAN NAVIGATION -->
+    <nav class="sticky top-0 bg-brand-oak/95 backdrop-blur-lg shadow-md z-50 border-b border-brand-gold/10">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            
+            <!-- Atelier Logo Lockup -->
+            <a href="index.html" class="flex flex-col items-center text-center leading-none group">
+                <span class="text-[17px] sm:text-[19px] font-serif font-bold text-brand-gold uppercase tracking-[0.08em] leading-none">
+                    THE GILDED SPOON
+                </span>
+                <div class="flex items-center justify-center gap-2 w-full mt-1.5">
+                    <span class="h-[1px] w-3.5 sm:w-5 bg-brand-gold/45"></span>
+                    <span class="text-[8px] sm:text-[9px] font-sans font-medium tracking-[0.2em] text-brand-light/85 uppercase whitespace-nowrap">
+                        SHOPPE &amp; ATELIER
+                    </span>
+                    <span class="h-[1px] w-3.5 sm:w-5 bg-brand-gold/45"></span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-6 font-medium text-xs tracking-widest uppercase">
+                <a href="shoppe.html" class="text-brand-light hover:text-brand-gold transition-colors">Shoppe</a>
+                <a href="workshop.html" class="text-brand-light hover:text-brand-gold transition-colors">Workshops</a>
+                <a href="corporate.html" class="text-brand-light hover:text-brand-gold transition-colors">Corporate</a>
+                <a href="flipbook.html" class="text-brand-light hover:text-brand-gold transition-colors">Gallery</a>
+                <a href="contact.html" class="text-brand-light hover:text-brand-gold transition-colors">Contact</a>
+                <a href="/baketobaseline/index.html" class="bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-4 py-2 rounded-full font-bold shadow-sm">
+                    Free Guide
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <div class="md:hidden">
+                <button id="hamburger-button" class="text-brand-light focus:outline-none p-1" aria-label="Toggle Navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-brand-gold/10 px-4 pb-4 bg-brand-oak text-center text-xs tracking-widest uppercase">
+            <a href="shoppe.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Shoppe</a>
+            <a href="workshop.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Workshops</a>
+            <a href="corporate.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Corporate Events</a>
+            <a href="flipbook.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Gallery</a>
+            <a href="contact.html" class="block py-2.5 text-brand-light hover:text-brand-gold">Contact</a>
+            <a href="/baketobaseline/index.html" class="inline-block bg-brand-gold text-brand-oak hover:bg-brand-sand transition-all px-5 py-2 rounded-full font-bold shadow-sm mt-2">
+                Free Guide
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden bg-botanical-parchment pt-14 pb-16 md:pt-20 md:pb-24 border-b border-brand-gold/25">
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="text-left">
+                    <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2.5 leading-snug">Tactile Cake Art and Low-Stress Making</span>
+                    <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-oak font-bold mb-4 leading-tight">
+                        Rest your mind. <br><span class="italic text-brand-gold-dark">Work with your hands.</span>
+                    </h1>
+                    <p class="font-serif italic text-base md:text-lg text-brand-dark mb-8 max-w-xl leading-relaxed">
+                        Welcome to The Gilded Spoon Shoppe, an atelier in McKinney, Texas. Founded by a former nurse, we bring together cake decorating techniques and textured art to give you a quiet place to slow down, work with your hands, and create without the pressure to be perfect.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 text-[11px] tracking-widest font-bold uppercase">
+                        <a href="workshop.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand py-3.5 px-8 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md text-center whitespace-nowrap">
+                            <span>Book a Workshop Seat</span>
+                            <span class="shrink-0">&rarr;</span>
+                        </a>
+                        <a href="shoppe.html" class="inline-flex items-center justify-center gap-1.5 border-2 border-brand-oak/75 bg-white/80 text-brand-oak py-3.5 px-8 rounded-full hover:bg-brand-oak hover:text-brand-sand transition-all text-center whitespace-nowrap">
+                            <span>Shop Studio Kits &amp; Goods</span>
+                            <span class="shrink-0">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative flex justify-center items-center">
+                    <div class="absolute -inset-4 bg-brand-gold/15 rounded-3xl blur-2xl pointer-events-none"></div>
+                    
+                    <!-- HERO IMAGE: ROUNDED CORNERS WITH THIN GOLD BORDER -->
+                    <div class="relative bg-brand-oak p-2.5 sm:p-3 rounded-3xl border-2 border-brand-gold/40 shadow-2xl">
+                        <div class="overflow-hidden rounded-2xl border border-brand-gold/60 p-1 bg-brand-dark">
+                            <img src="images/IMG_0422.JPG" 
+                                 alt="Soft Peach Blossom Palette Knife Cake - The Gilded Spoon Atelier" 
+                                 class="object-cover aspect-[4/3] rounded-xl w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[440px]">
+                        </div>
+                        <div class="pt-2.5 pb-1 px-2 text-center">
+                            <span class="text-[9px] font-badge uppercase tracking-[0.25em] text-brand-gold font-bold">Palette Knife Cake Study</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- INTERACTIVE PATH SELECTOR: WHICH SIDE OF THE TABLE ARE YOU? -->
+    <section id="table-selector" class="py-12 md:py-16 bg-brand-light border-b border-brand-gold/25">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/35 p-6 sm:p-8 md:p-10 shadow-md">
+                
+                <!-- Header -->
+                <div class="text-center max-w-2xl mx-auto mb-7">
+                    <div class="flex items-center justify-center gap-3 mb-2 text-brand-gold/75" aria-hidden="true">
+                        <span class="h-[1px] w-10 bg-brand-gold/40"></span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                        <span class="text-[10px] text-brand-gold-dark">✦</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
+                        <span class="h-[1px] w-10 bg-brand-gold/40"></span>
+                    </div>
+                    <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1 leading-snug">A Quick Counter Check-In</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-brand-oak mb-2">Which Side of the Table Are You?</h2>
+                    <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
+                        Choose a doorway below, then tell us where you want to create—we will match you with the right kit or table seat.
+                    </p>
+                </div>
+
+                <!-- STEP 1: TWO STORYBOOK DOORS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6">
+                    
+                    <!-- DOOR 01: THE PALETTE KNIFE ATELIER -->
+                    <button type="button" id="door-btn-atelier" onclick="selectTableDoor('atelier')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-5 sm:p-6 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-brand-gold/40">
+                                    Door 01 &bull; Flour Shoppe Studios
+                                </span>
+                                <span id="door-check-atelier" class="w-6 h-6 rounded-full border border-brand-gold/40 flex items-center justify-center text-xs font-bold text-transparent group-hover:border-brand-gold transition-colors">
+                                    ✓
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-oak mb-1.5 group-hover:text-brand-gold-dark transition-colors">
+                                The Palette Knife Atelier
+                            </h3>
+                            <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
+                                Palette knives, whipped sculpting paste, mixed-media florals (paper, plaster, foam &amp; dried blooms), and sparkle toppings—zero baking required.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-brand-gold/15 flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider text-brand-oak">
+                            <span>Play with texture &amp; color</span>
+                            <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </div>
+                    </button>
+
+                    <!-- DOOR 02: THE BULLDOZER KITCHEN -->
+                    <button type="button" id="door-btn-bulldozer" onclick="selectTableDoor('bulldozer')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-5 sm:p-6 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="bg-brand-oak text-brand-gold font-sans font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">
+                                    Door 02 &bull; Kitchen Calm
+                                </span>
+                                <span id="door-check-bulldozer" class="w-6 h-6 rounded-full border border-brand-gold/40 flex items-center justify-center text-xs font-bold text-transparent group-hover:border-brand-gold transition-colors">
+                                    ✓
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-oak mb-1.5 group-hover:text-brand-gold-dark transition-colors">
+                                The Bulldozer Kitchen
+                            </h3>
+                            <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
+                                Zero-math Tare-to-Zero recipe deconstruction, tear-away counter staging pads, and Cake Crew stickers to clear away kitchen overwhelm.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-brand-gold/15 flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider text-brand-oak">
+                            <span>Clear the clutter &amp; cook calmly</span>
+                            <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </div>
+                    </button>
+
+                </div>
+
+                <!-- STEP 2: SETTING TOGGLE (APPEARS ONCE A DOOR IS PICKED) -->
+                <div id="table-step-2" class="hidden pt-5 border-t border-brand-gold/25 transition-all">
+                    <div class="text-center mb-4">
+                        <span class="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-brand-gold-dark block mb-1">Step 2 of 2</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-oak">Where are we creating?</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mb-6">
+                        <button type="button" id="place-btn-home" onclick="selectTablePlace('home')" class="place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
+                            At My Own Counter (Ship to Me)
+                        </button>
+                        <button type="button" id="place-btn-studio" onclick="selectTablePlace('studio')" class="place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
+                            Around the Studio Table (McKinney / DFW)
+                        </button>
+                    </div>
+
+                    <!-- TAILORED RECOMMENDATION CARD -->
+                    <div id="table-result-card" class="hidden bg-botanical-dark text-brand-light rounded-2xl p-5 sm:p-7 border border-brand-gold/45 shadow-lg max-w-3xl mx-auto">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+                            <div class="space-y-1.5">
+                                <span id="result-badge" class="inline-block bg-brand-gold text-brand-oak font-sans font-bold text-[9px] uppercase tracking-widest px-3 py-0.5 rounded-full">
+                                    Your Studio Match
+                                </span>
+                                <h4 id="result-title" class="font-serif text-xl sm:text-2xl font-bold text-brand-sand">
+                                    Recommendation Title
+                                </h4>
+                                <p id="result-desc" class="font-sans text-xs sm:text-sm text-brand-light/90 leading-relaxed">
+                                    Recommendation description goes here.
+                                </p>
+                            </div>
+                            <div class="shrink-0 flex flex-col items-center gap-2 w-full sm:w-auto">
+                                <a id="result-primary-cta" href="shoppe.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-brand-sand transition-all shadow-md whitespace-nowrap">
+                                    <span id="result-cta-text">Explore Match</span>
+                                    <span class="shrink-0">&rarr;</span>
+                                </a>
+                                <a id="result-secondary-cta" href="shoppe.html" class="text-[11px] font-serif italic text-brand-sand/80 hover:text-brand-gold underline transition-colors">
+                                    Or view all options
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. ARTISTIC PHILOSOPHY: ACROSS ALL MEDIUMS (HOMAGE TO PASTRY CHEFS & BAKERS) -->
+    <section id="philosophy" class="py-16 md:py-20 bg-white border-b border-brand-gold/10">
+        <div class="max-w-5xl mx-auto px-6">
+            
+            <!-- TOP ROW: HOMAGE NARRATIVE & STUDIO IMAGE -->
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div>
+                    <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">
+                        Honoring The Medium
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-brand-oak mb-4 leading-tight">
+                        A Shared Language of Touch and Form
+                    </h2>
+                    
+                    <div class="text-brand-dark/85 text-xs sm:text-sm font-sans leading-relaxed space-y-3.5">
+                        <p>
+                            We hold deep respect for the discipline and artistry of pastry chefs and professional bakers. Mastering traditional pastry requires years of patience, exacting science, and countless hours on your feet. Nothing we do here is meant to minimize that dedication or replace that level of technical mastery.
+                        </p>
+                        <p>
+                            Instead, this studio is an homage to their craft. We take the classic tools of pastry (palette knives, piping tips, scrapers, and textured finishes) and offer a way to use them that works with your focus and energy rather than against it. By stepping away from timers, commercial production, and the pressure to get every line right, decorating becomes a quiet way to work with your hands and give your mind a break.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-cream p-3 sm:p-4 rounded-3xl border border-brand-gold/30 shadow-md">
+                    <div class="w-full h-72 sm:h-80 md:h-84 rounded-2xl overflow-hidden border border-brand-gold/40 relative bg-brand-oak">
+                        <img loading="lazy" decoding="async" src="images/IMG_0356.jpeg" alt="Original Palette Knife Floral Cake" class="w-full h-full object-cover">
+                    </div>
+                    <div class="pt-3 pb-1 text-center">
+                        <span class="text-[10px] font-sans text-brand-dark/70 italic">
+                            Palette knife botanical study &bull; Handcrafted in our McKinney studio
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM ROW: STRETCHED QUOTE BANNER ACROSS FULL WIDTH -->
+            <div class="mt-8 md:mt-10 bg-brand-cream rounded-2xl border border-brand-gold/30 p-5 sm:p-6 shadow-xs text-center">
+                <div class="max-w-2xl mx-auto space-y-3.5">
+                    <p class="font-serif italic text-sm sm:text-base md:text-[17px] text-brand-oak leading-relaxed">
+                        "Whether working with fresh buttercream on cake or sculpting paste on a keepsake form, cake decorating gives your hands a quiet focus. When you let go of perfection, the tools of pastry become a simple way to pause and recharge."
+                    </p>
+                    <div class="pt-0.5">
+                        <a href="flipbook.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-widest py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-sm whitespace-nowrap">
+                            <span>Explore The Studio Gallery</span>
+                            <span class="shrink-0">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. THE TWO PATHWAYS: SHOPPE VS STUDIO -->
+    <section id="pathways" class="py-14 md:py-16 bg-brand-light border-b border-brand-gold/20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="flex items-center justify-center gap-3 mb-2 text-brand-gold/75" aria-hidden="true">
+                    <span class="h-[1px] w-12 bg-brand-gold/40"></span>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                    <span class="text-[10px] text-brand-gold-dark">✦</span>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
+                    <span class="h-[1px] w-12 bg-brand-gold/40"></span>
+                </div>
+                <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">
+                    Our Two Offerings
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-oak mb-3">How You Can Create With Us</h2>
+                <p class="text-xs md:text-sm text-brand-dark/75 leading-relaxed">
+                    Choose between at-home tactile kits and step-by-step recipe tools delivered to your kitchen counter or interactive workshops hosted in McKinney and private venues.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                
+                <!-- PATHWAY 1: THE SHOPPE -->
+                <div class="relative bg-brand-cream storybook-frame rounded-3xl p-6 md:p-8 border border-brand-gold/35 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="inline-block bg-brand-gold/20 text-brand-gold-dark font-badge font-bold uppercase tracking-wider text-[10px] px-3 py-1 rounded-full border border-brand-gold/40">Home Editions &bull; Tactile Goods</span>
+                            <span class="font-sans text-sm sm:text-base font-extrabold text-brand-oak bg-brand-gold/25 border border-brand-gold/50 px-3 py-0.5 rounded-full">From $22</span>
+                        </div>
+                        <h3 class="font-serif text-xl md:text-2xl font-bold text-brand-oak mb-2">The Handcrafted Shoppe</h3>
+                        <p class="text-brand-dark/80 text-xs sm:text-sm leading-relaxed mb-5">
+                            Everything you need to practice low-pressure cake art and calm cooking at your own counter without fractions, dense walls of text, or guesswork.
+                        </p>
+                        <ul class="text-[11px] sm:text-xs text-brand-dark/80 space-y-2.5 font-sans mb-6">
+                            <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>Deconstructed Recipes: Journal &amp; Staging System ($48):</strong> Bound step-by-step recipe journal, tear-away prep &amp; staging pad, and Cook-to-Calm sticker pack. (Standalone journal and refill packs also available).</span></li>
+                            <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>The Keepsake Cake Kit ($68):</strong> Permanent 3D sculpted cake kit with palette knives, sculpting paste, pigments, mixed-media florals (paper, plaster, foam &amp; dried), and textural toppings &amp; sparkle accents. Ships nationwide.</span></li>
+                            <li class="flex items-start"><span class="text-brand-gold-dark mr-2 font-serif text-xs">✦</span> <span><strong>Bake to Baseline Journal ($40):</strong> Lay-flat spiral-bound book for color and sensory reflections with zero baking required.</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="shoppe.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-light text-[11px] font-bold tracking-widest uppercase py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-colors shadow-sm whitespace-nowrap">
+                            <span>Shop The Collection</span>
+                            <span class="shrink-0">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+               <!-- PATHWAY 2: THE WORKSHOPS -->
+                <div class="relative bg-botanical-dark text-brand-light rounded-3xl p-6 md:p-8 border border-brand-gold/40 shadow-md flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="inline-block bg-brand-dark/40 text-brand-sand font-badge font-bold uppercase tracking-wider text-[10px] px-3 py-1 rounded-full border border-brand-gold/30">Live In-Person Gatherings</span>
+                            <span class="font-sans text-sm sm:text-base font-extrabold text-brand-oak bg-brand-gold px-3 py-0.5 rounded-full shadow-xs">Seats from $85</span>
+                        </div>
+                        <h3 class="font-serif text-xl md:text-2xl font-bold text-brand-sand mb-2">Hands-On Workshops</h3>
+                        <p class="text-brand-light/85 text-xs sm:text-sm leading-relaxed mb-5">
+                            Relaxed, hands-on sessions built around our 5-Layer Framework and step-by-step recipe mapping. No baking experience and no pressure to make things look perfect.
+                        </p>
+                        <ul class="text-[11px] sm:text-xs text-brand-light/85 space-y-2.5 font-sans mb-6">
+                            <li class="flex items-start">
+                                <span class="text-brand-gold mr-2 font-serif text-xs">✦</span> 
+                                <span><strong>3D Keepsake Cake Studio Seat ($85):</strong> Sculpt a permanent 3D cake creation at our scheduled McKinney and DFW studio tables.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-gold mr-2 font-serif text-xs">✦</span> 
+                                <span><strong>Deconstruct Your Own Recipe Workshop ($95):</strong> Bring a chaotic family recipe and untangle it step-by-step with Tare-to-Zero grams. Includes the complete $48 Journal, Staging Pad &amp; Sticker bundle.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-gold mr-2 font-serif text-xs">✦</span> 
+                                <span><strong>Private Gatherings (From $950) &amp; Corporate Events (From $1,450):</strong> Turnkey mobile studio setups for milestone celebrations or screen-free team resets in DFW (with hybrid shipped kits available).</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="workshop.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak text-[11px] font-bold tracking-widest uppercase py-3 px-6 rounded-full hover:bg-white transition-colors shadow-sm whitespace-nowrap">
+                            <span>View Workshop Options</span>
+                            <span class="shrink-0">&rarr;</span>
+                        </a>
+                    </div>
+                </div> 
+        </div>
+    </section>
+
+    <!-- 3. ABOUT DIMPLE (STUDIO WHITE - CLEAN CONTRAST) -->
+    <section id="about" class="py-14 md:py-16 bg-white border-b border-brand-gold/10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                
+                <div class="md:col-span-2 order-2 md:order-1">
+                    <span class="text-brand-gold-dark font-bold tracking-widest uppercase text-[10px] block mb-1.5 font-sans">Founder &bull; Author &bull; Sensory Artist</span>
+                    <h2 class="font-serif text-2xl md:text-3xl font-semibold mb-4 text-brand-oak">Meet Dimple</h2>
+                    
+                    <div class="text-brand-dark/85 space-y-3 leading-relaxed text-xs sm:text-sm font-sans">
+                        <p>After 20 years as a nurse across varied healthcare settings, I saw firsthand how everyday stress and non-stop noise wear people down. When life felt overwhelming, I found calm in the steady, hands-on rhythm of cake decorating and textured art.</p> 
+                        
+                        <p>I created The Gilded Spoon to share that restorative experience. Blending two decades of patient care with tactile design, I build tools and workshops that let people slow down and work with their hands in a quiet, supportive environment.</p> 
+                        
+                        <p>You do not need to be a professional baker, you do not need fine art experience, and nobody is grading your work. You just need a comfortable table and a little time to make something with your hands.</p>
+                    </div>
+                    
+                    <div class="mt-6 text-[10px] font-bold tracking-widest uppercase font-sans">
+                        <a href="https://baketobaseline.substack.com/" target="_blank" rel="noopener" class="text-brand-oak border-b-2 border-brand-gold hover:text-brand-gold transition pb-0.5">
+                            Read the Story on Substack &rarr;
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 flex justify-center md:justify-end">
+                    <div class="relative">
+                        <div class="absolute -bottom-3 -right-3 w-full h-full border border-brand-gold rounded-full pointer-events-none"></div>
+                        <img loading="lazy" decoding="async" src="https://i.imgur.com/kGekbHq.png" alt="Dimple Patel McKinney, Founder of The Gilded Spoon" class="relative w-48 h-48 md:w-56 md:h-56 object-cover object-top rounded-full shadow-lg border-2 border-brand-light" draggable="false">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PANORAMIC STORYBOOK CHASE BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
+        </div>
+    </div>
+
+    <!-- STANDARDIZED FOOTER -->
+    <footer class="bg-brand-dark text-brand-gray border-t border-brand-gold/20 font-sans text-xs">
+        <div class="max-w-2xl mx-auto px-6 py-6">
+            <div class="flex flex-col items-center">
+                
+                <div class="flex justify-center space-x-5 mb-5 text-brand-light">
+                    <a href="https://www.instagram.com/thegildedspoonshoppe/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors" title="Instagram">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919 4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/dimple.mckinney" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors" title="Facebook">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.494v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.323-1.325z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/dimple-mckinney/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors" title="LinkedIn">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="https://baketobaseline.substack.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors" title="Substack">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+                    </a>
+                </div>
+
+                <!-- Footer Navigation Row -->
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-brand-light font-medium text-[9px] uppercase tracking-[0.2em]">
+                    <a href="contact.html" class="hover:text-brand-gold transition-colors">Contact Us</a>
+                    <a href="press.html" class="hover:text-brand-gold transition-colors">Press &amp; Media</a>
+                    <a href="corporate.html" class="hover:text-brand-gold transition-colors">Corporate Events</a>
+                    <a href="https://baketobaseline.substack.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors">Bake to Baseline</a>
+                    <a href="partnerships.html" class="hover:text-brand-gold transition-colors">Partnerships</a>
+                    <a href="policies.html" class="hover:text-brand-gold transition-colors">Order Fulfillment &amp; Delivery</a>
+                </div>
+
+            </div>
+
+            <div class="pt-5 border-t border-brand-gray/10 text-center">
+                <p class="font-serif text-brand-light/30 text-[10px] mb-2">
+                    &copy; 2026 The Gilded Spoon Shoppe | McKinney, Texas
+                </p>
+                <p class="max-w-xl mx-auto font-sans text-[8px] leading-relaxed text-brand-gray/20 italic">
+                    Disclaimer: The Gilded Spoon Shoppe provides sensory design education. It is not a substitute for professional medical advice, diagnosis, or occupational therapy.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WELCOME POP-UP MODAL: FREE 1-PAGE KITCHEN ANCHOR -->
+    <div id="cheat-sheet-popup" class="fixed inset-0 bg-brand-oak/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="cheat-sheet-modal-title">
+        <div class="relative bg-brand-cream storybook-frame rounded-3xl border-2 border-brand-gold/50 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center transform scale-95 transition-transform duration-300" id="cheat-sheet-popup-card">
+            <!-- Close Button -->
+            <button type="button" onclick="closeCheatSheetPopup()" class="absolute top-3.5 right-4 text-brand-dark/45 hover:text-brand-oak text-2xl font-bold leading-none focus:outline-none transition-colors" aria-label="Close pop-up">
+                &times;
+            </button>
+
+            <!-- Subtle Vintage Key Flourish -->
+            <div class="flex items-center justify-center gap-2 mb-2 text-brand-gold/80" aria-hidden="true">
+                <span class="h-[1px] w-8 bg-brand-gold/40"></span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                <span class="h-[1px] w-8 bg-brand-gold/40"></span>
+            </div>
+
+            <!-- STEP 1: FORM VIEW -->
+            <div id="cheat-sheet-form-view">
+                <span class="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-gold-dark uppercase block mb-1">Free 1-Page Kitchen Anchor</span>
+                <h2 id="cheat-sheet-modal-title" class="font-serif text-2xl sm:text-3xl font-bold mb-2 text-brand-oak leading-tight">
+                    Low-stress baking rituals. Zero pressure.
+                </h2>
+
+                <p class="mb-5 text-xs sm:text-sm text-brand-dark/80 font-sans leading-relaxed">
+                    Download your free 1-page Bake to Baseline Cheat Sheet for calm, low-friction baking strategies.
+                </p>
+
+                <form id="cheat-sheet-form" onsubmit="submitCheatSheetSilently(event)" class="space-y-3 text-left">
+                    <div>
+                        <input type="text" id="cs-first-name" name="entry.495745563" placeholder="First name" required class="w-full px-4 py-2.5 rounded-full bg-brand-light border border-brand-gold/45 text-brand-dark focus:outline-none focus:border-brand-gold shadow-xs text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <input type="email" id="cs-email" name="entry.1413430073" placeholder="Your best email address" required class="w-full px-4 py-2.5 rounded-full bg-brand-light border border-brand-gold/45 text-brand-dark focus:outline-none focus:border-brand-gold shadow-xs text-xs sm:text-sm">
+                    </div>
+                    <button type="submit" id="cs-submit-btn" class="w-full bg-brand-oak text-brand-sand font-sans font-bold py-3 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md uppercase tracking-widest text-[11px] whitespace-nowrap">
+                        Get Free Cheat Sheet &rarr;
+                    </button>
+                </form>
+
+                <button type="button" onclick="closeCheatSheetPopup()" class="mt-3.5 text-[11px] font-serif italic text-brand-dark/55 hover:text-brand-oak underline transition-colors">
+                    No thanks, I&rsquo;ll just browse the atelier
+                </button>
+                <p class="mt-2 text-[9px] text-brand-dark/50 font-sans">We respect your peace. No spam, just quiet creative inspiration.</p>
+            </div>
+
+            <!-- STEP 2: IN-PLACE ATELIER CONFIRMATION VIEW (NO GOOGLE FORMS POPUP!) -->
+            <div id="cheat-sheet-success-view" class="hidden py-2">
+                <span class="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-gold-dark uppercase block mb-1">You&rsquo;re In &bull; Kitchen Anchor Ready</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2 text-brand-oak leading-tight">
+                    Your Cheat Sheet is Ready, <span id="cs-greeting-name" class="italic text-brand-gold-dark">Friend</span>!
+                </h2>
+                <p class="mb-5 text-xs sm:text-sm text-brand-dark/80 font-sans leading-relaxed">
+                    Thank you for joining our quiet corner of the kitchen. Tap below to open your 1-page Bake to Baseline Cheat Sheet right away:
+                </p>
+                <a href="https://drive.google.com/file/d/1dRQBHYjXyw2hm7xh8lHJc6UcJmHoaF4e/view?usp=sharing" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans font-bold py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md uppercase tracking-widest text-[11px] whitespace-nowrap mb-3">
+                    <span>Open Your Free 1-Page Guide</span>
+                    <span class="shrink-0">&rarr;</span>
+                </a>
+                <button type="button" onclick="closeCheatSheetPopup()" class="block mx-auto text-[11px] font-serif italic text-brand-dark/55 hover:text-brand-oak underline transition-colors">
+                    Return to the atelier
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REUSABLE SCRIPTS -->
+    <script>
+        const hamburgerButton = document.getElementById('hamburger-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if(hamburgerButton) {
+            hamburgerButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        }
+        
+        document.addEventListener('contextmenu', (e) => {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        document.addEventListener('dragstart', (e) => {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Floating Welcome Pop-Up (triggers gently after 2.5s once per browser session)
+        const cheatSheetPopup = document.getElementById('cheat-sheet-popup');
+        const cheatSheetCard = document.getElementById('cheat-sheet-popup-card');
+
+        function openCheatSheetPopup() {
+            if (!cheatSheetPopup) return;
+            cheatSheetPopup.classList.remove('opacity-0', 'pointer-events-none');
+            cheatSheetPopup.classList.add('opacity-100');
+            if (cheatSheetCard) {
+                cheatSheetCard.classList.remove('scale-95');
+                cheatSheetCard.classList.add('scale-100');
+            }
+        }
+
+        function closeCheatSheetPopup() {
+            if (!cheatSheetPopup) return;
+            cheatSheetPopup.classList.remove('opacity-100');
+            cheatSheetPopup.classList.add('opacity-0', 'pointer-events-none');
+            if (cheatSheetCard) {
+                cheatSheetCard.classList.remove('scale-100');
+                cheatSheetCard.classList.add('scale-95');
+            }
+            try { sessionStorage.setItem('gs_cheatsheet_dismissed', '1'); } catch (e) {}
+        }
+
+        function submitCheatSheetSilently(event) {
+            event.preventDefault();
+            const firstNameInput = document.getElementById('cs-first-name');
+            const emailInput = document.getElementById('cs-email');
+            const submitBtn = document.getElementById('cs-submit-btn');
+
+            const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+            const email = emailInput ? emailInput.value.trim() : '';
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
+
+            // Submit silently to Google Forms in the background (no new tab, no unstyled Google page)
+            const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSeNhynT2TEUkIBl_H35WhOKU7luGxfFWM2V-Hy9dOH2XJkxZg/formResponse';
+            const formData = new URLSearchParams();
+            formData.append('entry.495745563', firstName);
+            formData.append('entry.1413430073', email);
+
+            fetch(formUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            }).finally(() => {
+                const greetingSpan = document.getElementById('cs-greeting-name');
+                if (greetingSpan && firstName) {
+                    greetingSpan.textContent = firstName;
+                }
+                document.getElementById('cheat-sheet-form-view').classList.add('hidden');
+                document.getElementById('cheat-sheet-success-view').classList.remove('hidden');
+                try { sessionStorage.setItem('gs_cheatsheet_dismissed', '1'); } catch (e) {}
+            });
+        }
+
+        if (cheatSheetPopup) {
+            cheatSheetPopup.addEventListener('click', (e) => {
+                if (e.target === cheatSheetPopup) closeCheatSheetPopup();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !cheatSheetPopup.classList.contains('pointer-events-none')) {
+                    closeCheatSheetPopup();
+                }
+            });
+            try {
+                if (!sessionStorage.getItem('gs_cheatsheet_dismissed')) {
+                    setTimeout(openCheatSheetPopup, 2500);
+                }
+            } catch (e) {
+                setTimeout(openCheatSheetPopup, 2500);
+            }
+        }
+
+        // Interactive "Which Side of the Table Are You?" 2-Step Path Selector
+        let selectedDoor = null;
+        let selectedPlace = null;
+
+        const tableMatches = {
+            'atelier-home': {
+                badge: 'Door 01 • Shipped to Your Counter',
+                title: 'The Keepsake Cake Kit ($68)',
+                desc: 'Sculpt a permanent 3D cake keepsake at home with whipped sculpting paste, pigments, palette knives, mixed-media florals (paper, plaster, foam & dried), and a 15g pouch of textural toppings & sparkle accents.',
+                primaryHref: 'https://square.link/u/SzGbYrG0',
+                primaryText: 'Order Keepsake Kit ($68)',
+                external: true,
+                secondaryHref: 'shoppe.html',
+                secondaryText: 'See full kit photos in the Shoppe'
+            },
+            'atelier-studio': {
+                badge: 'Door 01 • Live McKinney & DFW Table',
+                title: '3D Keepsake Cake Studio Seat ($85)',
+                desc: 'Pull up a chair at an upcoming studio session. All 3D forms, palette knives, sculpting paste, mixed-media florals, and sparkle accents are waiting at your seat—take home your finished sculpture boxed safely.',
+                primaryHref: 'https://square.link/u/hNKitO2s',
+                primaryText: 'Reserve Studio Seat ($85)',
+                external: true,
+                secondaryHref: 'workshop.html',
+                secondaryText: 'Explore all workshop dates & private tables'
+            },
+            'bulldozer-home': {
+                badge: 'Door 02 • Shipped to Your Kitchen Counter',
+                title: 'Deconstructed Recipes: Journal & Staging System ($48)',
+                desc: 'Clear out measuring-cup clutter with our bound 1-step-per-page recipe journal, tear-away Tare-to-Zero prep & staging pad, and Cake Crew sticker pack with built-in Pause Points.',
+                primaryHref: 'https://square.link/u/1VoR2TeL',
+                primaryText: 'Order 3-Piece Bundle ($48)',
+                external: true,
+                secondaryHref: 'shoppe.html',
+                secondaryText: 'View sample pages & refill packs in the Shoppe'
+            },
+            'bulldozer-studio': {
+                badge: 'Door 02 • Live 90-Minute McKinney Session',
+                title: 'Deconstruct Your Own Recipe Workshop ($95)',
+                desc: 'Bring 1–2 chaotic family recipes or saved blog links to our studio table. We will convert them into single-bowl grams together—includes the complete $48 Journal, Staging Pad & Sticker bundle.',
+                primaryHref: 'https://square.link/u/vIirtUDZ',
+                primaryText: 'Reserve Recipe Workshop ($95)',
+                external: true,
+                secondaryHref: 'workshop.html',
+                secondaryText: 'See full workshop details'
+            }
+        };
+
+        function selectTableDoor(door) {
+            selectedDoor = door;
+            const atelierBtn = document.getElementById('door-btn-atelier');
+            const bulldozerBtn = document.getElementById('door-btn-bulldozer');
+            const atelierCheck = document.getElementById('door-check-atelier');
+            const bulldozerCheck = document.getElementById('door-check-bulldozer');
+
+            if (door === 'atelier') {
+                atelierBtn.classList.add('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
+                atelierBtn.classList.remove('border-brand-gold/35');
+                atelierCheck.classList.add('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
+                atelierCheck.classList.remove('text-transparent');
+
+                bulldozerBtn.classList.remove('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
+                bulldozerBtn.classList.add('border-brand-gold/35');
+                bulldozerCheck.classList.remove('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
+                bulldozerCheck.classList.add('text-transparent');
+            } else {
+                bulldozerBtn.classList.add('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
+                bulldozerBtn.classList.remove('border-brand-gold/35');
+                bulldozerCheck.classList.add('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
+                bulldozerCheck.classList.remove('text-transparent');
+
+                atelierBtn.classList.remove('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
+                atelierBtn.classList.add('border-brand-gold/35');
+                atelierCheck.classList.remove('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
+                atelierCheck.classList.add('text-transparent');
+            }
+
+            const step2 = document.getElementById('table-step-2');
+            if (step2) step2.classList.remove('hidden');
+            updateTableResult();
+        }
+
+        function selectTablePlace(place) {
+            selectedPlace = place;
+            const homeBtn = document.getElementById('place-btn-home');
+            const studioBtn = document.getElementById('place-btn-studio');
+
+            if (place === 'home') {
+                homeBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-oak bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-sm';
+                studioBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs';
+            } else {
+                studioBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-oak bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-sm';
+                homeBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs';
+            }
+
+            updateTableResult();
+        }
+
+        function updateTableResult() {
+            if (!selectedDoor || !selectedPlace) return;
+            const key = selectedDoor + '-' + selectedPlace;
+            const match = tableMatches[key];
+            if (!match) return;
+
+            const resultCard = document.getElementById('table-result-card');
+            document.getElementById('result-badge').textContent = match.badge;
+            document.getElementById('result-title').textContent = match.title;
+            document.getElementById('result-desc').textContent = match.desc;
+
+            const primaryCta = document.getElementById('result-primary-cta');
+            primaryCta.href = match.primaryHref;
+            if (match.external) {
+                primaryCta.target = '_blank';
+                primaryCta.rel = 'noopener';
+            } else {
+                primaryCta.removeAttribute('target');
+                primaryCta.removeAttribute('rel');
+            }
+            document.getElementById('result-cta-text').textContent = match.primaryText;
+
+            const secondaryCta = document.getElementById('result-secondary-cta');
+            secondaryCta.href = match.secondaryHref;
+            secondaryCta.textContent = match.secondaryText;
+
+            resultCard.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
