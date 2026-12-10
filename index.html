@@ -162,24 +162,24 @@
                     <p class="font-serif italic text-base md:text-lg text-brand-dark mb-6 max-w-xl leading-relaxed">
                         Welcome to The Gilded Spoon Shoppe, an atelier in McKinney, Texas. Founded by a former nurse, we bring together cake decorating techniques and textured art to give you a quiet place to slow down, work with your hands, and create without the pressure to be perfect.
                     </p>
-                    <div class="flex justify-center sm:justify-start mb-4 max-w-[490px]">
-                        <button type="button" onclick="openTableQuizModal()" class="mx-auto inline-flex items-center gap-2 bg-brand-cream/95 hover:bg-white text-brand-oak border border-brand-gold/60 hover:border-brand-gold rounded-full px-5 py-2.5 shadow-sm hover:shadow-md transition-all group focus:outline-none text-[11px] tracking-widest font-bold uppercase">
+                    <div class="flex flex-col items-center gap-4 w-full">
+                        <button type="button" onclick="openTableQuizModal()" class="inline-flex items-center justify-center gap-2 bg-brand-cream/95 hover:bg-white text-brand-oak border border-brand-gold/60 hover:border-brand-gold rounded-full px-5 py-2.5 shadow-sm hover:shadow-md transition-all group focus:outline-none text-[11px] tracking-widest font-bold uppercase">
                             <span class="text-brand-gold-dark text-xs">✦</span>
                             <span>
                                 Not sure where to start? <span class="underline decoration-brand-gold underline-offset-4 text-brand-gold-dark group-hover:text-brand-oak transition-colors">Pick Your Side of the Table</span>
                             </span>
                             <span class="text-brand-gold-dark shrink-0 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                         </button>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-4 text-[11px] tracking-widest font-bold uppercase">
-                        <a href="workshop.html" class="inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand py-3.5 px-8 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md text-center whitespace-nowrap">
-                            <span>Book a Workshop Seat</span>
-                            <span class="shrink-0">&rarr;</span>
-                        </a>
-                        <a href="shoppe.html" class="inline-flex items-center justify-center gap-1.5 border-2 border-brand-oak/75 bg-white/80 text-brand-oak py-3.5 px-8 rounded-full hover:bg-brand-oak hover:text-brand-sand transition-all text-center whitespace-nowrap">
-                            <span>Shop Studio Kits &amp; Goods</span>
-                            <span class="shrink-0">&rarr;</span>
-                        </a>
+                        <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5 w-full text-[11px] tracking-widest font-bold uppercase">
+                            <a href="workshop.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md text-center whitespace-nowrap">
+                                <span>Book a Workshop Seat</span>
+                                <span class="shrink-0">&rarr;</span>
+                            </a>
+                            <a href="shoppe.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border-2 border-brand-oak/75 bg-white/80 text-brand-oak py-3.5 px-6 rounded-full hover:bg-brand-oak hover:text-brand-sand transition-all text-center whitespace-nowrap">
+                                <span>Shop Studio Kits &amp; Goods</span>
+                                <span class="shrink-0">&rarr;</span>
+                            </a>
+                        </div>
                     </div>
 
                 </div>
@@ -262,11 +262,27 @@
     <section id="pathways" class="py-14 md:py-16 bg-brand-light border-b border-brand-gold/20">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <div class="flex items-center justify-center gap-3 mb-2 text-brand-gold/75" aria-hidden="true">
+                <div class="flex items-center justify-center gap-3 mb-2 text-brand-gold-dark/80" aria-hidden="true">
                     <span class="h-[1px] w-12 bg-brand-gold/40"></span>
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                    <!-- High-Fashion Layered Cake Slice Icon -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 19h18"/>
+                        <path d="M4 19v-7l14-4v11H4z"/>
+                        <path d="M4 15.5l14-2.5"/>
+                        <path d="M11 8.5c0-1.5 1.3-2.5 2.5-2.5S16 7 16 8.5"/>
+                        <circle cx="13.5" cy="4.2" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
                     <span class="text-[10px] text-brand-gold-dark">✦</span>
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
+                    <!-- Bulldozer Icon -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="6" width="7" height="6" rx="1"/>
+                        <path d="M4 12h11v3H4z"/>
+                        <rect x="3" y="15" width="13" height="3.5" rx="1.75"/>
+                        <circle cx="5.2" cy="16.75" r="0.7" fill="currentColor" stroke="none"/>
+                        <circle cx="9.5" cy="16.75" r="0.7" fill="currentColor" stroke="none"/>
+                        <circle cx="13.8" cy="16.75" r="0.7" fill="currentColor" stroke="none"/>
+                        <path d="M15 13.5h3.5M19.5 10.5c1 2 1 5.5 0 7.5h-1.5v-7.5h1.5z"/>
+                    </svg>
                     <span class="h-[1px] w-12 bg-brand-gold/40"></span>
                 </div>
                 <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1.5 leading-snug">
@@ -545,17 +561,33 @@
 
             <!-- Header -->
             <div class="text-center max-w-xl mx-auto mb-6">
-                <div class="flex items-center justify-center gap-3 mb-1.5 text-brand-gold/75" aria-hidden="true">
+                <div class="flex items-center justify-center gap-3 mb-1.5 text-brand-gold-dark/80" aria-hidden="true">
                     <span class="h-[1px] w-8 bg-brand-gold/40"></span>
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                    <!-- High-Fashion Layered Cake Slice Icon -->
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 19h18"/>
+                        <path d="M4 19v-7l14-4v11H4z"/>
+                        <path d="M4 15.5l14-2.5"/>
+                        <path d="M11 8.5c0-1.5 1.3-2.5 2.5-2.5S16 7 16 8.5"/>
+                        <circle cx="13.5" cy="4.2" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
                     <span class="text-[10px] text-brand-gold-dark">✦</span>
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
+                    <!-- Bulldozer Icon -->
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="6" width="7" height="6" rx="1"/>
+                        <path d="M4 12h11v3H4z"/>
+                        <rect x="3" y="15" width="13" height="3.5" rx="1.75"/>
+                        <circle cx="5.2" cy="16.75" r="0.7" fill="currentColor" stroke="none"/>
+                        <circle cx="9.5" cy="16.75" r="0.7" fill="currentColor" stroke="none"/>
+                        <circle cx="13.8" cy="16.75" r="0.7" fill="currentColor" stroke="none"/>
+                        <path d="M15 13.5h3.5M19.5 10.5c1 2 1 5.5 0 7.5h-1.5v-7.5h1.5z"/>
+                    </svg>
                     <span class="h-[1px] w-8 bg-brand-gold/40"></span>
                 </div>
                 <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block leading-snug">Find Your Studio Match</span>
                 <h2 id="table-quiz-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-brand-oak mb-1">Which Side of the Table Are You?</h2>
                 <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
-                    Choose a doorway below, then tell us where you want to create—we will match you with the right kit or table seat.
+                    Choose a doorway below, then tell us where you want to create—we will match you with every kit, journal, or table seat on that side.
                 </p>
             </div>
 
@@ -563,7 +595,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 
                 <!-- DOOR 01: THE PALETTE KNIFE ATELIER -->
-                <button type="button" id="door-btn-atelier" onclick="selectTableDoor('atelier')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-4 sm:p-5 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
+                <button type="button" id="door-btn-atelier" onclick="selectTableDoor('atelier')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-4 sm:p-5 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none cursor-pointer">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-brand-gold/40">
@@ -581,13 +613,13 @@
                         </p>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-brand-gold/15 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-wider text-brand-oak">
-                        <span>Play with texture &amp; color</span>
+                        <span id="door-status-atelier">Select Door 01</span>
                         <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
                     </div>
                 </button>
 
                 <!-- DOOR 02: THE BULLDOZER KITCHEN -->
-                <button type="button" id="door-btn-bulldozer" onclick="selectTableDoor('bulldozer')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-4 sm:p-5 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
+                <button type="button" id="door-btn-bulldozer" onclick="selectTableDoor('bulldozer')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-4 sm:p-5 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none cursor-pointer">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="bg-brand-oak text-brand-gold font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full">
@@ -605,7 +637,7 @@
                         </p>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-brand-gold/15 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-wider text-brand-oak">
-                        <span>Clear the clutter &amp; cook calmly</span>
+                        <span id="door-status-bulldozer">Select Door 02</span>
                         <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
                     </div>
                 </button>
@@ -620,38 +652,25 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
-                    <button type="button" id="place-btn-home" onclick="selectTablePlace('home')" class="place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
+                    <button type="button" id="place-btn-home" onclick="selectTablePlace('home')" class="place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs cursor-pointer">
                         At My Own Counter (Ship to Me)
                     </button>
-                    <button type="button" id="place-btn-studio" onclick="selectTablePlace('studio')" class="place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
+                    <button type="button" id="place-btn-studio" onclick="selectTablePlace('studio')" class="place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs cursor-pointer">
                         Around the Studio Table (McKinney / DFW)
                     </button>
                 </div>
 
-                <!-- TAILORED RECOMMENDATION CARD -->
-                <div id="table-result-card" class="hidden bg-botanical-dark text-brand-light rounded-2xl p-5 border border-brand-gold/45 shadow-lg">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                        <div class="space-y-1">
-                            <span id="result-badge" class="inline-block bg-brand-gold text-brand-oak font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full">
-                                Your Studio Match
-                            </span>
-                            <h4 id="result-title" class="font-serif text-lg sm:text-xl font-bold text-brand-sand">
-                                Recommendation Title
-                            </h4>
-                            <p id="result-desc" class="font-sans text-xs text-brand-light/90 leading-relaxed">
-                                Recommendation description goes here.
-                            </p>
-                        </div>
-                        <div class="shrink-0 flex flex-col items-center gap-1.5 w-full sm:w-auto">
-                            <a id="result-primary-cta" href="shoppe.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[10px] font-bold uppercase tracking-wider py-3 px-5 rounded-full hover:bg-brand-sand transition-all shadow-md whitespace-nowrap">
-                                <span id="result-cta-text">Explore Match</span>
-                                <span class="shrink-0">&rarr;</span>
-                            </a>
-                            <a id="result-secondary-cta" href="shoppe.html" class="text-[11px] font-serif italic text-brand-sand/80 hover:text-brand-gold underline transition-colors">
-                                Or view all options
-                            </a>
-                        </div>
+                <!-- TAILORED RECOMMENDATION LIST (SHOWS ALL MATCHING OPTIONS FOR THAT DOOR + PLACE) -->
+                <div id="table-result-card" class="hidden bg-botanical-dark text-brand-light rounded-2xl p-5 border border-brand-gold/45 shadow-lg space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-gold/20 pb-2.5">
+                        <span id="result-badge" class="inline-block bg-brand-gold text-brand-oak font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full">
+                            Your Studio Matches
+                        </span>
+                        <a id="result-secondary-cta" href="shoppe.html" class="text-[11px] font-serif italic text-brand-sand/85 hover:text-brand-gold underline transition-colors">
+                            Browse full Shoppe &rarr;
+                        </a>
                     </div>
+                    <div id="result-items-list" class="space-y-3"></div>
                 </div>
             </div>
         </div>
@@ -813,44 +832,109 @@
 
         const tableMatches = {
             'atelier-home': {
-                badge: 'Door 01 • Shipped to Your Counter',
-                title: 'The Keepsake Cake Kit ($68)',
-                desc: 'Sculpt a permanent 3D cake keepsake at home with whipped sculpting paste, pigments, palette knives, mixed-media florals (paper, plaster, foam & dried), and a 15g pouch of textural toppings & sparkle accents.',
-                primaryHref: 'https://square.link/u/SzGbYrG0',
-                primaryText: 'Order Keepsake Kit ($68)',
-                external: true,
+                badge: 'Door 01 • At Your Own Counter (Shipped Nationwide)',
                 secondaryHref: 'shoppe.html',
-                secondaryText: 'See full kit photos in the Shoppe'
+                secondaryText: 'See all kits & custom commissions in the Shoppe →',
+                items: [
+                    {
+                        title: 'The Keepsake Cake Kit ($68)',
+                        desc: 'Sculpt a permanent 3D cake keepsake at home with whipped sculpting paste, pigments, palette knives, mixed-media florals (paper, plaster, foam & dried), and sparkle toppings.',
+                        href: 'https://square.link/u/SzGbYrG0',
+                        cta: 'Order Kit ($68)',
+                        external: true
+                    },
+                    {
+                        title: 'Custom Wedding & Milestone Keepsake Cakes',
+                        desc: 'Commission a permanent 3D cake sculpture (4" Mini or 8" Classic) matched to your real event cake for shelf, table, or wall display.',
+                        href: 'shoppe.html',
+                        cta: 'View Custom Details',
+                        external: false
+                    }
+                ]
             },
             'atelier-studio': {
-                badge: 'Door 01 • Live McKinney & DFW Table',
-                title: '3D Keepsake Cake Studio Seat ($85)',
-                desc: 'Pull up a chair at an upcoming studio session. All 3D forms, palette knives, sculpting paste, mixed-media florals, and sparkle accents are waiting at your seat—take home your finished sculpture boxed safely.',
-                primaryHref: 'https://square.link/u/hNKitO2s',
-                primaryText: 'Reserve Studio Seat ($85)',
-                external: true,
+                badge: 'Door 01 • Around the Studio Table (McKinney & DFW)',
                 secondaryHref: 'workshop.html',
-                secondaryText: 'Explore all workshop dates & private tables'
+                secondaryText: 'Compare all workshop formats →',
+                items: [
+                    {
+                        title: '3D Keepsake Cake Studio Seat ($85 / Seat)',
+                        desc: 'Pull up a chair at an upcoming public studio session. All 3D forms, palette knives, sculpting paste, mixed-media florals, and sparkle accents are waiting at your seat.',
+                        href: 'https://square.link/u/hNKitO2s',
+                        cta: 'Reserve Seat ($85)',
+                        external: true
+                    },
+                    {
+                        title: 'Private Social Celebrations (Starts at $950)',
+                        desc: 'Turnkey mobile studio setup in your home, club room, or DFW venue for up to 10 guests—sculpt permanent 3D keepsake cakes or decorate fresh local DFW mini cakes.',
+                        href: 'workshop.html#tiers',
+                        cta: 'View Private Options',
+                        external: false
+                    },
+                    {
+                        title: 'Designing Resilience Corporate Workshop (Starts at $1,450)',
+                        desc: 'A 2-hour screen-free team reset at your office or DFW venue (up to 10 seats, plus hybrid shipped kits for remote teammates). Includes the Guided Journal.',
+                        href: 'corporate.html',
+                        cta: 'View Corporate Reset',
+                        external: false
+                    }
+                ]
             },
             'bulldozer-home': {
-                badge: 'Door 02 • Shipped to Your Kitchen Counter',
-                title: 'Deconstructed Recipes: Journal & Staging System ($48)',
-                desc: 'Clear out measuring-cup clutter with our bound 1-step-per-page recipe journal, tear-away Tare-to-Zero prep & staging pad, and Cake Crew sticker pack with built-in Pause Points.',
-                primaryHref: 'https://square.link/u/1VoR2TeL',
-                primaryText: 'Order 3-Piece Bundle ($48)',
-                external: true,
+                badge: 'Door 02 • At Your Kitchen Counter (Shipped Nationwide)',
                 secondaryHref: 'shoppe.html',
-                secondaryText: 'View sample pages & refill packs in the Shoppe'
+                secondaryText: 'See sample pages in the Shoppe →',
+                items: [
+                    {
+                        title: 'Deconstructed Recipes: Complete 3-Piece Bundle ($48)',
+                        desc: 'Our flagship counter system: the bound 1-step-per-page Recipe Journal, tear-away Tare-to-Zero Prep & Staging Pad, and Cook-to-Calm Sticker Pack.',
+                        href: 'https://square.link/u/1VoR2TeL',
+                        cta: 'Order 3-Piece Bundle ($48)',
+                        external: true
+                    },
+                    {
+                        title: 'Deconstructed Recipes Journal Only ($32)',
+                        desc: 'Standalone bound step-by-step recipe journal with Kitchen Command Center, visual setup guide, and customizable color-in edge tabs.',
+                        href: 'https://square.link/u/Se9vbTjW',
+                        cta: 'Order Journal ($32)',
+                        external: true
+                    },
+                    {
+                        title: 'Prep & Staging Pad + Sticker Pack Refill ($22)',
+                        desc: 'Replacement tear-away gram conversion & staging sheets plus Cake Crew buddies, tool badges, and Pause Point stickers.',
+                        href: 'https://square.link/u/Scm0Zt30',
+                        cta: 'Order Refill ($22)',
+                        external: true
+                    },
+                    {
+                        title: 'Bake to Baseline: The Guided Journal ($40)',
+                        desc: 'Spiral-bound capacity check-in and sensory planning companion—map low-energy boxed-mix resets or full scratch bakes without kitchen overwhelm.',
+                        href: 'https://square.link/u/ZMTDyOFQ',
+                        cta: 'Order Guided Journal ($40)',
+                        external: true
+                    }
+                ]
             },
             'bulldozer-studio': {
-                badge: 'Door 02 • Live 90-Minute McKinney Session',
-                title: 'Deconstruct Your Own Recipe Workshop ($95)',
-                desc: 'Bring 1–2 chaotic family recipes or saved blog links to our studio table. We will convert them into single-bowl grams together—includes the complete $48 Journal, Staging Pad & Sticker bundle.',
-                primaryHref: 'https://square.link/u/vIirtUDZ',
-                primaryText: 'Reserve Recipe Workshop ($95)',
-                external: true,
+                badge: 'Door 02 • Around the Studio Table (McKinney & DFW)',
                 secondaryHref: 'workshop.html',
-                secondaryText: 'See full workshop details'
+                secondaryText: 'See full workshop details →',
+                items: [
+                    {
+                        title: 'Deconstruct Your Own Recipe Workshop ($95 / Seat)',
+                        desc: '90-minute hands-on McKinney studio session. Bring 1–2 chaotic family recipes or saved blog links and untangle them into calm, Tare-to-Zero gram pages—includes the complete $48 3-Piece Bundle.',
+                        href: 'https://square.link/u/vIirtUDZ',
+                        cta: 'Reserve Seat ($95)',
+                        external: true
+                    },
+                    {
+                        title: 'Private Recipe-Deconstruction Party (Starts at $950)',
+                        desc: 'Gather friends or family at your home or DFW venue for a private recipe-mapping party—every guest takes home their own Deconstructed Recipes journal bundle.',
+                        href: 'workshop.html#tiers',
+                        cta: 'Inquire for Group',
+                        external: false
+                    }
+                ]
             }
         };
 
@@ -860,31 +944,40 @@
             const bulldozerBtn = document.getElementById('door-btn-bulldozer');
             const atelierCheck = document.getElementById('door-check-atelier');
             const bulldozerCheck = document.getElementById('door-check-bulldozer');
+            const atelierStatus = document.getElementById('door-status-atelier');
+            const bulldozerStatus = document.getElementById('door-status-bulldozer');
 
             if (door === 'atelier') {
                 atelierBtn.classList.add('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
                 atelierBtn.classList.remove('border-brand-gold/35');
                 atelierCheck.classList.add('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
                 atelierCheck.classList.remove('text-transparent');
+                if (atelierStatus) atelierStatus.textContent = 'Selected • Now choose Step 2 below ↓';
 
                 bulldozerBtn.classList.remove('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
                 bulldozerBtn.classList.add('border-brand-gold/35');
                 bulldozerCheck.classList.remove('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
                 bulldozerCheck.classList.add('text-transparent');
+                if (bulldozerStatus) bulldozerStatus.textContent = 'Select Door 02';
             } else {
                 bulldozerBtn.classList.add('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
                 bulldozerBtn.classList.remove('border-brand-gold/35');
                 bulldozerCheck.classList.add('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
                 bulldozerCheck.classList.remove('text-transparent');
+                if (bulldozerStatus) bulldozerStatus.textContent = 'Selected • Now choose Step 2 below ↓';
 
                 atelierBtn.classList.remove('border-brand-gold', 'ring-2', 'ring-brand-gold/30', 'bg-white');
                 atelierBtn.classList.add('border-brand-gold/35');
                 atelierCheck.classList.remove('bg-brand-gold', 'text-brand-oak', 'border-brand-gold');
                 atelierCheck.classList.add('text-transparent');
+                if (atelierStatus) atelierStatus.textContent = 'Select Door 01';
             }
 
             const step2 = document.getElementById('table-step-2');
-            if (step2) step2.classList.remove('hidden');
+            if (step2) {
+                step2.classList.remove('hidden');
+                step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
             updateTableResult();
         }
 
@@ -894,11 +987,11 @@
             const studioBtn = document.getElementById('place-btn-studio');
 
             if (place === 'home') {
-                homeBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-oak bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-sm';
-                studioBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs';
+                homeBtn.className = 'place-btn py-2.5 px-4 rounded-full border-2 border-brand-oak bg-brand-oak text-brand-sand font-sans text-[11px] font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer';
+                studioBtn.className = 'place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs cursor-pointer';
             } else {
-                studioBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-oak bg-brand-oak text-brand-sand font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-sm';
-                homeBtn.className = 'place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs';
+                studioBtn.className = 'place-btn py-2.5 px-4 rounded-full border-2 border-brand-oak bg-brand-oak text-brand-sand font-sans text-[11px] font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer';
+                homeBtn.className = 'place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs cursor-pointer';
             }
 
             updateTableResult();
@@ -912,25 +1005,31 @@
 
             const resultCard = document.getElementById('table-result-card');
             document.getElementById('result-badge').textContent = match.badge;
-            document.getElementById('result-title').textContent = match.title;
-            document.getElementById('result-desc').textContent = match.desc;
-
-            const primaryCta = document.getElementById('result-primary-cta');
-            primaryCta.href = match.primaryHref;
-            if (match.external) {
-                primaryCta.target = '_blank';
-                primaryCta.rel = 'noopener';
-            } else {
-                primaryCta.removeAttribute('target');
-                primaryCta.removeAttribute('rel');
-            }
-            document.getElementById('result-cta-text').textContent = match.primaryText;
 
             const secondaryCta = document.getElementById('result-secondary-cta');
             secondaryCta.href = match.secondaryHref;
             secondaryCta.textContent = match.secondaryText;
 
+            const itemsList = document.getElementById('result-items-list');
+            itemsList.innerHTML = match.items.map(item => `
+                <div class="bg-brand-card/75 rounded-xl p-3.5 sm:p-4 border border-brand-gold/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
+                    <div class="space-y-1">
+                        <h4 class="font-serif text-base sm:text-lg font-bold text-brand-sand leading-snug">
+                            ${item.title}
+                        </h4>
+                        <p class="font-sans text-xs text-brand-light/85 leading-relaxed">
+                            ${item.desc}
+                        </p>
+                    </div>
+                    <a href="${item.href}" ${item.external ? 'target="_blank" rel="noopener"' : ''} class="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[10px] font-bold uppercase tracking-wider py-2.5 px-4 rounded-full hover:bg-brand-sand transition-all shadow-sm whitespace-nowrap">
+                        <span>${item.cta}</span>
+                        <span class="shrink-0">&rarr;</span>
+                    </a>
+                </div>
+            `).join('');
+
             resultCard.classList.remove('hidden');
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     </script>
 </body>
