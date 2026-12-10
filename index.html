@@ -78,6 +78,27 @@
 </head>
 <body class="font-sans bg-brand-light text-brand-dark antialiased bg-texture select-none">
 
+    <!-- =========================================================================
+         OPTIONAL PREMIERE ANNOUNCEMENT RIBBON (EDIT OR COMMENT OUT ANYTIME)
+         To hide when nothing new is premiering, wrap this block in HTML comments.
+    ========================================================================== -->
+    <div id="premiere-ribbon" class="bg-brand-card text-brand-sand border-b border-brand-gold/25 px-4 py-2 text-center relative z-50">
+        <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 pr-6 text-[11px] sm:text-xs font-sans">
+            <span class="text-brand-gold shrink-0">✦</span>
+            <p class="leading-snug">
+                <span class="font-bold uppercase tracking-wider text-brand-gold text-[10px] mr-1.5">New on the Table:</span>
+                <span>Dimple’s feature interview in <em>Bold Journey Magazine</em> &amp; new essays on <em>Bake to Baseline</em></span>
+                <a href="press.html" class="inline-flex items-center gap-1 font-bold text-brand-gold hover:text-white underline underline-offset-4 ml-1.5 whitespace-nowrap">
+                    <span>Read &amp; Listen</span>
+                    <span>&rarr;</span>
+                </a>
+            </p>
+        </div>
+        <button type="button" onclick="dismissPremiereRibbon()" aria-label="Dismiss announcement" class="absolute right-3 top-1/2 -translate-y-1/2 text-brand-sand/60 hover:text-brand-gold text-base leading-none p-1 focus:outline-none">
+            &times;
+        </button>
+    </div>
+
     <!-- STANDARDIZED CLEAN NAVIGATION -->
     <nav class="sticky top-0 bg-brand-oak/95 backdrop-blur-lg shadow-md z-50 border-b border-brand-gold/10">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
@@ -354,10 +375,36 @@
                         <p>You do not need to be a professional baker, you do not need fine art experience, and nobody is grading your work. You just need a comfortable table and a little time to make something with your hands.</p>
                     </div>
                     
-                    <div class="mt-6 text-[10px] font-bold tracking-widest uppercase font-sans">
-                        <a href="https://baketobaseline.substack.com/" target="_blank" rel="noopener" class="text-brand-oak border-b-2 border-brand-gold hover:text-brand-gold transition pb-0.5">
-                            Read the Story on Substack &rarr;
-                        </a>
+                    <!-- =========================================================================
+                         FROM THE STUDIO TABLE — PREMIERE SPOTLIGHT CARD
+                         Swap the badge, title, summary, and link below whenever a new
+                         podcast episode, interview, or Substack essay drops!
+                    ========================================================================== -->
+                    <div class="mt-6 bg-brand-cream storybook-frame rounded-2xl border border-brand-gold/35 p-4 sm:p-5 shadow-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1.5 bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-brand-gold/40">
+                                <span>✦</span>
+                                <span>From the Studio Table &bull; Featured</span>
+                            </span>
+                            <a href="press.html" class="text-[10px] font-sans font-bold uppercase tracking-wider text-brand-oak/75 hover:text-brand-gold-dark underline underline-offset-4 transition-colors">
+                                All Press &amp; Essays &rarr;
+                            </a>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-oak leading-snug mb-1">
+                            Bold Journey Magazine: Meet Dimple McKinney
+                        </h3>
+                        <p class="text-xs text-brand-dark/80 font-sans leading-relaxed mb-3">
+                            A candid conversation on 20 years in nursing, letting go of perfectionism at the counter, and building low-overwhelm tactile spaces.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 text-[10px] font-bold tracking-widest uppercase font-sans">
+                            <a href="https://boldjourney.com/meet-dimple-mckinney" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-brand-oak text-brand-sand py-2 px-4 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-xs">
+                                <span>Read the Feature</span>
+                                <span>&rarr;</span>
+                            </a>
+                            <a href="https://baketobaseline.substack.com/" target="_blank" rel="noopener" class="text-brand-oak border-b-2 border-brand-gold hover:text-brand-gold-dark transition pb-0.5">
+                                Latest on Substack &rarr;
+                            </a>
+                        </div>
                     </div>
                 </div>
                 
@@ -631,6 +678,18 @@
                 return false;
             }
         });
+
+        // Dismissible Top Premiere Announcement Ribbon
+        const premiereRibbon = document.getElementById('premiere-ribbon');
+        function dismissPremiereRibbon() {
+            if (premiereRibbon) premiereRibbon.classList.add('hidden');
+            try { sessionStorage.setItem('gs_premiere_dismissed', '1'); } catch (e) {}
+        }
+        try {
+            if (premiereRibbon && sessionStorage.getItem('gs_premiere_dismissed')) {
+                premiereRibbon.classList.add('hidden');
+            }
+        } catch (e) {}
 
         // Floating Welcome Pop-Up (triggers gently after 2.5s once per browser session)
         const cheatSheetPopup = document.getElementById('cheat-sheet-popup');
