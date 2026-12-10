@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -30,8 +30,8 @@
                         'brand-cream': '#FAF7F2'      /* Warm Antique Card Cream */
                     },
                     fontFamily: {
-                        'serif': ['"Fraunces"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
                         'caveat': ['"Caveat"', 'cursive']
                     }
                 }
@@ -40,6 +40,17 @@
     </script>
     <style>
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 50% 42%, rgba(248, 243, 234, 0.78) 0%, rgba(244, 239, 230, 0.35) 65%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 0 5px rgba(250, 247, 242, 0.55), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+        }
 
         /* Comprehensive Image Protection */
         img {
@@ -109,11 +120,11 @@
     </nav>
 
     <!-- HEADER SECTION -->
-    <header class="text-center py-16 md:py-20 px-6 bg-brand-oak border-b border-brand-gold/10 relative overflow-hidden">
+    <header class="text-center py-16 md:py-20 px-6 bg-botanical-parchment border-b border-brand-gold/25 relative overflow-hidden">
         <div class="max-w-3xl mx-auto relative z-10">
-            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold block mb-2 leading-snug">Studio Goods &amp; Counter Tools</span>
-            <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-sand leading-tight tracking-normal mb-4 text-balance">The Handcrafted Shoppe &amp; Studio</h1>
-            <p class="font-serif italic text-base md:text-lg text-brand-light/80 leading-relaxed max-w-2xl mx-auto">
+            <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2 leading-snug">Studio Goods &amp; Counter Tools</span>
+            <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-oak leading-tight tracking-normal mb-4 text-balance">The Handcrafted Shoppe &amp; Studio</h1>
+            <p class="font-serif italic text-base md:text-lg text-brand-dark leading-relaxed max-w-2xl mx-auto">
                 At-home studio kits, our step-by-step Deconstructed Recipes journal and staging pad, guided journals, and custom keepsake cake art designed to give your hands a quiet, grounding rhythm without kitchen mess or setup stress.
             </p>
         </div>
@@ -146,7 +157,7 @@
             <div id="shoppe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 items-stretch">
                 
                 <!-- CARD 1: DECONSTRUCTED RECIPES JOURNAL & STAGING BUNDLE (FEATURED SPOTLIGHT - 2 COLS) -->
-                <div class="shoppe-card bg-brand-cream rounded-3xl border-2 border-brand-gold/40 p-6 sm:p-8 lg:p-9 shadow-md hover:shadow-xl hover:border-brand-gold transition-all flex flex-col md:flex-row gap-6 lg:gap-10 justify-between md:col-span-2 lg:col-span-2" data-category="recipes">
+                <div class="shoppe-card relative bg-brand-cream storybook-frame rounded-3xl border-2 border-brand-gold/40 p-6 sm:p-8 lg:p-9 shadow-md hover:shadow-xl hover:border-brand-gold transition-all flex flex-col md:flex-row gap-6 lg:gap-10 justify-between md:col-span-2 lg:col-span-2" data-category="recipes">
                     
                     <!-- Left: Images -->
                     <div class="w-full md:w-1/2 flex flex-col justify-between">
@@ -241,7 +252,7 @@
                 </div>
 
                 <!-- CARD 2: THE KEEPSAKE CAKE KIT (3D ONLY - NO FLAT CANVAS) -->
-                <div class="shoppe-card bg-brand-cream rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="kits">
+                <div class="shoppe-card bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="kits">
                     <div>
                         <div class="w-full h-56 sm:h-60 rounded-2xl overflow-hidden border border-brand-gold/30 mb-3.5 relative bg-brand-oak shadow-inner">
                             <img loading="lazy" decoding="async" id="keepsake-kit-image" src="images/IMG_7507.jpeg" alt="The Keepsake Cake Kit Full Spread" class="w-full h-full object-cover transition-opacity duration-300">
@@ -276,14 +287,14 @@
                         <div class="font-serif font-bold text-brand-oak text-xl sm:text-2xl mb-2.5">$68.00</div>
                         
                         <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed mb-4">
-                            A permanent piece of cake art you keep forever. Tint your sculpting paste with seasonal acrylic colors to pipe, spread, and build textured designs onto a 3D cake form. Dries to a durable keepsake finish for display on a table or shelf. Includes full tool set, pigments, dried botanicals, and studio workmat.
+                            A permanent piece of cake art you keep forever. Tint your sculpting paste with seasonal acrylic colors to pipe, spread, and build textured designs onto a 3D cake form. Dries to a durable keepsake finish for display on a table or shelf. Includes full tool set, pigments, mixed-media florals (paper, plaster, foam &amp; dried), textural toppings &amp; sparkle accents, and studio workmat.
                         </p>
                     </div>
                     
                     <div>
                         <ul class="text-xs sm:text-sm font-sans text-brand-dark/85 space-y-2 mb-4 pb-3 border-b border-brand-gold/15">
                             <li>✦ Dries to a permanent finish you keep forever.</li>
-                            <li>✦ Includes full tool set, acrylic colors and studio workmat.</li>
+                            <li>✦ Includes full tool set, acrylic colors, mixed-media florals, textural toppings &amp; workmat.</li>
                             <li>✦ Ships nationwide in sturdy protective packaging.</li>
                         </ul>
                         
@@ -296,7 +307,7 @@
                 </div>
 
                 <!-- CARD 3: THE GUIDED JOURNAL -->
-                <div class="shoppe-card bg-brand-cream rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="books">
+                <div class="shoppe-card bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="books">
                     <div>
                         <div class="w-full h-56 sm:h-60 rounded-2xl overflow-hidden border border-brand-gold/25 mb-3.5 relative bg-brand-oak shadow-inner">
                             <img loading="lazy" decoding="async" id="journal-main-image" src="images/Cover Image.png" alt="Bake to Baseline Guided Journal Cover" class="w-full h-full object-contain transition-opacity duration-300">
@@ -358,7 +369,7 @@
                 </div>
 
                 <!-- CARD 4: WEDDING & MILESTONE KEEPSAKE CAKES (3D - TABLE, SHELF, OR WALL) -->
-                <div class="shoppe-card bg-brand-cream rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="custom">
+                <div class="shoppe-card bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="custom">
                     <div>
                         <div class="w-full h-56 sm:h-60 rounded-2xl overflow-hidden border border-brand-gold/30 mb-3.5 relative bg-brand-oak shadow-inner">
                             <img loading="lazy" decoding="async" id="art-main-image" src="images/IMG_7606.jpeg" alt="Wedding and Milestone Keepsake Cake" class="w-full h-full object-cover transition-opacity duration-300">
@@ -415,14 +426,14 @@
                 </div>
 
                 <!-- CARD 5: BESPOKE CELEBRATION CAKES (GENERIC CUSTOM BESPOKE BAKES) -->
-                <div class="shoppe-card bg-brand-cream rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="custom">
+                <div class="shoppe-card bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/30 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-brand-gold/60 transition-all flex flex-col justify-between" data-category="custom">
                     <div>
                         <div class="w-full h-56 sm:h-60 rounded-2xl overflow-hidden border border-brand-gold/30 mb-3.5 relative bg-brand-oak shadow-inner">
                             <img loading="lazy" decoding="async" id="bespoke-art-image" src="images/Arati's Birthday Cake 40th.jpg" alt="Bespoke Celebration Cake" class="w-full h-full object-cover transition-opacity duration-300">
                         </div>
                         
                         <div class="grid grid-cols-4 gap-1.5 w-full mb-3.5">
-                            <button type="button" onclick="swapProductImage('bespoke-art-image', 'bespoke-thumb', 'images/Arati\'s Birthday Cake 40th.jpg', this)" class="bespoke-thumb active border-2 border-brand-gold rounded-xl overflow-hidden bg-brand-oak p-0.5 shadow-sm transition-all focus:outline-none">
+                            <button type="button" onclick="swapProductImage('bespoke-art-image', 'bespoke-thumb', 'images/Arati's Birthday Cake 40th.jpg', this)" class="bespoke-thumb active border-2 border-brand-gold rounded-xl overflow-hidden bg-brand-oak p-0.5 shadow-sm transition-all focus:outline-none">
                                 <img loading="lazy" decoding="async" src="images/Arati's Birthday Cake 40th.jpg" alt="Palette Knife Celebration Cake" class="w-full h-9 sm:h-10 object-cover rounded-md">
                             </button>
                             <button type="button" onclick="swapProductImage('bespoke-art-image', 'bespoke-thumb', 'images/Full Side View Lemon Cake.jpg', this)" class="bespoke-thumb border-2 border-transparent hover:border-brand-gold/50 rounded-xl overflow-hidden bg-brand-oak p-0.5 shadow-sm transition-all focus:outline-none">
@@ -509,6 +520,15 @@
             </div>
         </div>
     </section>
+
+    <!-- PANORAMIC STORYBOOK CHASE FOOTER BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
+        </div>
+    </div>
 
     <!-- STANDARDIZED FOOTER -->
     <footer class="bg-brand-dark text-brand-gray border-t border-brand-gold/20 font-sans text-xs">
@@ -714,7 +734,7 @@
                 backBtn.classList.add('hidden');
 
                 if (productName.includes('Wedding & Milestone')) {
-                    helperText.textContent = "Let us know your event date, whether you are interested in a 4\" Mini or 8\" Classic 3D keepsake (for shelf, tabletop, or wall display), and any reference photos you have.";
+                    helperText.textContent = "Let us know your event date, whether you are interested in a 4" Mini or 8" Classic 3D keepsake (for shelf, tabletop, or wall display), and any reference photos you have.";
                 } else if (productName.includes('Bespoke Celebration Cakes')) {
                     helperText.textContent = "Let us know your event date, estimated guest count, and your vision for the cake. We will reach out to discuss availability and details.";
                 } else {
