@@ -151,6 +151,12 @@
                             <span class="shrink-0">&rarr;</span>
                         </a>
                     </div>
+                    <div class="mt-4">
+                        <button type="button" onclick="openTableQuizModal()" class="inline-flex items-center gap-1.5 font-serif italic text-sm sm:text-base text-brand-oak hover:text-brand-gold-dark underline underline-offset-4 transition-colors">
+                            <span>Not sure where to start? Take the 2-click table check-in</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
                 </div>
                 <div class="relative flex justify-center items-center">
                     <div class="absolute -inset-4 bg-brand-gold/15 rounded-3xl blur-2xl pointer-events-none"></div>
@@ -171,127 +177,6 @@
         </div>
 
     </header>
-
-    <!-- INTERACTIVE PATH SELECTOR: WHICH SIDE OF THE TABLE ARE YOU? -->
-    <section id="table-selector" class="py-12 md:py-16 bg-brand-light border-b border-brand-gold/25">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/35 p-6 sm:p-8 md:p-10 shadow-md">
-                
-                <!-- Header -->
-                <div class="text-center max-w-2xl mx-auto mb-7">
-                    <div class="flex items-center justify-center gap-3 mb-2 text-brand-gold/75" aria-hidden="true">
-                        <span class="h-[1px] w-10 bg-brand-gold/40"></span>
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
-                        <span class="text-[10px] text-brand-gold-dark">✦</span>
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
-                        <span class="h-[1px] w-10 bg-brand-gold/40"></span>
-                    </div>
-                    <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block mb-1 leading-snug">A Quick Counter Check-In</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-brand-oak mb-2">Which Side of the Table Are You?</h2>
-                    <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
-                        Choose a doorway below, then tell us where you want to create—we will match you with the right kit or table seat.
-                    </p>
-                </div>
-
-                <!-- STEP 1: TWO STORYBOOK DOORS -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6">
-                    
-                    <!-- DOOR 01: THE PALETTE KNIFE ATELIER -->
-                    <button type="button" id="door-btn-atelier" onclick="selectTableDoor('atelier')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-5 sm:p-6 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-brand-gold/40">
-                                    Door 01 &bull; Flour Shoppe Studios
-                                </span>
-                                <span id="door-check-atelier" class="w-6 h-6 rounded-full border border-brand-gold/40 flex items-center justify-center text-xs font-bold text-transparent group-hover:border-brand-gold transition-colors">
-                                    ✓
-                                </span>
-                            </div>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-oak mb-1.5 group-hover:text-brand-gold-dark transition-colors">
-                                The Palette Knife Atelier
-                            </h3>
-                            <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
-                                Palette knives, whipped sculpting paste, mixed-media florals (paper, plaster, foam &amp; dried blooms), and sparkle toppings—zero baking required.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-brand-gold/15 flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider text-brand-oak">
-                            <span>Play with texture &amp; color</span>
-                            <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </div>
-                    </button>
-
-                    <!-- DOOR 02: THE BULLDOZER KITCHEN -->
-                    <button type="button" id="door-btn-bulldozer" onclick="selectTableDoor('bulldozer')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-5 sm:p-6 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="bg-brand-oak text-brand-gold font-sans font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">
-                                    Door 02 &bull; Kitchen Calm
-                                </span>
-                                <span id="door-check-bulldozer" class="w-6 h-6 rounded-full border border-brand-gold/40 flex items-center justify-center text-xs font-bold text-transparent group-hover:border-brand-gold transition-colors">
-                                    ✓
-                                </span>
-                            </div>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-oak mb-1.5 group-hover:text-brand-gold-dark transition-colors">
-                                The Bulldozer Kitchen
-                            </h3>
-                            <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
-                                Zero-math Tare-to-Zero recipe deconstruction, tear-away counter staging pads, and Cake Crew stickers to clear away kitchen overwhelm.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-brand-gold/15 flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider text-brand-oak">
-                            <span>Clear the clutter &amp; cook calmly</span>
-                            <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </div>
-                    </button>
-
-                </div>
-
-                <!-- STEP 2: SETTING TOGGLE (APPEARS ONCE A DOOR IS PICKED) -->
-                <div id="table-step-2" class="hidden pt-5 border-t border-brand-gold/25 transition-all">
-                    <div class="text-center mb-4">
-                        <span class="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-brand-gold-dark block mb-1">Step 2 of 2</span>
-                        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-oak">Where are we creating?</h3>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto mb-6">
-                        <button type="button" id="place-btn-home" onclick="selectTablePlace('home')" class="place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
-                            At My Own Counter (Ship to Me)
-                        </button>
-                        <button type="button" id="place-btn-studio" onclick="selectTablePlace('studio')" class="place-btn py-3 px-5 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-xs font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
-                            Around the Studio Table (McKinney / DFW)
-                        </button>
-                    </div>
-
-                    <!-- TAILORED RECOMMENDATION CARD -->
-                    <div id="table-result-card" class="hidden bg-botanical-dark text-brand-light rounded-2xl p-5 sm:p-7 border border-brand-gold/45 shadow-lg max-w-3xl mx-auto">
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-                            <div class="space-y-1.5">
-                                <span id="result-badge" class="inline-block bg-brand-gold text-brand-oak font-sans font-bold text-[9px] uppercase tracking-widest px-3 py-0.5 rounded-full">
-                                    Your Studio Match
-                                </span>
-                                <h4 id="result-title" class="font-serif text-xl sm:text-2xl font-bold text-brand-sand">
-                                    Recommendation Title
-                                </h4>
-                                <p id="result-desc" class="font-sans text-xs sm:text-sm text-brand-light/90 leading-relaxed">
-                                    Recommendation description goes here.
-                                </p>
-                            </div>
-                            <div class="shrink-0 flex flex-col items-center gap-2 w-full sm:w-auto">
-                                <a id="result-primary-cta" href="shoppe.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-brand-sand transition-all shadow-md whitespace-nowrap">
-                                    <span id="result-cta-text">Explore Match</span>
-                                    <span class="shrink-0">&rarr;</span>
-                                </a>
-                                <a id="result-secondary-cta" href="shoppe.html" class="text-[11px] font-serif italic text-brand-sand/80 hover:text-brand-gold underline transition-colors">
-                                    Or view all options
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
 
     <!-- 1. ARTISTIC PHILOSOPHY: ACROSS ALL MEDIUMS (HOMAGE TO PASTRY CHEFS & BAKERS) -->
     <section id="philosophy" class="py-16 md:py-20 bg-white border-b border-brand-gold/10">
@@ -581,6 +466,128 @@
         </div>
     </div>
 
+    <!-- ON-DEMAND POP-UP MODAL: WHICH SIDE OF THE TABLE ARE YOU? -->
+    <div id="table-quiz-popup" class="fixed inset-0 bg-brand-oak/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="table-quiz-modal-title">
+        <div id="table-quiz-popup-card" class="relative bg-brand-cream storybook-frame rounded-3xl border-2 border-brand-gold/50 shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <!-- Close Button -->
+            <button type="button" onclick="closeTableQuizModal()" class="absolute top-3.5 right-4 text-brand-dark/45 hover:text-brand-oak text-2xl font-bold leading-none focus:outline-none transition-colors" aria-label="Close pop-up">
+                &times;
+            </button>
+
+            <!-- Header -->
+            <div class="text-center max-w-xl mx-auto mb-6">
+                <div class="flex items-center justify-center gap-3 mb-1.5 text-brand-gold/75" aria-hidden="true">
+                    <span class="h-[1px] w-8 bg-brand-gold/40"></span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="3.5"/><path d="M10.5 12H21M18 12v3M20.5 12v2.5"/></svg>
+                    <span class="text-[10px] text-brand-gold-dark">✦</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="7.5" cy="12" rx="4.5" ry="2.8"/><path d="M12 12h9"/></svg>
+                    <span class="h-[1px] w-8 bg-brand-gold/40"></span>
+                </div>
+                <span class="font-caveat text-2xl sm:text-3xl text-brand-gold-dark block leading-snug">A Quick Counter Check-In</span>
+                <h2 id="table-quiz-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-brand-oak mb-1">Which Side of the Table Are You?</h2>
+                <p class="font-sans text-xs sm:text-sm text-brand-dark/80 leading-relaxed">
+                    Choose a doorway below, then tell us where you want to create—we will match you with the right kit or table seat.
+                </p>
+            </div>
+
+            <!-- STEP 1: TWO STORYBOOK DOORS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                
+                <!-- DOOR 01: THE PALETTE KNIFE ATELIER -->
+                <button type="button" id="door-btn-atelier" onclick="selectTableDoor('atelier')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-4 sm:p-5 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="bg-brand-gold/20 text-brand-gold-dark font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-brand-gold/40">
+                                Door 01 &bull; The Atelier
+                            </span>
+                            <span id="door-check-atelier" class="w-5 h-5 rounded-full border border-brand-gold/40 flex items-center justify-center text-[11px] font-bold text-transparent group-hover:border-brand-gold transition-colors">
+                                ✓
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-oak mb-1 group-hover:text-brand-gold-dark transition-colors">
+                            The Palette Knife Atelier
+                        </h3>
+                        <p class="font-sans text-xs text-brand-dark/80 leading-relaxed">
+                            Palette knives, whipped sculpting paste, mixed-media florals (paper, plaster, foam &amp; dried blooms), and sparkle toppings—zero baking required.
+                        </p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-brand-gold/15 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-wider text-brand-oak">
+                        <span>Play with texture &amp; color</span>
+                        <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
+                    </div>
+                </button>
+
+                <!-- DOOR 02: THE BULLDOZER KITCHEN -->
+                <button type="button" id="door-btn-bulldozer" onclick="selectTableDoor('bulldozer')" class="door-card text-left bg-white/95 hover:bg-white rounded-2xl p-4 sm:p-5 border-2 border-brand-gold/35 hover:border-brand-gold transition-all shadow-xs flex flex-col justify-between group focus:outline-none">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="bg-brand-oak text-brand-gold font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full">
+                                Door 02 &bull; Kitchen Calm
+                            </span>
+                            <span id="door-check-bulldozer" class="w-5 h-5 rounded-full border border-brand-gold/40 flex items-center justify-center text-[11px] font-bold text-transparent group-hover:border-brand-gold transition-colors">
+                                ✓
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-oak mb-1 group-hover:text-brand-gold-dark transition-colors">
+                            The Bulldozer Kitchen
+                        </h3>
+                        <p class="font-sans text-xs text-brand-dark/80 leading-relaxed">
+                            Zero-math Tare-to-Zero recipe deconstruction, tear-away counter staging pads, and Cake Crew stickers to clear away kitchen overwhelm.
+                        </p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-brand-gold/15 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-wider text-brand-oak">
+                        <span>Clear the clutter &amp; cook calmly</span>
+                        <span class="text-brand-gold-dark group-hover:translate-x-1 transition-transform">&rarr;</span>
+                    </div>
+                </button>
+
+            </div>
+
+            <!-- STEP 2: SETTING TOGGLE (APPEARS ONCE A DOOR IS PICKED) -->
+            <div id="table-step-2" class="hidden pt-4 border-t border-brand-gold/25 transition-all">
+                <div class="text-center mb-3">
+                    <span class="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-brand-gold-dark block mb-0.5">Step 2 of 2</span>
+                    <h3 class="font-serif text-lg font-bold text-brand-oak">Where are we creating?</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                    <button type="button" id="place-btn-home" onclick="selectTablePlace('home')" class="place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
+                        At My Own Counter (Ship to Me)
+                    </button>
+                    <button type="button" id="place-btn-studio" onclick="selectTablePlace('studio')" class="place-btn py-2.5 px-4 rounded-full border-2 border-brand-gold/40 bg-white text-brand-oak font-sans text-[11px] font-bold uppercase tracking-wider hover:border-brand-gold transition-all shadow-xs">
+                        Around the Studio Table (McKinney / DFW)
+                    </button>
+                </div>
+
+                <!-- TAILORED RECOMMENDATION CARD -->
+                <div id="table-result-card" class="hidden bg-botanical-dark text-brand-light rounded-2xl p-5 border border-brand-gold/45 shadow-lg">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                        <div class="space-y-1">
+                            <span id="result-badge" class="inline-block bg-brand-gold text-brand-oak font-sans font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full">
+                                Your Studio Match
+                            </span>
+                            <h4 id="result-title" class="font-serif text-lg sm:text-xl font-bold text-brand-sand">
+                                Recommendation Title
+                            </h4>
+                            <p id="result-desc" class="font-sans text-xs text-brand-light/90 leading-relaxed">
+                                Recommendation description goes here.
+                            </p>
+                        </div>
+                        <div class="shrink-0 flex flex-col items-center gap-1.5 w-full sm:w-auto">
+                            <a id="result-primary-cta" href="shoppe.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[10px] font-bold uppercase tracking-wider py-3 px-5 rounded-full hover:bg-brand-sand transition-all shadow-md whitespace-nowrap">
+                                <span id="result-cta-text">Explore Match</span>
+                                <span class="shrink-0">&rarr;</span>
+                            </a>
+                            <a id="result-secondary-cta" href="shoppe.html" class="text-[11px] font-serif italic text-brand-sand/80 hover:text-brand-gold underline transition-colors">
+                                Or view all options
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- REUSABLE SCRIPTS -->
     <script>
         const hamburgerButton = document.getElementById('hamburger-button');
@@ -680,6 +687,43 @@
             } catch (e) {
                 setTimeout(openCheatSheetPopup, 2500);
             }
+        }
+
+        // Interactive "Which Side of the Table Are You?" Pop-Up Modal
+        const tableQuizPopup = document.getElementById('table-quiz-popup');
+        const tableQuizCard = document.getElementById('table-quiz-popup-card');
+
+        function openTableQuizModal() {
+            if (!tableQuizPopup) return;
+            tableQuizPopup.classList.remove('opacity-0', 'pointer-events-none');
+            tableQuizPopup.classList.add('opacity-100');
+            if (tableQuizCard) {
+                tableQuizCard.classList.remove('scale-95');
+                tableQuizCard.classList.add('scale-100');
+            }
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTableQuizModal() {
+            if (!tableQuizPopup) return;
+            tableQuizPopup.classList.remove('opacity-100');
+            tableQuizPopup.classList.add('opacity-0', 'pointer-events-none');
+            if (tableQuizCard) {
+                tableQuizCard.classList.remove('scale-100');
+                tableQuizCard.classList.add('scale-95');
+            }
+            document.body.style.overflow = 'auto';
+        }
+
+        if (tableQuizPopup) {
+            tableQuizPopup.addEventListener('click', (e) => {
+                if (e.target === tableQuizPopup) closeTableQuizModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !tableQuizPopup.classList.contains('pointer-events-none')) {
+                    closeTableQuizModal();
+                }
+            });
         }
 
         // Interactive "Which Side of the Table Are You?" 2-Step Path Selector
