@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -37,8 +37,8 @@
                         'brand-cream': '#FAF7F2'      /* Warm Antique Card Cream */
                     },
                     fontFamily: {
-                        'serif': ['"Fraunces"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
+                        'serif': ['"Cormorant Garamond"', '"Fraunces"', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
                         'caveat': ['"Caveat"', 'cursive']
                     }
                 }
@@ -47,6 +47,23 @@
     </script>
     <style>
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
+        .bg-botanical-parchment {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(ellipse at 50% 42%, rgba(248, 243, 234, 0.78) 0%, rgba(244, 239, 230, 0.35) 65%, rgba(244, 239, 230, 0.15) 100%),
+                              url('images/botanical-parchment-bg.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .bg-botanical-dark {
+            background-color: #1F281E;
+            background-image: radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+                              radial-gradient(circle at 82% 78%, rgba(193, 119, 103, 0.09) 0%, transparent 48%),
+                              linear-gradient(160deg, #1D251C 0%, #2A3428 55%, #1E271D 100%);
+        }
+        .storybook-frame {
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 0 5px rgba(250, 247, 242, 0.55), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+        }
 
         img {
             -webkit-user-select: none;
@@ -114,34 +131,34 @@
         </div>
     </nav>
 
-    <main class="relative overflow-hidden bg-brand-oak">
-        <section class="text-center py-20 md:py-28 relative z-10">
+    <main class="relative overflow-hidden bg-botanical-parchment border-b border-brand-gold/25">
+        <section class="text-center py-16 md:py-24 relative z-10">
             <div class="max-w-4xl mx-auto px-6">
-                <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold block mb-2 leading-snug">Venue Pop-Ups &amp; Boutique Retail</span>
-                <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-sand leading-tight tracking-normal mb-4">
-                    Let's Create <br><span class="italic text-brand-gold">Something Meaningful.</span>
+                <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2 leading-snug">Venue Pop-Ups &amp; Boutique Retail</span>
+                <h1 class="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-brand-oak leading-tight tracking-normal mb-4">
+                    Let's Create <br><span class="italic text-brand-gold-dark">Something Meaningful.</span>
                 </h1>
                 
-                <p class="text-base sm:text-lg text-brand-light/85 mt-6 max-w-2xl mx-auto leading-relaxed mb-12 font-serif">
+                <p class="text-base sm:text-lg text-brand-dark mt-6 max-w-2xl mx-auto leading-relaxed mb-12 font-serif">
                     The Gilded Spoon Shoppe &amp; Atelier partners with local venues, event planners, and independent boutiques across the DFW area to bring low-pressure tactile workshops and thoughtful counter tools to your community.
                 </p>
 
                 <div class="grid md:grid-cols-2 gap-8 text-left mb-16">
-                    <div class="bg-brand-card/60 p-8 rounded-2xl border border-brand-gold/20 shadow-sm">
-                        <h3 class="font-serif text-xl sm:text-2xl text-brand-gold mb-3">For Venues &amp; Event Planners</h3>
-                        <p class="text-sm text-brand-light/90 leading-relaxed font-sans">
+                    <div class="bg-brand-cream/95 storybook-frame p-8 rounded-2xl border border-brand-gold/35 shadow-sm">
+                        <h3 class="font-serif text-xl sm:text-2xl text-brand-oak font-bold mb-3">For Venues &amp; Event Planners</h3>
+                        <p class="text-sm text-brand-dark/85 leading-relaxed font-sans">
                             Host a calm, screen-free gathering in your coffee shop, winery, studio, or event space. We bring all supplies, tools, and step-by-step guidance for our <em>3D Keepsake Cake Art</em> or <em>Deconstruct Your Own Recipe</em> workshops—handling setup and cleanup from start to finish.
                         </p>
                     </div>
-                    <div class="bg-brand-card/60 p-8 rounded-2xl border border-brand-gold/20 shadow-sm">
-                        <h3 class="font-serif text-xl sm:text-2xl text-brand-gold mb-3">For Retailers &amp; Boutiques</h3>
-                        <p class="text-sm text-brand-light/90 leading-relaxed font-sans">
+                    <div class="bg-brand-cream/95 storybook-frame p-8 rounded-2xl border border-brand-gold/35 shadow-sm">
+                        <h3 class="font-serif text-xl sm:text-2xl text-brand-oak font-bold mb-3">For Retailers &amp; Boutiques</h3>
+                        <p class="text-sm text-brand-dark/85 leading-relaxed font-sans">
                             Stock our <em>Deconstructed Recipes: Journal &amp; Staging System</em> bundles, <em>Bake to Baseline Guided Journals</em>, and <em>3D Keepsake Cake Kits</em> on your shelves. All goods are non-perishable, gift-ready, and easy to merchandise in bookstores, gift shops, and kitchen boutiques.
                         </p>
                     </div>
                 </div>
 
-                <div class="bg-brand-card/80 border-t-4 border-brand-gold rounded-3xl p-8 sm:p-12 md:p-14 shadow-2xl">
+                <div class="bg-botanical-dark border-t-4 border-brand-gold rounded-3xl p-8 sm:p-12 md:p-14 shadow-xl">
                     <h2 class="font-serif text-2xl sm:text-3xl text-brand-sand mb-3">Partnership Inquiry</h2>
                     <p class="text-brand-light/90 mb-8 max-w-lg mx-auto italic font-sans text-xs sm:text-sm">
                         We are currently booking pop-up dates and boutique wholesale accounts for the 2026 season.
@@ -156,26 +173,14 @@
         </section>
     </main>
 
-    <!-- FREE CHEAT SHEET BANNER (STANDARDIZED) -->
-    <section class="py-10 bg-brand-gold text-brand-oak text-center px-4 relative overflow-hidden border-t border-brand-oak/10">
-        <div class="max-w-3xl mx-auto relative z-10">
-            <span class="text-[10px] font-sans font-bold tracking-[0.2em] text-brand-oak uppercase block mb-1">Free 1-Page Kitchen Anchor</span>
-            <h2 class="font-serif text-xl md:text-2xl font-bold mb-1.5 text-brand-oak">Low-stress baking rituals. Zero pressure.</h2>
-            
-            <p class="mb-5 text-xs md:text-sm font-medium opacity-90 max-w-2xl mx-auto">
-                Download your free 1-page Bake to Baseline Cheat Sheet for calm, low-friction baking strategies.
-            </p>
-            
-            <form action="https://docs.google.com/forms/d/e/1FAIpQLSeNhynT2TEUkIBl_H35WhOKU7luGxfFWM2V-Hy9dOH2XJkxZg/formResponse" method="POST" target="_blank" class="flex flex-col md:flex-row gap-2.5 justify-center items-center">
-                <input type="text" name="entry.495745563" placeholder="First name" required class="px-4 py-2.5 rounded-full bg-white text-brand-dark focus:outline-none shadow-inner w-full md:w-[180px] text-xs">
-                <input type="email" name="entry.1413430073" placeholder="Your best email address" required class="px-4 py-2.5 rounded-full bg-white text-brand-dark focus:outline-none shadow-inner w-full md:w-[260px] text-xs">
-                <button type="submit" class="bg-brand-oak text-brand-light font-sans font-bold py-2.5 px-6 rounded-full hover:bg-brand-dark transition-all shadow-md uppercase tracking-widest text-[10px] w-full md:w-auto whitespace-nowrap">
-                    Get Free Cheat Sheet
-                </button>
-            </form>
-            <p class="mt-3 text-[9px] opacity-75 font-sans">We respect your peace. No spam, just quiet creative inspiration.</p>
+    <!-- PANORAMIC STORYBOOK CHASE FOOTER BANNER (FULL-BLEED PAGE-BOTTOM BORDER) -->
+    <div class="w-full bg-brand-light pt-6 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+        <div class="w-full relative">
+            <img loading="lazy" decoding="async" src="images/footer-chase-banner.jpg" alt="" class="w-full h-auto max-h-[340px] sm:max-h-[440px] lg:max-h-[540px] object-cover object-bottom block">
+            <!-- Soft top parchment blend so the illustration dissolves naturally into the page -->
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, #F4EFE6 0%, rgba(244,239,230,0) 22%);"></div>
         </div>
-    </section>
+    </div>
 
     <!-- STANDARDIZED FOOTER -->
     <footer class="bg-brand-dark text-brand-gray border-t border-brand-gold/20 font-sans text-xs">
