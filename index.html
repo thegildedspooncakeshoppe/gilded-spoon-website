@@ -45,7 +45,7 @@
         .bg-texture { background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); }
         .bg-botanical-parchment {
             background-color: #F4EFE6;
-            background-image: radial-gradient(ellipse at 35% 45%, rgba(248, 243, 234, 0.72) 0%, rgba(244, 239, 230, 0.32) 62%, rgba(244, 239, 230, 0.15) 100%),
+            background-image: radial-gradient(ellipse at 35% 48%, rgba(250, 247, 242, 0.92) 0%, rgba(244, 239, 230, 0.80) 58%, rgba(244, 239, 230, 0.38) 100%),
                               url('images/botanical-parchment-bg.jpg');
             background-size: cover;
             background-position: center bottom;
@@ -133,7 +133,7 @@
     <header class="relative overflow-hidden bg-botanical-parchment pt-14 pb-16 md:pt-20 md:pb-24 border-b border-brand-gold/25">
         <div class="max-w-6xl mx-auto px-6 relative z-10">
             <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-                <div class="text-left">
+                <div class="text-left bg-[#FAF7F2]/80 backdrop-blur-[2px] rounded-3xl p-6 sm:p-8 border border-brand-gold/25 shadow-xs">
                     <span class="font-caveat text-2xl sm:text-3xl md:text-4xl text-brand-gold-dark block mb-2.5 leading-snug">Tactile Cake Art and Low-Stress Making</span>
                     <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-oak font-bold mb-4 leading-tight">
                         Rest your mind. <br><span class="italic text-brand-gold-dark">Work with your hands.</span>
@@ -315,8 +315,25 @@
                             <span>View Workshop Options</span>
                             <span class="shrink-0">&rarr;</span>
                         </a>
-                    </div>
-                </div> 
+            </div>
+
+            <!-- STUDIO GALLERY SOCIAL PROOF STRIP -->
+            <div class="mt-8 bg-brand-cream storybook-frame rounded-3xl border border-brand-gold/35 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="flex items-center gap-3 shrink-0">
+                    <img loading="lazy" decoding="async" src="images/IMG_7606.jpeg" alt="3D Terracotta Keepsake Cake" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-brand-gold/50 shadow-xs">
+                    <img loading="lazy" decoding="async" src="images/IMG_6666.jpeg" alt="50th Milestone Sculpted Dragon Cake" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-brand-gold/50 shadow-xs">
+                    <img loading="lazy" decoding="async" src="images/IMG_4788.jpeg" alt="Embroidered Wildflower Meadow Cake" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-brand-gold/50 shadow-xs">
+                    <img loading="lazy" decoding="async" src="images/Mandala Cake Portland.jpg" alt="Hand-Piped Mandala Cake" class="hidden sm:block w-16 h-16 rounded-2xl object-cover border border-brand-gold/50 shadow-xs">
+                </div>
+                <div class="text-center md:text-left flex-1">
+                    <span class="text-[10px] font-sans font-bold uppercase tracking-widest text-brand-gold-dark block mb-0.5">Lookbook &amp; Archive</span>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-oak leading-snug">Curious to see what past studio bakes and keepsake sculptures look like?</h3>
+                </div>
+                <a href="flipbook.html" class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-[11px] font-bold uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-sm whitespace-nowrap">
+                    <span>See 30+ Past Studio &amp; Milestone Cakes in the Gallery</span>
+                    <span class="shrink-0">&rarr;</span>
+                </a>
+            </div>
         </div>
     </section>
 
