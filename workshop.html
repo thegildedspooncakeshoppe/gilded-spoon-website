@@ -170,25 +170,39 @@
                             <div class="font-serif font-bold text-3xl text-brand-light mb-1">
                                 $55 <span class="text-xs font-normal text-brand-light/60 font-sans tracking-normal">/ Seat</span>
                             </div>
-                            <p class="text-[11px] font-sans text-brand-gold font-medium mb-4">All Materials Provided &bull; Take Home Your Sculpture</p>
+                            <p class="text-[11px] font-sans text-brand-gold font-medium mb-4">All Materials + $7 Local Artisan Coffee/Chai Credit &amp; Mini Cake</p>
 
                             <p class="text-xs text-brand-sand/90 font-sans leading-relaxed mb-4">
-                                Reserve a personal seat at an upcoming studio table. Pull up a chair, tint your paste, and sculpt a permanent 3D cake creation to display on your desk or shelf.
+                                Reserve a personal seat at an upcoming studio table. Sculpt, texture, and decorate a permanent 3D mini cake keepsake mounted on a 5" &times; 7" hardcover storybook canvas—complete with a mini display easel, a scratch mini cake to enjoy, and a $7 local artisan coffee or chai credit.
                             </p>
 
                             <div class="bg-brand-card/70 p-4 rounded-xl border border-brand-gold/15 text-xs font-sans text-brand-sand/90 space-y-2 mb-4">
                                 <strong class="text-brand-gold font-serif block text-xs">Included At Your Seat:</strong>
-                                <p class="leading-relaxed">✦ Complete studio materials: 3D cake form, palette knives, sculpting paste, pigments, mixed-media florals (paper, plaster, foam &amp; dried), and textural toppings &amp; sparkle accents</p>
-                                <p class="leading-relaxed">✦ A sturdy window bakery box to carry your finished sculpture home safely</p>
+                                <p class="leading-relaxed">✦ Complete studio setup: 5" &times; 7" pre-primed hardcover book form, mini display easel, palette knives, sculpting paste, pigments, mixed-media florals, and sparkle toppings</p>
+                                <p class="leading-relaxed">✦ A <strong>$7 local artisan coffee or chai credit</strong> + a <strong>scratch mini cake</strong> to enjoy while you create</p>
                                 <p class="text-[11px] text-brand-gold/90 pt-2 border-t border-brand-gold/15">
-                                    Studio Perk: Add a take-home DIY Studio Kit at checkout for $50 (Save $18 off $68 retail).
+                                    Studio Perk: Add a take-home DIY Studio Kit at your table for $50 (Save $18 off $68 retail) or a 3-Chapter Pass ($144 &bull; $48/seat).
+                                </p>
+                            </div>
+
+                            <!-- SESSION THEME SELECTOR -->
+                            <div class="bg-brand-card/90 p-3.5 rounded-xl border border-brand-gold/30 mb-4">
+                                <label for="keepsake-theme-select" class="block text-[10px] font-sans font-bold uppercase tracking-widest text-brand-gold mb-1.5">
+                                    Select Your Session Theme:
+                                </label>
+                                <select id="keepsake-theme-select" onchange="updateKeepsakeThemeNote()" class="w-full bg-brand-oak text-brand-sand border border-brand-gold/45 rounded-xl px-3 py-2 text-xs font-sans focus:outline-none focus:border-brand-gold">
+                                    <option value="chai-chat">Chai, Chat &amp; Cake Art (Monthly Chapter Series &bull; 1 of 12)</option>
+                                    <option value="open-studio">Open Studio Keepsake (Bring Your Own Color Palette)</option>
+                                </select>
+                                <p id="keepsake-theme-note" class="text-[11px] text-brand-sand/85 font-sans leading-relaxed mt-2">
+                                    Guided seasonal design prompt with relaxed table conversation. Join for a single chapter as a standalone afternoon, or collect all 12 storybook volumes over the year.
                                 </p>
                             </div>
                         </div>
 
                         <div class="pt-2">
-                            <a href="https://square.link/u/hNKitO2s" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-full hover:bg-brand-sand transition-all shadow-sm whitespace-nowrap">
-                                <span>Reserve Studio Seat ($55)</span>
+                            <a id="keepsake-seat-cta" href="https://square.link/u/hNKitO2s" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-1.5 bg-brand-gold text-brand-oak font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-full hover:bg-brand-sand transition-all shadow-sm whitespace-nowrap">
+                                <span id="keepsake-seat-cta-text">Reserve Seat: Chai, Chat &amp; Cake Art ($55)</span>
                                 <span class="shrink-0">&rarr;</span>
                             </a>
                             <p class="text-[10px] text-brand-sand/60 text-center font-sans mt-2">
@@ -256,9 +270,9 @@
                             <p class="text-brand-dark/70 font-sans text-xs mb-3">In Your Home, Club Room, or DFW Venue</p>
                             
                             <div class="font-serif font-bold text-2xl sm:text-3xl text-brand-oak mb-1">
-                                Starts at $950
+                                Starts at $390
                             </div>
-                            <p class="text-[11px] font-sans text-brand-gold-dark font-medium mb-4">Base Package (Up to 10 Guests) &bull; $95/additional seat</p>
+                            <p class="text-[11px] font-sans text-brand-gold-dark font-medium mb-4">Base Package (Up to 6 Guests &bull; $65/seat) &bull; $60/additional guest</p>
 
                             <p class="text-xs text-brand-dark/85 font-sans leading-relaxed mb-4">
                                 Designed for milestone birthdays, bridal gatherings, and family celebrations. Choose between our 3D Keepsake Cake Art session or a private Deconstruct Your Own Recipe party—we bring the complete mobile studio straight to you.
@@ -273,7 +287,7 @@
                         </div>
 
                         <div class="pt-2">
-                            <button type="button" onclick="openInquiryModal('Option 03: Private Social Celebration (Base Package $950)')" class="w-full flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md whitespace-nowrap">
+                            <button type="button" onclick="openInquiryModal('Option 03: Private Social Celebration (Starts at $390 for 6 Guests)')" class="w-full flex items-center justify-center gap-1.5 bg-brand-oak text-brand-sand font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-full hover:bg-brand-gold hover:text-brand-oak transition-all shadow-md whitespace-nowrap">
                                 <span>Inquire for Private Gathering</span>
                                 <span class="shrink-0">&rarr;</span>
                             </button>
@@ -298,9 +312,9 @@
                             <p class="text-brand-sand/80 font-sans text-xs mb-3">On-Site Office &bull; DFW Venues &bull; Hybrid Add-On</p>
                             
                             <div class="font-serif font-bold text-2xl sm:text-3xl text-brand-light mb-1">
-                                Starts at $1,450
+                                Starts at $750
                             </div>
-                            <p class="text-[11px] font-sans text-brand-gold font-medium mb-4">Base Package (Up to 10 Seats) &bull; Anchored In-Person</p>
+                            <p class="text-[11px] font-sans text-brand-gold font-medium mb-4">Small Team Base (Up to 6 Seats &bull; $125/seat) &bull; $115/additional seat</p>
 
                             <p class="text-xs text-brand-sand/90 font-sans leading-relaxed mb-4">
                                 A 2-hour hands-on reset for busy teams, hosted screen-free at your workplace or DFW venue. Working with tactile materials helps colleagues break through project stress, drop defensive posturing, and connect naturally.
@@ -310,7 +324,7 @@
                                 <strong class="text-brand-gold font-serif block text-xs">The Business Impact:</strong>
                                 <p class="leading-relaxed">✦ <strong>Hands-On Reset:</strong> Teams step away from keyboards to construct permanent 3D keepsake desk sculptures that calm mental clutter.</p>
                                 <p class="leading-relaxed">✦ <strong>Sustained ROI:</strong> Every attendee keeps their physical desk sculpture and our signature Bake to Baseline Guided Journal ($40 Value).</p>
-                                <p class="leading-relaxed">✦ <strong>Hybrid Inclusion Add-On:</strong> Distributed out-of-state teammates can join via shipped kits ($145/kit + shipping) so remote colleagues are never excluded.</p>
+                                <p class="leading-relaxed">✦ <strong>Hybrid Inclusion Add-On:</strong> Distributed out-of-state teammates can join via shipped kits ($125/kit + $12 shipping) so remote colleagues are never excluded.</p>
                             </div>
                         </div>
 
@@ -763,6 +777,20 @@
         const mobileMenu = document.getElementById('mobile-menu');
         if (hamburgerButton) {
             hamburgerButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        }
+
+        function updateKeepsakeThemeNote() {
+            const sel = document.getElementById('keepsake-theme-select');
+            const note = document.getElementById('keepsake-theme-note');
+            const ctaText = document.getElementById('keepsake-seat-cta-text');
+            if (!sel || !note) return;
+            if (sel.value === 'chai-chat') {
+                note.textContent = 'Guided seasonal design prompt with relaxed table conversation. Join for a single chapter as a standalone afternoon, or collect all 12 storybook volumes over the year.';
+                if (ctaText) ctaText.textContent = 'Reserve Seat: Chai, Chat & Cake Art ($55)';
+            } else {
+                note.textContent = 'Unstructured creative time with full access to 5" × 7" book forms, textures, pigments, and botanicals—plus your $7 local artisan coffee or chai credit and mini cake.';
+                if (ctaText) ctaText.textContent = 'Reserve Seat: Open Studio Keepsake ($55)';
+            }
         }
 
         const inquiryModal = document.getElementById('inquiry-modal');
