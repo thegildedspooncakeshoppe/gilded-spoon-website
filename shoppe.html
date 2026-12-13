@@ -214,7 +214,7 @@
                             <div class="font-serif font-bold text-brand-oak text-2xl sm:text-3xl mb-4">$48.00</div>
                             
                             <p class="font-sans text-sm sm:text-base text-brand-dark/85 leading-relaxed mb-4">
-                                Say goodbye to chaotic food blogs, piles of measuring cups, and dense walls of text. Break your favorite recipes down once on the couch using Tare-to-Zero gram weights, then cook calmly one page at a time with built-in pause points and visual done cues.
+                                Say goodbye to chaotic food blogs, piles of measuring cups, and dense walls of text. Break your favorite recipes down once on the couch by converting measurements to grams, then cook calmly one page at a time with built-in pause points and visual done cues.
                             </p>
 
                             <!-- What's Included List -->
@@ -839,6 +839,7 @@
         }
 
         function switchToCustomForm() {
+            document.getElementById('modal-product-name').value = 'Deconstructed Recipes: Custom / Bulk Inquiry';
             selectionView.classList.add('hidden');
             formView.classList.remove('hidden');
             backBtn.classList.remove('hidden');
