@@ -485,6 +485,84 @@
     }
 
     /* =========================================================================
+       QUESTION 10: MIX-AND-MATCH WORD CHIP BUILDER
+       ========================================================================= */
+    .chip-step {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border-warm);
+    }
+
+    .chip-step:last-of-type {
+      border-bottom: none;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .word-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-warm);
+      background: var(--bg-parchment);
+      color: var(--text-charcoal);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .word-chip:hover {
+      border-color: var(--accent-lavender);
+      background: #FFFFFF;
+    }
+
+    .word-chip.selected {
+      background: var(--accent-lavender);
+      border-color: var(--accent-lavender);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(142, 127, 158, 0.25);
+    }
+
+    .word-chip.custom-chip {
+      border-style: dashed;
+      color: var(--text-muted);
+    }
+
+    .word-chip.custom-chip.selected {
+      border-style: solid;
+      color: #FFFFFF;
+    }
+
+    .custom-chip-input {
+      margin-top: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    .live-dessert-preview {
+      background: var(--accent-lavender-soft);
+      border: 1px solid rgba(142, 127, 158, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-top: 12px;
+      font-size: 0.96rem;
+      color: var(--text-charcoal);
+    }
+
+    .live-dessert-preview strong {
+      color: var(--accent-indigo);
+    }
+
+    /* =========================================================================
        RESULTS / SENSORY READOUT STYLES
        ========================================================================= */
     .status-banner {
@@ -822,7 +900,7 @@
           type="text"
           id="participantName"
           class="text-input"
-          placeholder="e.g., Captain Sprinkles, Electric Hotdog, Buttercream Bandit, or your real name"
+          placeholder="e.g., Electric Hot Dog, Captain Sprinkles, or your real name"
           autocomplete="name"
         />
       </div>
@@ -1000,11 +1078,48 @@
     // =========================================================================
     // STATE
     // =========================================================================
+    const Q10_CATEGORIES = [
+      {
+        key: 'emotion',
+        label: 'Step 1: Pick a feeling you had strongly this week',
+        placeholder: 'Type your own feeling...',
+        chips: ['Relief', 'Overwhelm', 'Pride', 'Irritation', 'Quiet Peace', 'Restless Energy', 'Grief / Heaviness', 'Joyful Spark']
+      },
+      {
+        key: 'color',
+        label: 'Step 2: Pick its Color',
+        placeholder: 'Type your own color...',
+        chips: ['Soft Sage', 'Bright Lemon', 'Deep Indigo', 'Warm Terracotta', 'Dusty Lavender', 'Artisan Coral', 'Rich Espresso Brown', 'Crisp White']
+      },
+      {
+        key: 'flavor',
+        label: 'Step 3: Pick its Flavor',
+        placeholder: 'Type your own flavor...',
+        chips: ['Honey & Vanilla', 'Tart Citrus', 'Dark Cocoa & Coffee', 'Salted Caramel', 'Warm Cinnamon & Spice', 'Fresh Berry', 'Toasted Nut', 'Cool Mint']
+      },
+      {
+        key: 'texture',
+        label: 'Step 4: Pick its Texture',
+        placeholder: 'Type your own texture...',
+        chips: ['Silky & Cloud-Like', 'Crisp & Crunchy', 'Sharp Chocolate Snap', 'Dense & Fudgy', 'Light & Airy', 'Chewy & Rich', 'Velvety Smooth', 'Crumbly & Rustic']
+      }
+    ];
+
     const state = {
       participantName: '',
       answers: {},
-      q10Emotion: '',
-      q10Signature: '',
+      q10Picks: {
+        emotion: '',
+        color: '',
+        flavor: '',
+        texture: ''
+      },
+      q10CustomMode: {
+        emotion: false,
+        color: false,
+        flavor: false,
+        texture: false
+      },
       webhookSaved: false
     };
 
@@ -1035,99 +1150,49 @@
         return `
           <svg class="visual-svg" viewBox="0 0 72 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="13" y="13" width="46" height="32" rx="6" fill="#F3EDE2" stroke="#B89352" stroke-width="2"/>
-            <rect x="22" y="24" width="28" height="10" rx="4" fill="#8E7F9E"/>
-          </svg>
-        `;
-      }
-      if (type === 'topFill') {
-        return `
-          <svg class="visual-svg" viewBox="0 0 72 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="13" y="19" width="46" height="26" rx="6" fill="#F3EDE2" stroke="#B89352" stroke-width="2"/>
-            <path d="M13 19C13 14 19 11 36 11C53 11 59 14 59 19H13Z" fill="#8E7F9E"/>
-          </svg>
-        `;
-      }
-      return '';
-    }
-
-    // =========================================================================
-    // RENDER SURVEY CARDS
-    // =========================================================================
-    function buildSurveyCards() {
-      const container = document.getElementById('questionsContainer');
-      let html = '';
-
-      QUESTIONS.forEach(q => {
-        if (q.section) {
-          html += `
-            <div class="section-divider">
-              <span>${escapeHtml(q.section)}</span>
-            </div>
-          `;
-        }
-
-        html += `
-          <article class="card" id="card-${q.id}">
-            <div class="q-header">
-              <span class="q-tag">Question ${q.number} · ${escapeHtml(q.shortTitle)}</span>
-              <span class="q-missing-note">Please pick one</span>
-            </div>
-            <h2 class="q-prompt">${escapeHtml(q.prompt)}</h2>
-            <div class="options-grid" role="radiogroup" aria-label="${escapeHtml(q.shortTitle)}">
-              ${q.options.map(opt => `
-                <button
-                  type="button"
-                  class="option-btn"
-                  data-qid="${q.id}"
-                  data-val="${opt.value}"
-                  aria-pressed="false"
-                >
-                  <div class="option-left">
-                    <span class="option-letter">${opt.value}</span>
-                    <span class="option-text">${escapeHtml(opt.label)}</span>
-                  </div>
-                  ${opt.swatches ? `
-                    <div class="swatches" aria-hidden="true">
-                      ${opt.swatches.map(hex => `<span class="swatch-circle" style="background-color: ${hex};"></span>`).join('')}
-                    </div>
-                  ` : ''}
-                  ${opt.svg ? getSvgIllustration(opt.svg) : ''}
-                </button>
-              `).join('')}
-            </div>
-          </article>
-        `;
-      });
-
-      // Question 10 Card
+      // Question 10 Card (Mix-and-Match Word Chip Builder)
       html += `
         <article class="card" id="card-q10">
           <div class="q-header">
             <span class="q-tag" style="color: var(--accent-lavender);">Question 10 · Personal Sensory Signature</span>
           </div>
           <h2 class="q-prompt">Your Personal Dessert Translation</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+            Tap one word in each row to turn a feeling from your week into a dessert. No overthinking needed.
+          </p>
 
-          <div style="margin-bottom: 18px;">
-            <label class="field-label" for="q10EmotionInput">
-              An emotion you felt strongly this week (e.g., relief, overwhelm, pride, irritation):
-            </label>
-            <input
-              type="text"
-              id="q10EmotionInput"
-              class="text-input"
-              placeholder="e.g., Relief after finishing a long project"
-            />
-          </div>
+          ${Q10_CATEGORIES.map(cat => `
+            <div class="chip-step" data-cat="${cat.key}">
+              <span class="field-label">${escapeHtml(cat.label)}</span>
+              <div class="chip-group" role="group" aria-label="${escapeHtml(cat.label)}">
+                ${cat.chips.map(chip => `
+                  <button
+                    type="button"
+                    class="word-chip"
+                    data-q10-cat="${cat.key}"
+                    data-q10-val="${escapeHtml(chip)}"
+                  >${escapeHtml(chip)}</button>
+                `).join('')}
+                <button
+                  type="button"
+                  class="word-chip custom-chip"
+                  data-q10-cat="${cat.key}"
+                  data-q10-custom="true"
+                >+ Custom</button>
+              </div>
+              <input
+                type="text"
+                class="text-input custom-chip-input hidden"
+                id="q10-custom-${cat.key}"
+                data-q10-custom-input="${cat.key}"
+                placeholder="${escapeHtml(cat.placeholder)}"
+              />
+            </div>
+          `).join('')}
 
-          <div>
-            <label class="field-label" for="q10SignatureInput">
-              If that feeling were a dessert, what color, flavor, and texture would it have?
-            </label>
-            <textarea
-              id="q10SignatureInput"
-              class="textarea-input"
-              placeholder="e.g., Warm amber gold, honey and toasted almond flavor, crisp flaky layers with a soft center"
-            ></textarea>
+          <div class="live-dessert-preview" id="q10LivePreview">
+            <span class="field-label" style="color: var(--accent-indigo); margin-bottom: 4px;">Your Dessert Preview</span>
+            <p id="q10PreviewText">Tap a feeling, color, flavor, and texture above to build your dessert signature.</p>
           </div>
         </article>
       `;
@@ -1139,9 +1204,28 @@
     // =========================================================================
     // PROGRESS COUNTER & INTERACTION LISTENERS
     // =========================================================================
+    function updateQ10Preview() {
+      const { emotion, color, flavor, texture } = state.q10Picks;
+      const previewEl = document.getElementById('q10PreviewText');
+      if (!previewEl) return;
+
+      if (!emotion && !color && !flavor && !texture) {
+        previewEl.textContent = 'Tap a feeling, color, flavor, and texture above to build your dessert signature.';
+        return;
+      }
+
+      const eText = emotion ? escapeHtml(emotion) : '[Feeling]';
+      const cText = color ? escapeHtml(color.toLowerCase()) : '[color]';
+      const fText = flavor ? escapeHtml(flavor.toLowerCase()) : '[flavor]';
+      const tText = texture ? escapeHtml(texture.toLowerCase()) : '[texture]';
+
+      previewEl.innerHTML = `"My week's <strong>${eText}</strong> feels like a <strong>${cText}</strong>, <strong>${fText}</strong> dessert with a <strong>${tText}</strong> bite."`;
+    }
+
     function updateProgress() {
       let count = Object.keys(state.answers).length;
-      if (state.q10Emotion.trim().length > 0 || state.q10Signature.trim().length > 0) {
+      const { emotion, color, flavor, texture } = state.q10Picks;
+      if (emotion.trim() || color.trim() || flavor.trim() || texture.trim()) {
         count += 1;
       }
       const counterEl = document.getElementById('progressCounter');
@@ -1170,17 +1254,41 @@
         });
       });
 
-      const q10EmotionEl = document.getElementById('q10EmotionInput');
-      const q10SignatureEl = document.getElementById('q10SignatureInput');
+      // Question 10 Word Chips
+      document.querySelectorAll('.word-chip').forEach(chipBtn => {
+        chipBtn.addEventListener('click', () => {
+          const cat = chipBtn.getAttribute('data-q10-cat');
+          const isCustom = chipBtn.getAttribute('data-q10-custom') === 'true';
+          const stepContainer = chipBtn.closest('.chip-step');
+          const customInput = document.getElementById(`q10-custom-${cat}`);
 
-      q10EmotionEl.addEventListener('input', e => {
-        state.q10Emotion = e.target.value;
-        updateProgress();
+          stepContainer.querySelectorAll('.word-chip').forEach(b => b.classList.remove('selected'));
+          chipBtn.classList.add('selected');
+
+          if (isCustom) {
+            state.q10CustomMode[cat] = true;
+            customInput.classList.remove('hidden');
+            state.q10Picks[cat] = customInput.value.trim();
+            customInput.focus();
+          } else {
+            state.q10CustomMode[cat] = false;
+            customInput.classList.add('hidden');
+            state.q10Picks[cat] = chipBtn.getAttribute('data-q10-val');
+          }
+
+          updateQ10Preview();
+          updateProgress();
+        });
       });
 
-      q10SignatureEl.addEventListener('input', e => {
-        state.q10Signature = e.target.value;
-        updateProgress();
+      // Question 10 Custom Text Inputs
+      document.querySelectorAll('[data-q10-custom-input]').forEach(input => {
+        input.addEventListener('input', e => {
+          const cat = e.target.getAttribute('data-q10-custom-input');
+          state.q10Picks[cat] = e.target.value.trim();
+          updateQ10Preview();
+          updateProgress();
+        });
       });
     }
 
@@ -1228,6 +1336,13 @@
       const scoreString = `${matches}/${QUESTIONS.length} (${pct}%)`;
       const cleanName = state.participantName.trim() || 'Anonymous';
 
+      const q10EmotionClean = state.q10Picks.emotion.trim() || 'Not provided';
+      const sigParts = [];
+      if (state.q10Picks.color.trim()) sigParts.push(`Color: ${state.q10Picks.color.trim()}`);
+      if (state.q10Picks.flavor.trim()) sigParts.push(`Flavor: ${state.q10Picks.flavor.trim()}`);
+      if (state.q10Picks.texture.trim()) sigParts.push(`Texture: ${state.q10Picks.texture.trim()}`);
+      const q10SignatureClean = sigParts.length > 0 ? sigParts.join(' | ') : 'Not provided';
+
       const payload = {
         participantName: cleanName,
         alignmentScore: scoreString,
@@ -1240,8 +1355,8 @@
         q7: readableAnswers.q7,
         q8: readableAnswers.q8,
         q9: readableAnswers.q9,
-        q10Emotion: state.q10Emotion.trim() || 'Not provided',
-        q10Signature: state.q10Signature.trim() || 'Not provided'
+        q10Emotion: q10EmotionClean,
+        q10Signature: q10SignatureClean
       };
 
       // Send POST to Google Apps Script (no-cors + text/plain avoids preflight block while delivering JSON body)
@@ -1501,8 +1616,18 @@
     function resetSurvey() {
       state.participantName = '';
       state.answers = {};
-      state.q10Emotion = '';
-      state.q10Signature = '';
+      state.q10Picks = {
+        emotion: '',
+        color: '',
+        flavor: '',
+        texture: ''
+      };
+      state.q10CustomMode = {
+        emotion: false,
+        color: false,
+        flavor: false,
+        texture: false
+      };
       state.webhookSaved = false;
 
       document.getElementById('participantName').value = '';
