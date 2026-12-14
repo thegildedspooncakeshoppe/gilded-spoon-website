@@ -661,6 +661,92 @@
       color: var(--text-muted);
     }
 
+    .context-intro-box {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .context-intro-box h3 {
+      font-size: 1.1rem;
+      color: var(--accent-indigo);
+      margin-bottom: 8px;
+    }
+
+    .context-intro-box p {
+      font-size: 0.94rem;
+      color: var(--text-charcoal);
+      margin-bottom: 10px;
+    }
+
+    .context-intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .score-explainer {
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(184, 147, 82, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text-charcoal);
+      margin-bottom: 20px;
+    }
+
+    .layer-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-warm);
+      background: #FFFFFF;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(36, 33, 30, 0.03);
+    }
+
+    .layer-card.matched {
+      border-left: 4px solid var(--accent-sage);
+    }
+
+    .layer-card.unique {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .layer-story-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-warm);
+      font-size: 0.91rem;
+      color: var(--text-charcoal);
+    }
+
+    .layer-story-block p {
+      margin-bottom: 8px;
+    }
+
+    .layer-story-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .takeaway-pill {
+      display: block;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .takeaway-pill.matched {
+      background: var(--accent-sage-soft);
+      color: #243C2E;
+    }
+
+    .takeaway-pill.unique {
+      background: var(--accent-gold-soft);
+      color: #4A391B;
+    }
+
     .results-actions {
       display: flex;
       flex-direction: column;
@@ -736,7 +822,7 @@
           type="text"
           id="participantName"
           class="text-input"
-          placeholder="e.g., Electric Hot Dog, Suzy, Friend, or leave blank for Anonymous"
+          placeholder="e.g., Captain Sprinkles, Electric Hotdog, Buttercream Bandit, or your real name"
           autocomplete="name"
         />
       </div>
@@ -1192,40 +1278,112 @@
       else if (pct >= 65) headline = 'Strong Sensory Alignment';
       else headline = 'Your Own Distinct Sensory Wiring';
 
-      const breakdownHtml = QUESTIONS.map(q => {
-        const chosenVal = state.answers[q.id];
-        const chosenOpt = q.options.find(o => o.value === chosenVal);
-        const expectedOpt = q.options.find(o => o.value === q.expected);
-        const isMatch = chosenVal === q.expected;
+      const getChoiceLabel = (qId) => {
+        const q = QUESTIONS.find(item => item.id === qId);
+        const val = state.answers[qId];
+        const opt = q.options.find(o => o.value === val);
+        return opt ? `${opt.value}) ${opt.label}` : val;
+      };
 
-        return `
-          <div class="readout-item ${isMatch ? 'matched' : 'unique'}">
-            <div class="readout-top">
-              <span class="readout-layer">Q${q.number}: ${escapeHtml(q.layerLabel)}</span>
-              <span class="match-badge ${isMatch ? 'yes' : 'alt'}">
-                ${isMatch ? 'Matched Blueprint' : 'Personal Twist'}
-              </span>
-            </div>
-            <div class="compare-cols">
-              <div class="compare-cell">
-                <small>${escapeHtml(payload.participantName)}'s Gut Pick</small>
-                <strong>${escapeHtml(chosenOpt.value)}) ${escapeHtml(chosenOpt.label)}</strong>
-              </div>
-              <div class="compare-cell">
-                <small>5-Layer Blueprint</small>
-                <strong>${escapeHtml(expectedOpt.value)}) ${escapeHtml(expectedOpt.label)}</strong>
-              </div>
-            </div>
-            <p class="science-note">${escapeHtml(q.scienceNote)}</p>
+      const layerSummaries = [
+        {
+          layerTitle: 'Layer 1: The Invitation (Color & Atmosphere)',
+          picks: [
+            { label: 'Q1 (Safe Conversation Palette)', value: getChoiceLabel('q1') }
+          ],
+          isMatch: state.answers.q1 === 'B',
+          realLifeContext: 'Before you ever take a bite of food or say a word in a room, your eyes read the colors around you. Soft, low-key colors like sage green and dusty lavender tell your nervous system that the pressure is off and you can finally exhale.',
+          matchedTakeaway: 'Your gut went straight to Soft Sage Green and Dusty Lavender. Just like the 5-Layer blueprint, you naturally connect muted, earthy tones with feeling safe and unmasked.',
+          uniqueTakeaway: 'You picked a different color mood than the classic sage and lavender pairing. That shows your eyes tune into a different kind of visual comfort when you want to feel at ease.'
+        },
+        {
+          layerTitle: 'Layer 2: The Memory (Shape, Tool & Flavor)',
+          picks: [
+            { label: 'Q4 (Boundary Shape & Gesture)', value: getChoiceLabel('q4') },
+            { label: 'Q5 (Guarded Text Flavor)', value: getChoiceLabel('q5') },
+            { label: 'Q8 (Sanctuary Slice Reading)', value: getChoiceLabel('q8') }
+          ],
+          isMatch: state.answers.q4 === 'B' && state.answers.q5 === 'C' && state.answers.q8 === 'B',
+          realLifeContext: 'Shape, movement, and flavor tap straight into memory and gut feelings. Rounded waves feel warm and welcoming, sharp ridges draw a clear boundary line, and bitter or deep flavors instantly echo the chill of a guarded message.',
+          matchedTakeaway: 'You read the shapes and flavors the exact same way the blueprint does, connecting sharp lines with clear boundaries, dark unsweetened cocoa with a cold text, and soft lavender honey with rest.',
+          uniqueTakeaway: 'You interpreted one or more of the shapes or flavors through your own personal lens. Everyone carries different food memories, so your taste and shape associations tell a story unique to you.'
+        },
+        {
+          layerTitle: 'Layer 3: The Anchor (Texture & Physical Relief)',
+          picks: [
+            { label: 'Q2 (When Frustrated & Stuck)', value: getChoiceLabel('q2') },
+            { label: 'Q3 (When Overloaded & Tired)', value: getChoiceLabel('q3') }
+          ],
+          isMatch: state.answers.q2 === 'B' && state.answers.q3 === 'B',
+          realLifeContext: 'Texture is how your body lands in the present moment. When your brain is racing or frustrated, biting into crunchy shards gives that restless tension somewhere solid to go. When you are completely drained, a soft mousse cushion lets you rest with zero effort.',
+          matchedTakeaway: 'Your instincts matched both sides of The Anchor. You naturally reach for a crisp crunch to break up frustration and a soft, effortless cushion when your senses are overloaded.',
+          uniqueTakeaway: 'Your texture cravings took a slightly different turn. Some people prefer soothing softness even when frustrated, or want something steady and chewy to stay grounded.'
+        },
+        {
+          layerTitle: 'Layer 4: Strategy (Placement & Personal Energy)',
+          picks: [
+            { label: 'Q6 (Where You Keep Tender Filling)', value: getChoiceLabel('q6') },
+            { label: 'Q9 (Boundary Slice Reading)', value: getChoiceLabel('q9') }
+          ],
+          isMatch: state.answers.q6 === 'A' && state.answers.q9 === 'B',
+          realLifeContext: 'Where you place ingredients on a cake mirrors how you handle your energy and boundaries in real life. Tucking the richest filling safely inside the center core is like keeping your most personal energy protected inside your own space rather than leaving it exposed to everyone.',
+          matchedTakeaway: 'You naturally saw the center core as the safest place for tender energy, and you read the bold, structured boundary slice as a clear, grounded line.',
+          uniqueTakeaway: 'You leaned toward sharing energy openly on top or read the boundary slice differently. That highlights your own natural style for how much you share versus how much you keep tucked away.'
+        },
+        {
+          layerTitle: 'Layer 5: The Magic (The Finishing Touch)',
+          picks: [
+            { label: 'Q7 (Rustic Crumb vs. Gold Leaf)', value: getChoiceLabel('q7') }
+          ],
+          isMatch: state.answers.q7 === 'A',
+          realLifeContext: 'The final finish on a cake sends a clear social signal. Letting the real cake crumb peek through an unfiltered flick of frosting reads like showing up as your real, unmasked self, while mirror glaze and gold leaf often feel like dressing things up to win approval.',
+          matchedTakeaway: 'You immediately spotted the difference between an unfiltered, honest finish and a polished surface designed to impress. Your radar for authenticity is sharp.',
+          uniqueTakeaway: 'You flipped the reading on the cake finishes, seeing polish and gold leaf as the honest signal. To you, taking time to craft a gleaming finish may feel like genuine care rather than putting on a show.'
+        }
+      ];
+
+      const layersHtml = layerSummaries.map(layer => `
+        <div class="layer-card ${layer.isMatch ? 'matched' : 'unique'}">
+          <div class="readout-top">
+            <span class="readout-layer" style="color: var(--accent-indigo); font-size: 0.82rem;">${escapeHtml(layer.layerTitle)}</span>
+            <span class="match-badge ${layer.isMatch ? 'yes' : 'alt'}">
+              ${layer.isMatch ? 'Matched Blueprint' : 'Personal Twist'}
+            </span>
           </div>
-        `;
-      }).join('');
+
+          <div class="compare-cols" style="margin-top: 10px;">
+            ${layer.picks.map(p => `
+              <div class="compare-cell">
+                <small>${escapeHtml(p.label)}</small>
+                <strong>${escapeHtml(p.value)}</strong>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="layer-story-block">
+            <p><strong>Why this matters in real life:</strong> ${escapeHtml(layer.realLifeContext)}</p>
+            <div class="takeaway-pill ${layer.isMatch ? 'matched' : 'unique'}">
+              <strong>Your Takeaway:</strong> ${escapeHtml(layer.isMatch ? layer.matchedTakeaway : layer.uniqueTakeaway)}
+            </div>
+          </div>
+        </div>
+      `).join('');
 
       resultsView.innerHTML = `
         <div class="card">
           <div class="status-banner">
             <span>${state.webhookSaved ? '✓ Saved to research sheet' : 'Readout ready (use Copy button below to share)'}</span>
             <span style="font-size: 0.78rem; opacity: 0.85;">Participant: ${escapeHtml(payload.participantName)}</span>
+          </div>
+
+          <div class="context-intro-box">
+            <h3>What Is This Survey Actually Testing?</h3>
+            <p>
+              Without realizing it, our brains constantly connect colors, shapes, textures, and food placement with moods and personal boundaries. Over years of cake design, baker and creator Dimple McKinney noticed that building a cake in five specific layers turns invisible internal feelings into something you can actually see, touch, and taste.
+            </p>
+            <p>
+              You just took a completely blind gut-check to see how naturally your own instincts line up with those five sensory layers.
+            </p>
           </div>
 
           <div class="score-hero">
@@ -1242,15 +1400,22 @@
             </div>
           </div>
 
+          <div class="score-explainer">
+            <strong>How Your Score Works:</strong> There are no right or wrong answers here. Your percentage simply shows how often your first instinct matched the patterns Dimple found in her studio work. Wherever your answers differed, that isn't a miss. It simply highlights your own personal sensory wiring and food memories.
+          </div>
+
           <div class="signature-box">
-            <span class="field-label" style="color: var(--accent-indigo); margin-bottom: 4px;">Question 10: Personal Dessert Signature</span>
+            <span class="field-label" style="color: var(--accent-indigo); margin-bottom: 4px;">Question 10: Your Personal Dessert Signature</span>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+              This is how your brain naturally translated an invisible feeling from your week into something tangible you could see, smell, and taste.
+            </p>
             <div class="signature-grid">
               <div class="sig-item">
-                <span class="field-label" style="font-size: 0.68rem; margin-bottom: 3px;">Emotion</span>
+                <span class="field-label" style="font-size: 0.68rem; margin-bottom: 3px;">The Feeling You Named</span>
                 <strong style="font-size: 0.94rem;">${escapeHtml(payload.q10Emotion)}</strong>
               </div>
               <div class="sig-item">
-                <span class="field-label" style="font-size: 0.68rem; margin-bottom: 3px;">Color, Flavor &amp; Texture</span>
+                <span class="field-label" style="font-size: 0.68rem; margin-bottom: 3px;">Your Color, Flavor &amp; Texture</span>
                 <strong style="font-size: 0.94rem;">${escapeHtml(payload.q10Signature)}</strong>
               </div>
             </div>
@@ -1258,19 +1423,19 @@
 
           <div class="results-actions">
             <button type="button" id="copyResultsBtn" class="btn-primary">
-              Copy Results to Clipboard
+              Copy Summary to Clipboard
             </button>
             <button type="button" id="retakeBtn" class="btn-secondary">
               Start New Response
             </button>
           </div>
 
-          <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Layer-by-Layer Breakdown</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
-            See where your instincts matched the 5-Layer Cake Slice Blueprint and where your own personal preferences took a different turn.
+          <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Your 5-Layer Story Breakdown</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+            Here is what each of the five layers does in everyday life, what you picked, and what your choices say about how you read the world.
           </p>
 
-          ${breakdownHtml}
+          ${layersHtml}
         </div>
       `;
 
