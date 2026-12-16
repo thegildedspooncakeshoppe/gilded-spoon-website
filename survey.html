@@ -1152,7 +1152,7 @@
         question: 'What emotional message is this slice sending?',
         expected: 'B',
         options: [
-          { value: 'A', label: '"Let's celebrate and turn up the energy!"' },
+          { value: 'A', label: '"Let\'s celebrate and turn up the energy!"' },
           { value: 'B', label: '"You are safe here, take a breath and rest."' },
           { value: 'C', label: '"I need to make a bold, decisive change."' }
         ]
@@ -1165,7 +1165,7 @@
         question: 'What emotional message is this slice sending?',
         expected: 'B',
         options: [
-          { value: 'A', label: '"I'm feeling indecisive and floating along."' },
+          { value: 'A', label: '"I\'m feeling indecisive and floating along."' },
           { value: 'B', label: '"I am clear, grounded, and drawing a firm line."' },
           { value: 'C', label: '"I want to blend into the background."' }
         ]
@@ -1866,7 +1866,7 @@
 
       resultsCard.innerHTML = `
         <div class="readout-banner">
-          <span>${state.webhookSent ? '&#10003; Saved to Dimple's research sheet (' + answeredCount + ' of 10 answered)!' : '&#10024; Your Personal Sensory Readout is ready!'}</span>
+          <span>${state.webhookSent ? '&#10003; Saved to Dimple\'s research sheet (' + answeredCount + ' of 10 answered)!' : '&#10024; Your Personal Sensory Readout is ready!'}</span>
           <span>For: ${escapeHtml(payload.participantName)}</span>
         </div>
 
