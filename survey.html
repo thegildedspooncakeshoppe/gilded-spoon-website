@@ -78,6 +78,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 8px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -98,6 +99,22 @@
       height: 9px;
       border-radius: 50%;
       display: inline-block;
+    }
+
+    .progress-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .autosave-badge {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent-sage-dark);
+      background: var(--accent-sage-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: opacity 0.25s ease;
     }
 
     .progress-pill {
@@ -350,7 +367,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 26px;
+      margin-top: 24px;
     }
 
     .wizard-nav .btn-secondary {
@@ -361,8 +378,42 @@
       flex: 1;
     }
 
+    .partial-submit-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partial-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-quiet-submit {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-oat);
+      color: var(--text-espresso);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-quiet-submit:hover {
+      background: var(--accent-lavender-soft);
+      border-color: var(--accent-lavender-dark);
+    }
+
     /* =========================================================================
-       WIZARD QUESTION STYLING (STEPS 1–9)
+       WIZARD SCENARIO CARD VS QUESTION CARD STYLING (STEPS 1–10)
        ========================================================================= */
     .q-eyebrow {
       display: inline-block;
@@ -377,17 +428,66 @@
       margin-bottom: 14px;
     }
 
-    .q-prompt {
-      font-size: 1.24rem;
-      font-weight: 600;
+    .scenario-box {
+      background: var(--bg-oat);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-lavender-dark);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
       margin-bottom: 20px;
+    }
+
+    .scenario-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-lavender-dark);
+      margin-bottom: 6px;
+    }
+
+    .scenario-text {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text-espresso);
+    }
+
+    .question-block {
+      margin-bottom: 18px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .q-prompt {
+      font-size: 1.22rem;
+      font-weight: 600;
+      margin-bottom: 8px;
       color: var(--text-espresso);
     }
 
     @media (min-width: 640px) {
       .q-prompt {
-        font-size: 1.38rem;
+        font-size: 1.34rem;
       }
+    }
+
+    .closest-reminder {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 16px;
     }
 
     .options-stack {
@@ -423,6 +523,38 @@
       background: var(--accent-sage-soft);
       border-color: var(--accent-sage);
       box-shadow: var(--shadow-selected);
+    }
+
+    .option-card.other-option {
+      border-style: dashed;
+      background: var(--bg-paper);
+    }
+
+    .option-card.other-option.selected {
+      border-style: solid;
+      background: var(--accent-lavender-soft);
+      border-color: var(--accent-lavender-dark);
+    }
+
+    .option-card.other-option.selected .option-badge {
+      background: var(--accent-lavender-dark);
+      border-color: var(--accent-lavender-dark);
+    }
+
+    .other-comment-wrap {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-lavender-soft);
+      border: 1px solid rgba(189, 178, 207, 0.7);
+    }
+
+    .other-comment-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-lavender-dark);
+      margin-bottom: 6px;
     }
 
     .option-main {
@@ -768,7 +900,10 @@
           <span class="dot" style="background: var(--accent-terracotta);"></span>
           <span>5-Layer Gut Check</span>
         </div>
-        <span id="progressText" class="progress-pill">Question 1 of 10</span>
+        <div class="progress-right">
+          <span id="autosaveBadge" class="autosave-badge hidden">Saved &#10003;</span>
+          <span id="progressText" class="progress-pill">Question 1 of 10</span>
+        </div>
       </div>
       <div class="progress-track">
         <div id="progressFill" class="progress-fill"></div>
@@ -789,14 +924,15 @@
     <section id="welcome-card" class="card fade-in">
       <div class="welcome-copy">
         <p>
-          Hi! I'm Dimple, a retired healthcare professional turned cake artist, researcher and author who spends way too much time wondering why frustration tastes crunchy and calm feels like marshmallows. I'm running an ongoing research project exploring how everyday people translate moods and personal boundaries into color, shape, flavor and texture.
+          Hi! I'm Dimple, a cake artist, sensory researcher, and author who spends way too much time wondering why frustration tastes crunchy and calm feels like marshmallows. I'm running an ongoing research project exploring how everyday people translate moods and personal boundaries into color, shape, flavor, and texture.
         </p>
         <p>
-        This is a quick 2-minute, 10-question blind gut-check. There are zero right or wrong answers, no trick questions, and you definitely don't need to know anything about baking. Just go with your very first instinct before your brain tries to overthink it.
+          This is a quick 2-minute, 10-question blind gut-check. There are zero right or wrong answers, no trick questions, and you definitely don't need to know anything about baking. Just pick the choice that feels closest to your first instinct, or add your own words if none of the options fit.
         </p>
         <p>
-          At the end, you'll get an instant breakdown of your personal sensory style, and your answers help fuel my ongoing research. Want to stay totally anonymous? Toss in a fun nickname like <strong>"Electric Hot Dog"</strong> below!
+          Your progress auto-saves after every click, so even if you stop midway through, your answers still help fuel my research. Want to stay totally anonymous? Toss in a fun nickname like <strong>"Electric Hot Dog"</strong> below!
         </p>
+      </div>
 
       <div class="form-section">
         <div class="field-group">
@@ -820,7 +956,7 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="participantEmail">Email (optional — only if you want to chat or get updates)</label>
+          <label class="field-label" for="participantEmail">Email (optional, only if you want to chat or get updates)</label>
           <input
             type="email"
             id="participantEmail"
@@ -864,55 +1000,35 @@
         <!-- Charming Custom Inline SVG Fallback -->
         <div id="tractorSvgFallback" class="tractor-svg-fallback hidden" aria-label="Little sage-green tractor chasing a running cake slice">
           <svg viewBox="0 0 520 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 115px; display: block; margin: 0 auto;">
-            <!-- Ground dashed track -->
             <line x1="20" y1="102" x2="500" y2="102" stroke="#D5CBB9" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8" />
-
-            <!-- Exhaust puffs behind tractor -->
             <circle cx="96" cy="24" r="6" fill="#BDB2CF" opacity="0.45" />
             <circle cx="80" cy="18" r="8" fill="#BDB2CF" opacity="0.3" />
             <circle cx="62" cy="14" r="5" fill="#BDB2CF" opacity="0.2" />
-
-            <!-- Sage-Green Tractor Body -->
             <g transform="translate(105, 22)">
-              <!-- Smokestack -->
               <rect x="64" y="6" width="7" height="18" rx="3" fill="#2C2623" />
-              <!-- Cab -->
               <rect x="14" y="10" width="34" height="32" rx="6" fill="#EDF3F0" stroke="#7A9A8B" stroke-width="3" />
               <rect x="20" y="15" width="22" height="18" rx="3" fill="#FFFFFF" />
-              <!-- Hood -->
               <rect x="46" y="24" width="38" height="24" rx="6" fill="#7A9A8B" />
               <line x1="54" y1="31" x2="76" y2="31" stroke="#EDF3F0" stroke-width="2" stroke-linecap="round" />
               <line x1="54" y1="37" x2="76" y2="37" stroke="#EDF3F0" stroke-width="2" stroke-linecap="round" />
-              <!-- Headlight -->
               <circle cx="85" cy="32" r="4" fill="#E2725B" />
-              <!-- Rear Big Wheel -->
               <circle cx="26" cy="56" r="20" fill="#2C2623" />
               <circle cx="26" cy="56" r="10" fill="#F4EFE6" />
               <circle cx="26" cy="56" r="4" fill="#E2725B" />
-              <!-- Front Small Wheel -->
               <circle cx="74" cy="63" r="13" fill="#2C2623" />
               <circle cx="74" cy="63" r="6" fill="#F4EFE6" />
               <circle cx="74" cy="63" r="2.5" fill="#7A9A8B" />
             </g>
-
-            <!-- Motion speed lines -->
             <line x1="235" y1="54" x2="265" y2="54" stroke="#E2725B" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
             <line x1="225" y1="66" x2="258" y2="66" stroke="#7A9A8B" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
-
-            <!-- Running Cake Slice with Frosting Swirls -->
             <g transform="translate(285, 24)">
-              <!-- Running legs -->
               <path d="M34 56 L22 72 L14 70" stroke="#2C2623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M52 56 L66 68 L74 63" stroke="#2C2623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Cake sponge wedge -->
               <polygon points="16,26 78,16 78,56 16,56" fill="#F4EFE6" stroke="#2C2623" stroke-width="2.5" stroke-linejoin="round" />
-              <!-- Filling stripes -->
               <line x1="17" y1="37" x2="77" y2="33" stroke="#BDB2CF" stroke-width="4" />
               <line x1="17" y1="47" x2="77" y2="45" stroke="#E2725B" stroke-width="3.5" />
-              <!-- Top frosting & swirl -->
               <path d="M12 26 Q30 14 48 20 Q66 10 82 16 L78 24 L16 28 Z" fill="#BDB2CF" stroke="#2C2623" stroke-width="2" stroke-linejoin="round" />
               <path d="M56 13 C56 5, 68 5, 66 14" stroke="#E2725B" stroke-width="3" stroke-linecap="round" fill="none" />
-              <!-- Cute little eyes looking back -->
               <circle cx="32" cy="31" r="2.2" fill="#2C2623" />
               <circle cx="42" cy="30" r="2.2" fill="#2C2623" />
             </g>
@@ -930,18 +1046,18 @@
     const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxVGkW4_-pcwLSstsdmHamJqF20E2m0fCTCYK9gd8RJlVDsUuWeD0gLGG3sDfszF0-p/exec';
     const TRACTOR_IMAGE_URL = 'images/footer-chase-banner.jpg';
 
-    // Ensure footer image uses TRACTOR_IMAGE_URL
     document.getElementById('tractorBannerImg').src = TRACTOR_IMAGE_URL;
 
     // =========================================================================
-    // EXACT SURVEY QUESTIONS (Q1–Q9)
+    // SURVEY QUESTIONS WITH DISTINCT SCENARIO & QUESTION BLOCKS (Q1–Q9)
     // =========================================================================
     const QUESTIONS = [
       {
         id: 'q1',
         number: 1,
         eyebrow: 'Question 1 · Atmosphere & Color',
-        prompt: 'Imagine you just had a conversation that left you feeling completely safe, unmasked, and able to exhale. Which color palette feels like that room?',
+        scenario: 'Imagine you just finished a conversation that left you feeling completely safe, unmasked, and able to exhale.',
+        question: 'Which color palette feels most like that room?',
         expected: 'B',
         options: [
           { value: 'A', label: 'Bright Lemon Yellow & Coral', swatches: ['#F4D03F', '#EC7063'] },
@@ -954,7 +1070,8 @@
         id: 'q2',
         number: 2,
         eyebrow: 'Question 2 · Texture & Release',
-        prompt: 'You are feeling frustrated, restless, and mentally stuck after a tense interaction. Which food texture sounds most satisfying right now?',
+        scenario: 'You just walked away from a tense interaction feeling frustrated, restless, and mentally stuck.',
+        question: 'Which food texture sounds most satisfying right now?',
         expected: 'B',
         options: [
           { value: 'A', label: 'Something soft and airy like whipped mousse or meringue' },
@@ -967,7 +1084,8 @@
         id: 'q3',
         number: 3,
         eyebrow: 'Question 3 · Texture & Comfort',
-        prompt: 'Your nervous system is completely overstimulated and exhausted. You just want comfort with zero effort. Which texture matches what you need?',
+        scenario: 'Your nervous system is completely overstimulated and exhausted, and you want comfort with zero effort.',
+        question: 'Which texture matches what your body needs?',
         expected: 'B',
         options: [
           { value: 'A', label: 'Hard, crunchy brittle' },
@@ -980,7 +1098,8 @@
         id: 'q4',
         number: 4,
         eyebrow: 'Question 4 · Shape & Boundaries',
-        prompt: 'Picture two cake designs sitting side by side: one is a soft, domed, round cake with flowing swoops of buttercream; the other is a sharp-edged square cake with clean geometric lines. Which one feels like "holding a firm, clear boundary"?',
+        scenario: 'Picture two cakes sitting side by side: one is a soft, domed round cake with flowing buttercream swoops; the other is a sharp-edged square cake with clean geometric lines.',
+        question: 'Which cake feels like "holding a firm, clear boundary"?',
         expected: 'B',
         options: [
           { value: 'A', label: 'The soft, domed round cake', svg: 'roundCake' },
@@ -991,7 +1110,8 @@
         id: 'q5',
         number: 5,
         eyebrow: 'Question 5 · Flavor & Text Tone',
-        prompt: 'Someone sends you a short, guarded text message that feels polite on the surface, but cold underneath. Which flavor profile matches that tone?',
+        scenario: 'Someone sends you a short, guarded text message that looks polite on the surface, yet feels chilly underneath.',
+        question: 'Which flavor profile matches that tone?',
         expected: 'B',
         options: [
           { value: 'A', label: 'Warm vanilla bean and brown butter' },
@@ -1004,7 +1124,8 @@
         id: 'q6',
         number: 6,
         eyebrow: 'Question 6 · Energy Placement',
-        prompt: 'Imagine a cake represents your personal energy and emotional life. Where would you place the most precious, vulnerable filling (like a rich berry compote or spiced ganache)?',
+        scenario: 'Imagine a cake represents your personal energy and emotional life, and you have a precious filling (like rich berry compote or spiced ganache).',
+        question: 'Where would you place that precious filling?',
         expected: 'A',
         options: [
           { value: 'A', label: 'Tucked safely inside the center layers, protected by the outer cake', svg: 'centerFill' },
@@ -1015,7 +1136,8 @@
         id: 'q7',
         number: 7,
         eyebrow: 'Question 7 · Reading the Finish',
-        prompt: 'Compare two cakes sitting side by side: Cake A has "naked" rustic frosting where you can see the actual cake crumb peeking through. Cake B is covered in smooth, mirror-glazed frosting with 24k gold leaf on top. Which cake feels more like "unfiltered honesty" and which feels like "trying hard to impress or seek approval"?',
+        scenario: 'Compare two cakes side by side: Cake A has "naked" rustic frosting where the cake crumb peeks through. Cake B is covered in smooth mirror glaze with 24k gold leaf on top.',
+        question: 'Which cake feels like "unfiltered honesty" and which feels like "trying hard to impress"?',
         expected: 'A',
         options: [
           { value: 'A', label: 'Cake A = Honesty / Cake B = Approval' },
@@ -1026,10 +1148,11 @@
         id: 'q8',
         number: 8,
         eyebrow: 'Question 8 · The Sanctuary Slice',
-        prompt: 'Imagine eating a slice of cake that is soft sage green, round, lavender-honey flavored, with a cloud-like whipped filling tucked safely inside. What emotional message is this slice sending?',
+        scenario: 'Imagine eating a slice of cake that is soft sage green, round, lavender-honey flavored, with a cloud-like whipped filling tucked safely inside.',
+        question: 'What emotional message is this slice sending?',
         expected: 'B',
         options: [
-          { value: 'A', label: '"Let\'s celebrate and turn up the energy!"' },
+          { value: 'A', label: '"Let's celebrate and turn up the energy!"' },
           { value: 'B', label: '"You are safe here, take a breath and rest."' },
           { value: 'C', label: '"I need to make a bold, decisive change."' }
         ]
@@ -1038,10 +1161,11 @@
         id: 'q9',
         number: 9,
         eyebrow: 'Question 9 · The Decisive Slice',
-        prompt: 'Imagine eating a slice of cake that is deep indigo, sharp-edged square, dark chocolate & tart cherry, with a crisp tempered chocolate snap. What emotional message is this slice sending?',
+        scenario: 'Imagine eating a slice of cake that is deep indigo, sharp-edged square, dark chocolate and tart cherry flavored, with a crisp tempered chocolate snap.',
+        question: 'What emotional message is this slice sending?',
         expected: 'B',
         options: [
-          { value: 'A', label: '"I\'m feeling indecisive and floating along."' },
+          { value: 'A', label: '"I'm feeling indecisive and floating along."' },
           { value: 'B', label: '"I am clear, grounded, and drawing a firm line."' },
           { value: 'C', label: '"I want to blend into the background."' }
         ]
@@ -1076,14 +1200,21 @@
     ];
 
     // =========================================================================
-    // APPLICATION STATE
+    // SESSION ID & APPLICATION STATE
     // =========================================================================
+    function generateSessionId() {
+      return 'sess_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
     const state = {
+      sessionId: generateSessionId(),
+      startedAt: new Date().toISOString(),
       step: 0, // 0 = Welcome, 1..10 = Questions, 11 = Results
       participantName: '',
       background: '',
       email: '',
-      answers: {},
+      answers: {},       // e.g. { q1: 'B' } or { q1: 'OTHER' }
+      otherComments: {}, // e.g. { q1: 'Warm terracotta and cream' }
       q10: {
         emotion: '',
         color: '',
@@ -1094,6 +1225,123 @@
       },
       webhookSent: false
     };
+
+    // =========================================================================
+    // PROGRESSIVE AUTO-SAVE TO GOOGLE SHEETS WEBHOOK
+    // =========================================================================
+    let saveTimer = null;
+
+    function buildPayload(statusLabel) {
+      let matches = 0;
+      let answeredCount = 0;
+      const readableAnswers = {};
+
+      QUESTIONS.forEach(q => {
+        const chosen = state.answers[q.id];
+        const customNote = (state.otherComments[q.id] || '').trim();
+
+        if (chosen) {
+          answeredCount++;
+          if (chosen === 'OTHER') {
+            readableAnswers[q.id] = customNote ? `Other: ${customNote}` : 'Other (no note)';
+          } else {
+            const opt = q.options.find(o => o.value === chosen);
+            if (chosen === q.expected) matches++;
+            const baseText = opt ? `${opt.value}) ${opt.label}` : chosen;
+            readableAnswers[q.id] = customNote ? `${baseText} [Note: ${customNote}]` : baseText;
+          }
+        } else {
+          readableAnswers[q.id] = '';
+        }
+      });
+
+      const emotionVal = getQ10Value('emotion');
+      const colorVal = getQ10Value('color');
+      const flavorVal = getQ10Value('flavor');
+      const textureVal = getQ10Value('texture');
+      if (emotionVal || colorVal || flavorVal || textureVal) {
+        answeredCount++;
+      }
+
+      const pct = answeredCount > 0 ? Math.round((matches / QUESTIONS.length) * 100) : 0;
+      const alignmentScore = `${matches}/9 (${pct}%)`;
+      const displayName = state.participantName || 'Electric Hot Dog';
+      const q10Signature = (colorVal || flavorVal || textureVal)
+        ? `Color: ${colorVal || '-'} | Flavor: ${flavorVal || '-'} | Texture: ${textureVal || '-'}`
+        : '';
+
+      return {
+        payload: {
+          sessionId: state.sessionId,
+          status: statusLabel, // 'in_progress' | 'partial_submit' | 'completed'
+          answeredCount: `${answeredCount}/10`,
+          timestamp: new Date().toISOString(),
+          participantName: displayName,
+          background: state.background || 'Not specified',
+          email: state.email || 'Not provided',
+          alignmentScore: alignmentScore,
+          q1: readableAnswers.q1,
+          q2: readableAnswers.q2,
+          q3: readableAnswers.q3,
+          q4: readableAnswers.q4,
+          q5: readableAnswers.q5,
+          q6: readableAnswers.q6,
+          q7: readableAnswers.q7,
+          q8: readableAnswers.q8,
+          q9: readableAnswers.q9,
+          q10Emotion: emotionVal,
+          q10Signature: q10Signature
+        },
+        matches,
+        pct,
+        answeredCount,
+        q10Parts: { emotionVal, colorVal, flavorVal, textureVal }
+      };
+    }
+
+    function flashAutosaveBadge(label = 'Saved ✓') {
+      const badge = document.getElementById('autosaveBadge');
+      if (!badge) return;
+      badge.textContent = label;
+      badge.classList.remove('hidden');
+    }
+
+    async function sendToWebhook(statusLabel = 'in_progress') {
+      const built = buildPayload(statusLabel);
+      if (WEBHOOK_URL && !WEBHOOK_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(built.payload)
+          });
+          state.webhookSent = true;
+          flashAutosaveBadge(statusLabel === 'in_progress' ? 'Auto-saved ✓' : 'Submitted ✓');
+        } catch (err) {
+          // Fail silently on background autosave
+        }
+      }
+      return built;
+    }
+
+    function queueAutoSave() {
+      flashAutosaveBadge('Saving...');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        sendToWebhook('in_progress');
+      }, 450);
+    }
+
+    // Best-effort beacon save if user closes tab mid-survey
+    window.addEventListener('pagehide', () => {
+      if (state.step >= 1 && state.step <= 10 && Object.keys(state.answers).length > 0) {
+        const built = buildPayload('abandoned_midway');
+        if (navigator.sendBeacon && WEBHOOK_URL) {
+          navigator.sendBeacon(WEBHOOK_URL, JSON.stringify(built.payload));
+        }
+      }
+    });
 
     // =========================================================================
     // INLINE SVG HELPERS FOR CAKE OPTIONS
@@ -1212,13 +1460,38 @@
       el.classList.add('fade-in');
     }
 
+    function isQuestionValid(qId) {
+      const chosen = state.answers[qId];
+      if (!chosen) return false;
+      if (chosen === 'OTHER') {
+        return (state.otherComments[qId] || '').trim().length > 0;
+      }
+      return true;
+    }
+
     function renderSingleQuestion(q) {
       const wizardCard = document.getElementById('wizardCard');
       const currentAnswer = state.answers[q.id] || '';
+      const currentOtherNote = state.otherComments[q.id] || '';
+      const isOtherSelected = currentAnswer === 'OTHER';
+      const answeredCount = Object.keys(state.answers).length;
 
       wizardCard.innerHTML = `
         <span class="q-eyebrow">${escapeHtml(q.eyebrow)}</span>
-        <h2 class="q-prompt">${escapeHtml(q.prompt)}</h2>
+
+        <div class="scenario-box">
+          <span class="scenario-tag">The Scene</span>
+          <p class="scenario-text">${escapeHtml(q.scenario)}</p>
+        </div>
+
+        <div class="question-block">
+          <span class="question-tag">Your Gut Check</span>
+          <h2 class="q-prompt">${escapeHtml(q.question)}</h2>
+          <p class="closest-reminder">
+            Select the answer that closest resembles you, or choose <strong>Other</strong> below to describe it in your own words.
+          </p>
+        </div>
+
         <div class="options-stack" role="radiogroup" aria-label="${escapeHtml(q.eyebrow)}">
           ${q.options.map(opt => {
             const isSelected = currentAnswer === opt.value;
@@ -1242,15 +1515,49 @@
               </button>
             `;
           }).join('')}
+
+          <button
+            type="button"
+            class="option-card other-option ${isOtherSelected ? 'selected' : ''}"
+            data-val="OTHER"
+            aria-pressed="${isOtherSelected ? 'true' : 'false'}"
+          >
+            <div class="option-main">
+              <span class="option-badge">+</span>
+              <span class="option-label">Other / None of these fit (share your own words)</span>
+            </div>
+          </button>
+        </div>
+
+        <div id="otherWrap-${q.id}" class="other-comment-wrap ${isOtherSelected ? '' : 'hidden'}">
+          <label class="other-comment-label" for="otherInput-${q.id}">What feels closer to your instinct?</label>
+          <input
+            type="text"
+            id="otherInput-${q.id}"
+            class="text-input"
+            placeholder="Describe the color, flavor, texture, or feeling in your own words..."
+            value="${escapeHtml(currentOtherNote)}"
+          />
         </div>
 
         <div class="wizard-nav">
           <button type="button" id="backBtn" class="btn-secondary">&larr; Back</button>
-          <button type="button" id="nextBtn" class="btn-primary" ${currentAnswer ? '' : 'disabled'}>
+          <button type="button" id="nextBtn" class="btn-primary" ${isQuestionValid(q.id) ? '' : 'disabled'}>
             Next &rarr;
           </button>
         </div>
+
+        <div class="partial-submit-bar">
+          <span class="partial-hint">Every click auto-saves (${answeredCount} answered so far).</span>
+          <button type="button" id="partialSubmitBtn" class="btn-quiet-submit">
+            Submit Answers So Far &rarr;
+          </button>
+        </div>
       `;
+
+      const otherWrap = document.getElementById(`otherWrap-${q.id}`);
+      const otherInput = document.getElementById(`otherInput-${q.id}`);
+      const nextBtn = document.getElementById('nextBtn');
 
       wizardCard.querySelectorAll('.option-card').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1263,17 +1570,35 @@
             cardBtn.setAttribute('aria-pressed', match ? 'true' : 'false');
           });
 
-          document.getElementById('nextBtn').disabled = false;
+          if (val === 'OTHER') {
+            otherWrap.classList.remove('hidden');
+            otherInput.focus();
+          } else {
+            otherWrap.classList.add('hidden');
+          }
+
+          nextBtn.disabled = !isQuestionValid(q.id);
+          queueAutoSave();
         });
+      });
+
+      otherInput.addEventListener('input', (e) => {
+        state.otherComments[q.id] = e.target.value;
+        nextBtn.disabled = !isQuestionValid(q.id);
+        queueAutoSave();
       });
 
       document.getElementById('backBtn').addEventListener('click', () => {
         goToStep(q.number - 1);
       });
 
-      document.getElementById('nextBtn').addEventListener('click', () => {
-        if (!state.answers[q.id]) return;
+      nextBtn.addEventListener('click', () => {
+        if (!isQuestionValid(q.id)) return;
         goToStep(q.number + 1);
+      });
+
+      document.getElementById('partialSubmitBtn').addEventListener('click', () => {
+        submitSurvey('partial_submit');
       });
     }
 
@@ -1357,9 +1682,19 @@
         <span class="q-eyebrow" style="background: var(--accent-lavender-soft); color: var(--accent-lavender-dark);">
           Question 10 · Your Personal Sensory Signature
         </span>
-        <h2 class="q-prompt">
-          Think of an emotion you felt strongly this week (like relief, overwhelm, pride, or irritation). If that feeling were a dessert, what color, flavor, and texture would it have?
-        </h2>
+
+        <div class="scenario-box">
+          <span class="scenario-tag">The Scene</span>
+          <p class="scenario-text">Think of an emotion you felt strongly this week (such as relief, overwhelm, pride, or irritation).</p>
+        </div>
+
+        <div class="question-block">
+          <span class="question-tag">Your Gut Check</span>
+          <h2 class="q-prompt">If that feeling were a dessert, what color, flavor, and texture would it have?</h2>
+          <p class="closest-reminder">
+            Pick the chips that feel closest to you, or tap <strong>+ Custom</strong> to type your own.
+          </p>
+        </div>
 
         ${categoriesHtml}
 
@@ -1374,9 +1709,15 @@
             See My Sensory Readout &#10024;
           </button>
         </div>
+
+        <div class="partial-submit-bar">
+          <span class="partial-hint">Done for now? You can submit what you've already answered.</span>
+          <button type="button" id="partialSubmitBtn10" class="btn-quiet-submit">
+            Submit Answers So Far &rarr;
+          </button>
+        </div>
       `;
 
-      // Attach chip listeners
       wizardCard.querySelectorAll('.word-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           const catKey = chip.getAttribute('data-cat');
@@ -1390,7 +1731,6 @@
             state.q10[catKey] = chip.getAttribute('data-word');
           }
 
-          // Update chip active classes in this category
           const catEl = wizardCard.querySelector(`.chip-category[data-cat="${catKey}"]`);
           catEl.querySelectorAll('.word-chip').forEach(btn => {
             if (isCustomBtn) {
@@ -1409,15 +1749,16 @@
           }
 
           updateQ10PreviewAndButton();
+          queueAutoSave();
         });
       });
 
-      // Attach custom input listeners
       wizardCard.querySelectorAll('.custom-word-input').forEach(inp => {
         inp.addEventListener('input', e => {
           const catKey = inp.getAttribute('data-cat');
           state.q10.customText[catKey] = e.target.value;
           updateQ10PreviewAndButton();
+          queueAutoSave();
         });
       });
 
@@ -1425,7 +1766,13 @@
         goToStep(9);
       });
 
-      document.getElementById('submitBtn').addEventListener('click', submitSurvey);
+      document.getElementById('submitBtn').addEventListener('click', () => {
+        submitSurvey('completed');
+      });
+
+      document.getElementById('partialSubmitBtn10').addEventListener('click', () => {
+        submitSurvey('partial_submit');
+      });
 
       updateQ10PreviewAndButton();
     }
@@ -1433,68 +1780,22 @@
     // =========================================================================
     // SUBMIT TO GOOGLE SHEETS WEBHOOK & BUILD RESULTS READOUT
     // =========================================================================
-    async function submitSurvey() {
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Baking Your Sensory Readout...';
+    async function submitSurvey(statusLabel = 'completed') {
+      clearTimeout(saveTimer);
 
-      let matches = 0;
-      const readableAnswers = {};
-
-      QUESTIONS.forEach(q => {
-        const chosen = state.answers[q.id];
-        const opt = q.options.find(o => o.value === chosen);
-        if (chosen === q.expected) matches++;
-        readableAnswers[q.id] = opt ? `${opt.value}) ${opt.label}` : chosen;
-      });
-
-      const pct = Math.round((matches / QUESTIONS.length) * 100);
-      const alignmentScore = `${matches}/9 (${pct}%)`;
-
-      const displayName = state.participantName || 'Electric Hot Dog';
-      const emotionVal = getQ10Value('emotion');
-      const colorVal = getQ10Value('color');
-      const flavorVal = getQ10Value('flavor');
-      const textureVal = getQ10Value('texture');
-      const q10Signature = `Color: ${colorVal} | Flavor: ${flavorVal} | Texture: ${textureVal}`;
-
-      const payload = {
-        timestamp: new Date().toISOString(),
-        participantName: displayName,
-        background: state.background || 'Not specified',
-        email: state.email || 'Not provided',
-        alignmentScore: alignmentScore,
-        q1: readableAnswers.q1,
-        q2: readableAnswers.q2,
-        q3: readableAnswers.q3,
-        q4: readableAnswers.q4,
-        q5: readableAnswers.q5,
-        q6: readableAnswers.q6,
-        q7: readableAnswers.q7,
-        q8: readableAnswers.q8,
-        q9: readableAnswers.q9,
-        q10Emotion: emotionVal,
-        q10Signature: q10Signature
-      };
-
-      if (WEBHOOK_URL && !WEBHOOK_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
-        try {
-          await fetch(WEBHOOK_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          state.webhookSent = true;
-        } catch (err) {
-          state.webhookSent = false;
-        }
+      const activePrimaryBtn = document.getElementById('submitBtn') || document.getElementById('nextBtn');
+      if (activePrimaryBtn) {
+        activePrimaryBtn.disabled = true;
+        activePrimaryBtn.textContent = 'Saving Your Sensory Readout...';
       }
 
-      renderResultsReadout(payload, matches, pct, { emotionVal, colorVal, flavorVal, textureVal });
+      const built = await sendToWebhook(statusLabel);
+      renderResultsReadout(built);
     }
 
-    function renderResultsReadout(payload, matches, pct, q10Parts) {
+    function renderResultsReadout(built) {
+      const { payload, matches, pct, answeredCount, q10Parts } = built;
+
       document.getElementById('stickyProgress').classList.add('hidden');
       document.getElementById('wizardCard').classList.add('hidden');
 
@@ -1502,62 +1803,76 @@
       resultsCard.classList.remove('hidden');
       retriggerFade(resultsCard);
 
-      const getOptionText = (qId) => {
+      const getAnswerDisplay = (qId) => {
+        const chosen = state.answers[qId];
+        if (!chosen) return 'Skipped';
+        if (chosen === 'OTHER') {
+          return `Your words: "${state.otherComments[qId] || ''}"`;
+        }
         const q = QUESTIONS.find(item => item.id === qId);
-        const opt = q.options.find(o => o.value === state.answers[qId]);
-        return opt ? opt.label : '';
+        const opt = q.options.find(o => o.value === chosen);
+        return opt ? opt.label : chosen;
       };
+
+      const hasQ10 = q10Parts.emotionVal || q10Parts.colorVal || q10Parts.flavorVal || q10Parts.textureVal;
 
       const layers = [
         {
           title: 'Layer 1: Atmosphere & Color',
+          answered: Boolean(state.answers.q1),
           matched: state.answers.q1 === 'B',
-          picks: `You picked: ${getOptionText('q1')}`,
-          story: state.answers.q1 === 'B'
-            ? 'Your gut went straight to Soft Sage Green & Dusty Lavender—the exact calm, low-pressure palette that tells your shoulders to drop before anyone even speaks.'
-            : 'You gravitated toward a different room palette than soft sage and lavender. Variations like yours are gold for my research because they show how different nervous systems picture visual safety.'
+          picks: `You picked: ${getAnswerDisplay('q1')}`,
+          story: !state.answers.q1
+            ? 'You skipped this prompt, which is completely fine!'
+            : state.answers.q1 === 'B'
+              ? 'Your gut went straight to Soft Sage Green & Dusty Lavender, the calm, low-pressure palette that tells your shoulders to drop before anyone even speaks.'
+              : 'You gravitated toward a different room palette than soft sage and lavender. Variations and custom notes like yours are gold for my research because they show how different nervous systems picture visual safety.'
         },
         {
           title: 'Layer 2: Shape & Flavor',
+          answered: Boolean(state.answers.q4 || state.answers.q5 || state.answers.q8),
           matched: state.answers.q4 === 'B' && state.answers.q5 === 'B' && state.answers.q8 === 'B',
-          picks: `Boundary shape: ${getOptionText('q4')} • Guarded text: ${getOptionText('q5')}`,
-          story: 'Shape and taste carry unspoken tone. Clean, sharp edges naturally read like drawing a clear boundary line, while bright, sharp citrus or deep bitter notes capture that guarded edge when a text feels chilly.'
+          picks: `Boundary shape: ${getAnswerDisplay('q4')} • Guarded text: ${getAnswerDisplay('q5')}`,
+          story: 'Shape and taste carry unspoken tone. Clean, sharp edges naturally read like drawing a clear boundary line, while bright citrus or deep bitter notes capture that guarded edge when a text feels chilly.'
         },
         {
           title: 'Layer 3: Crunch vs. Cloud Texture',
+          answered: Boolean(state.answers.q2 || state.answers.q3),
           matched: state.answers.q2 === 'B' && state.answers.q3 === 'B',
-          picks: `When frustrated: ${getOptionText('q2')} • When exhausted: ${getOptionText('q3')}`,
+          picks: `When frustrated: ${getAnswerDisplay('q2')} • When exhausted: ${getAnswerDisplay('q3')}`,
           story: state.answers.q2 === 'B' && state.answers.q3 === 'B'
             ? 'Spot on! You instinctively reached for something crisp and crunchy to break up restless frustration, and silky cloud-like mousse when your senses just needed a zero-effort landing.'
-            : 'Your texture cravings tell a really personal story about what brings your body relief when you are stuck versus when you are running on empty.'
+            : 'Your texture instincts tell a really personal story about what brings your body relief when you are stuck versus when you are running on empty.'
         },
         {
           title: 'Layer 4: Boundaries & Placement',
+          answered: Boolean(state.answers.q6 || state.answers.q9),
           matched: state.answers.q6 === 'A' && state.answers.q9 === 'B',
-          picks: `Energy placement: ${getOptionText('q6')} • Decisive slice: ${getOptionText('q9')}`,
+          picks: `Energy placement: ${getAnswerDisplay('q6')} • Decisive slice: ${getAnswerDisplay('q9')}`,
           story: state.answers.q6 === 'A'
             ? 'Tucking the richest filling safely inside the center layers mirrors keeping your most tender energy protected rather than leaving it exposed on the surface for everyone walking by.'
-            : 'Placing your richest filling right on top shows an open-hearted instinct to share what is inside right out in the open.'
+            : 'Your placement choice highlights how you naturally handle personal energy and boundaries.'
         },
         {
           title: 'Layer 5: Unmasked Finish',
+          answered: Boolean(state.answers.q7),
           matched: state.answers.q7 === 'A',
-          picks: `You picked: ${getOptionText('q7')}`,
+          picks: `You picked: ${getAnswerDisplay('q7')}`,
           story: state.answers.q7 === 'A'
             ? 'You immediately felt how a rustic, crumb-peeking cake reads as unfiltered honesty compared to mirror glaze and 24k gold leaf trying hard to impress.'
-            : 'You read the polished mirror glaze as the honest signal—to you, taking time to craft a gleaming finish feels like genuine care rather than putting on a show.'
+            : 'Your read on the cake finish adds another real-world perspective to how people interpret visual polish versus raw authenticity.'
         }
       ];
 
       resultsCard.innerHTML = `
         <div class="readout-banner">
-          <span>${state.webhookSent ? '&#10003; Response saved to Dimple\'s research sheet!' : '&#10024; Your Personal Sensory Readout is ready!'}</span>
+          <span>${state.webhookSent ? '&#10003; Saved to Dimple's research sheet (' + answeredCount + ' of 10 answered)!' : '&#10024; Your Personal Sensory Readout is ready!'}</span>
           <span>For: ${escapeHtml(payload.participantName)}</span>
         </div>
 
         <h2 style="font-size: 1.65rem; margin-bottom: 10px;">Here is how your instincts taste &amp; feel</h2>
         <p style="color: var(--text-muted); margin-bottom: 20px;">
-          Thank you for trusting your first gut reaction! There are zero right or wrong scores here—every match and every personal variation helps map how real people experience moods through the senses.
+          Thank you for sharing your gut reactions! Whether you answered a few prompts or all ten, every choice and custom note helps map how real people experience moods through the senses.
         </p>
 
         <div class="score-summary-card">
@@ -1565,7 +1880,7 @@
             <span class="q-eyebrow" style="margin-bottom: 8px;">Core Sensory Pattern Match</span>
             <h3 style="font-size: 1.25rem; margin-bottom: 6px;">${matches} out of 9 instincts aligned</h3>
             <p style="font-size: 0.92rem; color: var(--text-muted);">
-              Your gut lined up with the core 5-Layer sensory patterns on <strong>${matches} of 9</strong> prompts, and your unique picks are just as fascinating as the matches.
+              Your gut lined up with the core 5-Layer sensory patterns on <strong>${matches} of 9</strong> prompts, and your personal variations and custom notes are just as valuable as the matches.
             </p>
           </div>
           <div class="score-circle">
@@ -1574,22 +1889,24 @@
           </div>
         </div>
 
-        <div class="q10-showcase">
-          <span class="live-preview-label" style="color: var(--accent-lavender-dark);">Your Question 10 Dessert Signature</span>
-          <p class="live-preview-sentence" style="margin-bottom: 8px;">
-            "My week's <strong>${escapeHtml(q10Parts.emotionVal)}</strong> feels like a <strong>${escapeHtml(q10Parts.colorVal)}</strong>, <strong>${escapeHtml(q10Parts.flavorVal)}</strong> dessert with a <strong>${escapeHtml(q10Parts.textureVal)}</strong> bite."
-          </p>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">
-            This is your brain turning an invisible mood from this week into something you could actually see, smell, and taste.
-          </p>
-        </div>
+        ${hasQ10 ? `
+          <div class="q10-showcase">
+            <span class="live-preview-label" style="color: var(--accent-lavender-dark);">Your Question 10 Dessert Signature</span>
+            <p class="live-preview-sentence" style="margin-bottom: 8px;">
+              "My week's <strong>${escapeHtml(q10Parts.emotionVal || 'mood')}</strong> feels like a <strong>${escapeHtml(q10Parts.colorVal || 'signature')}</strong>, <strong>${escapeHtml(q10Parts.flavorVal || 'custom')}</strong> dessert with a <strong>${escapeHtml(q10Parts.textureVal || 'distinct')}</strong> bite."
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              This is your brain turning an invisible mood from this week into something you could actually see, smell, and taste.
+            </p>
+          </div>
+        ` : ''}
 
         <h3 style="font-size: 1.25rem; margin-bottom: 14px;">Your 5-Layer Walkthrough</h3>
         ${layers.map(layer => `
           <div class="layer-walkthrough-item ${layer.matched ? '' : 'personal-twist'}">
             <div class="layer-head">
               <span class="layer-name">${escapeHtml(layer.title)}</span>
-              <span class="layer-tag">${layer.matched ? 'Core Pattern Match' : 'Personal Variation'}</span>
+              <span class="layer-tag">${!layer.answered ? 'Skipped' : (layer.matched ? 'Core Pattern Match' : 'Personal Variation')}</span>
             </div>
             <div class="layer-picks">${escapeHtml(layer.picks)}</div>
             <p class="layer-story">${escapeHtml(layer.story)}</p>
@@ -1604,16 +1921,18 @@
       `;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
       document.getElementById('resetSurveyBtn').addEventListener('click', resetSurvey);
     }
 
     function resetSurvey() {
+      state.sessionId = generateSessionId();
+      state.startedAt = new Date().toISOString();
       state.step = 0;
       state.participantName = '';
       state.background = '';
       state.email = '';
       state.answers = {};
+      state.otherComments = {};
       state.q10 = {
         emotion: '',
         color: '',
@@ -1623,6 +1942,9 @@
         customText: { emotion: '', color: '', flavor: '', texture: '' }
       };
       state.webhookSent = false;
+
+      const badge = document.getElementById('autosaveBadge');
+      if (badge) badge.classList.add('hidden');
 
       document.getElementById('participantName').value = '';
       document.getElementById('participantEmail').value = '';
