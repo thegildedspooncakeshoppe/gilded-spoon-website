@@ -1734,8 +1734,7 @@
       const built = await sendToWebhook(statusLabel);
       renderResultsReadout(built);
     }
-
-   function renderResultsReadout(built) {
+function renderResultsReadout(built) {
       const { payload, answeredCount, q10Parts } = built;
 
       document.getElementById('stickyProgress').classList.add('hidden');
@@ -1955,3 +1954,4 @@
   </script>
 </body>
 </html>
+  
