@@ -1762,23 +1762,23 @@ function renderResultsReadout(built) {
         const parts = [];
 
         if (state.answers.q1 === 'B') {
-          parts.push('You picked soft sage and dusty lavender for calm because low-contrast, muted colors give your eyes a break so your shoulders can drop before anyone even speaks.');
+          parts.push('In environmental color psychology (like Faber Birren\'s research on color and mood), low-contrast, muted greens and lavenders require less visual processing effort, which is why many people associate them with lowering visual noise.');
         } else if (state.answers.q1) {
-          parts.push('While many people picture pale pastels for calm, you picked richer, bolder colors. When pale shades feel too quiet or washed out, a busy brain often feels safest in deeper tones, like pulling a heavy blanket over your eyes so outside noise finally drops.');
+          parts.push('While environmental color studies often link muted pastels with calm, sensory research also shows that individual nervous systems vary widely. For people who find pale shades under-stimulating, richer or deeper tones can feel more grounding and cocooning.');
         }
 
         if (state.answers.q4 === 'B') {
-          parts.push('You grabbed the sharp-edged square cake to hold a boundary because human brains naturally read crisp corners as a clear "stop here" line and round curves as open doors.');
+          parts.push('In cognitive shape research (known as the Bouba/Kiki effect, studied by V.S. Ramachandran and Wolfgang Kohler), human brains consistently map sharp angles to firmness and clear limits, while curved shapes map to openness.');
         } else if (state.answers.q4) {
-          parts.push('Your shape instinct shows how you naturally signal openness and approachability when setting a limit with someone.');
+          parts.push('In cognitive shape research (the Bouba/Kiki effect), curved vs. angular geometry carries unspoken social tone, reflecting how different people prefer to signal openness or structure.');
         }
 
         if (state.answers.q6 === 'A') {
-          parts.push('Tucking the richest filling inside the center means you protect your most personal energy for trusted people rather than leaving it exposed on the surface.');
+          parts.push('In embodied cognition research (such as George Lakoff\'s work on spatial metaphors), placing richness inside the center rather than on the outer edges often mirrors keeping personal energy protected rather than exposed.');
         } else if (state.answers.q6 === 'OTHER') {
-          parts.push('Instead of boxing toppings into neat lines or hiding them in the middle, your custom approach shows you let your energy, humor, and presence spill naturally across the whole room without trying to micromanage where it lands.');
+          parts.push('In embodied cognition research on spatial metaphors, how someone arranges elements on a surface often mirrors how they share energy, choosing open, unscripted spread over rigid borders.');
         } else if (state.answers.q6) {
-          parts.push('Scattering toppings openly across the top reflects an expressive, generous style that prefers sharing energy freely rather than keeping it tucked behind neat borders.');
+          parts.push('In embodied cognition research on spatial metaphors, scattering elements openly across the top often mirrors an expressive, outward-sharing approach to personal energy.');
         }
 
         return parts.length
@@ -1792,15 +1792,15 @@ function renderResultsReadout(built) {
           return 'You skipped these prompts, which is completely fine!';
         }
         if (state.answers.q2 === 'B' && state.answers.q3 === 'B') {
-          return 'Your nervous system knows exactly what it needs here. Frustration builds up physical tension in your jaw and shoulders, so biting into something crisp and crunchy gives that restless energy a safe place to break apart. When you are exhausted, chewing feels like one more chore, so your brain instinctively asks for silky, zero-effort softness.';
+          return 'In sensory integration and occupational therapy research (pioneered by Dr. A. Jean Ayres), firm jaw resistance like crunching gives the body heavy proprioceptive input that helps discharge restless tension, whereas smooth, low-effort textures reduce sensory workload when energy is depleted.';
         }
         if (state.answers.q2 === 'B') {
-          return 'You reached for a crisp crunch to work off restless frustration through your jaw, while choosing a personal landing texture that feels easiest on your body when your battery is empty.';
+          return 'In sensory integration research (Dr. A. Jean Ayres), firm jaw resistance like crunching provides heavy input that often helps discharge restless tension, while personal texture preferences shape what feels most restful when tired.';
         }
         if (state.answers.q3 === 'B') {
-          return 'When your battery is drained, heavy chewing feels like work, so your brain smartly reached for zero-effort softness, while picking its own go-to texture to work through frustration.';
+          return 'In sensory integration research (Dr. A. Jean Ayres), smooth, low-effort textures reduce sensory workload when energy is low, while personal texture instincts guide what feels most helpful during frustration.';
         }
-        return 'Texture is one of the fastest ways your body resets itself. Whether you crave something firm to chew through tension or something smooth to lower effort, your food instincts are acting as a built-in stress valve.';
+        return 'In sensory integration and gastrophysics research (such as Dr. Charles Spence\'s work on mouthfeel), food texture is one of the fastest ways the body regulates arousal, balancing firm resistance against soothing smoothness.';
       };
 
       // 3. Real vs. Performative Signal (Cake Finish)
@@ -1809,16 +1809,16 @@ function renderResultsReadout(built) {
           return 'You skipped this prompt, which is completely fine!';
         }
         if (state.answers.q7 === 'A') {
-          return 'Humans are wired to spot the difference between real connection and someone putting on a show. You immediately felt how a rustic, crumb-peeking cake reads as "take me as I am," while mirror glaze and gold leaf feel like working overtime to impress.';
+          return 'In crossmodal aesthetics and social perception research, unpolished, natural textures tend to signal authenticity and candor, whereas high-gloss, ornate finishes are commonly read as careful curation or trying to impress.';
         }
-        return 'Visual polish sends an instant social signal before anyone takes a bite. Your choice highlights how your brain weighs careful presentation against raw, unedited honesty.';
+        return 'In crossmodal aesthetics and social perception research, surface finish sends an immediate visual cue about how people balance careful presentation with unedited honesty.';
       };
 
       const cards = [
         {
-          title: '1. How You Set Your Vibe & Boundaries',
+          title: '1. Room Vibe, Shape & Spatial Boundaries',
           answered: Boolean(state.answers.q1 || state.answers.q4 || state.answers.q6),
-          tag: 'Your Space & Energy',
+          tag: 'Color & Space Science',
           picks: [
             state.answers.q1 ? `Calm room: ${getAnswerDisplay('q1')}` : '',
             state.answers.q4 ? `Boundary shape: ${getAnswerDisplay('q4')}` : '',
@@ -1827,9 +1827,9 @@ function renderResultsReadout(built) {
           story: getVibeAndBoundariesStory()
         },
         {
-          title: '2. How Your Body Resets Under Stress vs. Exhaustion',
+          title: '2. Stress Relief vs. Low-Energy Textures',
           answered: Boolean(state.answers.q2 || state.answers.q3),
-          tag: 'Your Nervous System',
+          tag: 'Sensory & Mouthfeel Science',
           picks: [
             state.answers.q2 ? `When frustrated: ${getAnswerDisplay('q2')}` : '',
             state.answers.q3 ? `When exhausted: ${getAnswerDisplay('q3')}` : ''
@@ -1837,9 +1837,9 @@ function renderResultsReadout(built) {
           story: getTextureStory()
         },
         {
-          title: '3. What Feels Real vs. Performative to You',
+          title: '3. Rustic Honesty vs. High-Gloss Polish',
           answered: Boolean(state.answers.q7),
-          tag: 'Your Social Radar',
+          tag: 'Visual Signal Science',
           picks: state.answers.q7 ? `You picked: ${getAnswerDisplay('q7')}` : 'Skipped',
           story: getHonestyStory()
         }
@@ -1851,9 +1851,9 @@ function renderResultsReadout(built) {
           <span>For: ${escapeHtml(payload.participantName)}</span>
         </div>
 
-        <h2 style="font-size: 1.65rem; margin-bottom: 10px;">What your gut reactions say about you</h2>
+        <h2 style="font-size: 1.65rem; margin-bottom: 10px;">What sensory science says about your picks</h2>
         <p style="color: var(--text-muted); margin-bottom: 18px; line-height: 1.6;">
-          When you're tired, stressed, or overwhelmed, finding the right words takes energy your brain doesn't have. Your senses react faster than your vocabulary, so the colors, shapes, and textures you naturally reach for are your body's built-in shorthand for what helps you feel safe, steady, or understood.
+          Research in gastrophysics, color psychology, and sensory integration shows that our senses often react to stress and safety faster than spoken language. Below is what those research fields have observed about the colors, shapes, and textures you chose, to see if any of it resonates with you.
         </p>
 
         <div class="score-summary-card">
@@ -1861,7 +1861,7 @@ function renderResultsReadout(built) {
             <span class="q-eyebrow" style="margin-bottom: 8px;">No Right or Wrong Answers</span>
             <h3 style="font-size: 1.2rem; margin-bottom: 6px;">You shared ${answeredCount} of 10 gut instincts</h3>
             <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.55;">
-              There is no score to pass here. Below is a plain-English look at <strong>why</strong> your brain gravitated toward the colors, textures, and shapes you picked.
+              There is no score to pass here. Every answer and custom note helps compare real-world human instincts against established sensory science.
             </p>
           </div>
           <div class="score-circle">
@@ -1877,14 +1877,14 @@ function renderResultsReadout(built) {
               "My week's <strong>${escapeHtml(q10Parts.emotionVal || 'mood')}</strong> feels like a <strong>${escapeHtml(q10Parts.colorVal || 'signature')}</strong>, <strong>${escapeHtml(q10Parts.flavorVal || 'custom')}</strong> dessert with a <strong>${escapeHtml(q10Parts.textureVal || 'distinct')}</strong> bite."
             </p>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">
-              <strong>Why this fits:</strong> Instead of forcing yourself to explain how this week felt in a long paragraph, your brain translated an invisible mood into physical proof, using color for emotional temperature, aroma for the lingering mood, and bite texture for how much energy you actually have left in the tank.
+              <strong>The science behind this prompt:</strong> In crossmodal perception research (such as Dr. Charles Spence\'s work on how taste, color, and texture connect to mood), translating an abstract feeling into concrete sensory details makes internal states easier to recognize and share without needing long explanations.
             </p>
           </div>
         ` : ''}
 
-        <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Why You Picked What You Picked</h3>
+        <h3 style="font-size: 1.25rem; margin-bottom: 6px;">The Research Behind Your Choices</h3>
         <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
-          Here is what your choices reveal about how you recharge, set boundaries, and connect:
+          Here is what sensory and cognitive studies suggest about the patterns you selected:
         </p>
 
         ${cards.map(card => `
@@ -1954,4 +1954,3 @@ function renderResultsReadout(built) {
   </script>
 </body>
 </html>
-  
