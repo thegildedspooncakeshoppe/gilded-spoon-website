@@ -378,39 +378,6 @@
       flex: 1;
     }
 
-    .partial-submit-bar {
-      margin-top: 18px;
-      padding-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .partial-hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .btn-quiet-submit {
-      padding: 4px 2px;
-      border: none;
-      border-bottom: 1px solid var(--accent-sage);
-      background: transparent;
-      color: var(--accent-sage-dark);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn-quiet-submit:hover {
-      color: var(--text-espresso);
-      border-color: var(--text-espresso);
-    }
-
     /* =========================================================================
        WIZARD SCENARIO VS QUESTION STYLING — CALM, UNBOXED HIERARCHY (STEPS 1–10)
        ========================================================================= */
@@ -1540,12 +1507,6 @@
           </button>
         </div>
 
-        <div class="partial-submit-bar">
-          <span class="partial-hint">Every click auto-saves (${answeredCount} answered so far).</span>
-          <button type="button" id="partialSubmitBtn" class="btn-quiet-submit">
-            Submit Answers So Far &rarr;
-          </button>
-        </div>
       `;
 
       const otherWrap = document.getElementById(`otherWrap-${q.id}`);
@@ -1590,9 +1551,6 @@
         goToStep(q.number + 1);
       });
 
-      document.getElementById('partialSubmitBtn').addEventListener('click', () => {
-        submitSurvey('partial_submit');
-      });
     }
 
     // =========================================================================
@@ -1703,12 +1661,6 @@
           </button>
         </div>
 
-        <div class="partial-submit-bar">
-          <span class="partial-hint">Done for now? You can submit what you've already answered.</span>
-          <button type="button" id="partialSubmitBtn10" class="btn-quiet-submit">
-            Submit Answers So Far &rarr;
-          </button>
-        </div>
       `;
 
       wizardCard.querySelectorAll('.word-chip').forEach(chip => {
@@ -1763,9 +1715,6 @@
         submitSurvey('completed');
       });
 
-      document.getElementById('partialSubmitBtn10').addEventListener('click', () => {
-        submitSurvey('partial_submit');
-      });
 
       updateQ10PreviewAndButton();
     }
