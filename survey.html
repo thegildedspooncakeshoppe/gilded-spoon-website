@@ -379,78 +379,71 @@
     }
 
     .partial-submit-bar {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border-soft);
+      margin-top: 18px;
+      padding-top: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .partial-hint {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .btn-quiet-submit {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-oat);
-      color: var(--text-espresso);
+      padding: 4px 2px;
+      border: none;
+      border-bottom: 1px solid var(--accent-sage);
+      background: transparent;
+      color: var(--accent-sage-dark);
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
 
     .btn-quiet-submit:hover {
-      background: var(--accent-lavender-soft);
-      border-color: var(--accent-lavender-dark);
+      color: var(--text-espresso);
+      border-color: var(--text-espresso);
     }
 
     /* =========================================================================
-       WIZARD SCENARIO CARD VS QUESTION CARD STYLING (STEPS 1–10)
+       WIZARD SCENARIO VS QUESTION STYLING — CALM, UNBOXED HIERARCHY (STEPS 1–10)
        ========================================================================= */
     .q-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
+      display: block;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent-sage-dark);
-      background: var(--accent-sage-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
       margin-bottom: 14px;
     }
 
     .scenario-box {
-      background: var(--bg-oat);
-      border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--accent-lavender-dark);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 0 0 18px 0;
       margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .scenario-tag {
-      display: inline-block;
-      font-size: 0.7rem;
+      display: block;
+      font-size: 0.68rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-lavender-dark);
-      margin-bottom: 6px;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
     .scenario-text {
-      font-size: 0.98rem;
-      line-height: 1.55;
-      color: var(--text-espresso);
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: var(--text-muted);
     }
 
     .question-block {
@@ -458,51 +451,52 @@
     }
 
     .question-tag {
-      display: inline-block;
-      font-size: 0.72rem;
+      display: block;
+      font-size: 0.68rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.09em;
       color: var(--accent-sage-dark);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .q-prompt {
-      font-size: 1.22rem;
+      font-size: 1.26rem;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--text-espresso);
     }
 
     @media (min-width: 640px) {
       .q-prompt {
-        font-size: 1.34rem;
+        font-size: 1.38rem;
       }
     }
 
     .closest-reminder {
       font-size: 0.86rem;
+      font-style: italic;
       color: var(--text-muted);
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 8px 12px;
-      margin-bottom: 16px;
+      margin-bottom: 6px;
     }
 
     .options-stack {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-paper);
     }
 
     .option-card {
       width: 100%;
       text-align: left;
-      padding: 15px 16px;
-      border-radius: var(--radius-lg);
-      border: 2px solid var(--border-soft);
-      background: var(--bg-cream);
+      padding: 15px 18px;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      background: transparent;
       color: var(--text-espresso);
       font-family: inherit;
       font-size: 0.98rem;
@@ -511,29 +505,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      transition: all 0.18s ease;
+      transition: background-color 0.16s ease;
+    }
+
+    .option-card:last-child {
+      border-bottom: none;
     }
 
     .option-card:hover {
-      background: var(--bg-paper);
-      border-color: var(--accent-sage);
+      background: var(--bg-cream);
     }
 
     .option-card.selected {
       background: var(--accent-sage-soft);
-      border-color: var(--accent-sage);
-      box-shadow: var(--shadow-selected);
     }
 
     .option-card.other-option {
-      border-style: dashed;
-      background: var(--bg-paper);
+      color: var(--text-muted);
     }
 
     .option-card.other-option.selected {
-      border-style: solid;
       background: var(--accent-lavender-soft);
-      border-color: var(--accent-lavender-dark);
+      color: var(--text-espresso);
     }
 
     .option-card.other-option.selected .option-badge {
@@ -1679,7 +1672,7 @@
       }).join('');
 
       wizardCard.innerHTML = `
-        <span class="q-eyebrow" style="background: var(--accent-lavender-soft); color: var(--accent-lavender-dark);">
+        <span class="q-eyebrow" style="color: var(--accent-lavender-dark);">
           Question 10 · Your Personal Sensory Signature
         </span>
 
