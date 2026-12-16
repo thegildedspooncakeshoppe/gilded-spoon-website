@@ -1735,7 +1735,7 @@
       renderResultsReadout(built);
     }
 
-    function renderResultsReadout(built) {
+   function renderResultsReadout(built) {
       const { payload, answeredCount, q10Parts } = built;
 
       document.getElementById('stickyProgress').classList.add('hidden');
@@ -1749,7 +1749,7 @@
         const chosen = state.answers[qId];
         if (!chosen) return 'Skipped';
         if (chosen === 'OTHER') {
-          return `Your words: "${state.otherComments[qId] || ''}"`;
+          return `"${state.otherComments[qId] || ''}"`;
         }
         const q = QUESTIONS.find(item => item.id === qId);
         const opt = q.options.find(o => o.value === chosen);
@@ -1758,173 +1758,168 @@
 
       const hasQ10 = q10Parts.emotionVal || q10Parts.colorVal || q10Parts.flavorVal || q10Parts.textureVal;
 
-      // Dynamic "Why" storytelling for each layer so every choice gets a real explanation
-      const getLayer1Story = () => {
-        if (!state.answers.q1) return 'You skipped this prompt, which is completely fine! Your eyes know what they need.';
+      // 1. Room & Boundary Instincts (Color + Shape + Placement)
+      const getVibeAndBoundariesStory = () => {
+        const parts = [];
+
         if (state.answers.q1 === 'B') {
-          return 'Why this works: Soft sage and dusty lavender sit in the middle of the visual spectrum with very little contrast. Your eyes do not have to work hard to process them, which tells your nervous system it can drop its guard and exhale before anyone even speaks.';
+          parts.push('You picked soft sage and dusty lavender for calm because low-contrast, muted colors give your eyes a break so your shoulders can drop before anyone even speaks.');
+        } else if (state.answers.q1) {
+          parts.push('While many people picture pale pastels for calm, you picked richer, bolder colors. When pale shades feel too quiet or washed out, a busy brain often feels safest in deeper tones, like pulling a heavy blanket over your eyes so outside noise finally drops.');
         }
-        if (state.answers.q1 === 'OTHER') {
-          return 'Why this works: Visual safety is deeply personal. By naming your own palette, you showed what kind of lighting and color temperature actually lets your brain stop scanning the room and settle in.';
+
+        if (state.answers.q4 === 'B') {
+          parts.push('You grabbed the sharp-edged square cake to hold a boundary because human brains naturally read crisp corners as a clear "stop here" line and round curves as open doors.');
+        } else if (state.answers.q4) {
+          parts.push('Your shape instinct shows how you naturally signal openness and approachability when setting a limit with someone.');
         }
-        return 'Why this works: Most people picture pale pastels for calm, so your choice stands out in the best way. When pale colors feel too quiet or washed out, a brain wired for deeper focus often feels safest in rich, saturated tones, like pulling a heavy blanket over your eyes so the outside noise finally drops.';
+
+        if (state.answers.q6 === 'A') {
+          parts.push('Tucking the richest filling inside the center means you protect your most personal energy for trusted people rather than leaving it exposed on the surface.');
+        } else if (state.answers.q6 === 'OTHER') {
+          parts.push('Instead of boxing toppings into neat lines or hiding them in the middle, your custom approach shows you let your energy, humor, and presence spill naturally across the whole room without trying to micromanage where it lands.');
+        } else if (state.answers.q6) {
+          parts.push('Scattering toppings openly across the top reflects an expressive, generous style that prefers sharing energy freely rather than keeping it tucked behind neat borders.');
+        }
+
+        return parts.length
+          ? parts.join(' ')
+          : 'You skipped these prompts, which is completely fine!';
       };
 
-      const getLayer2Story = () => {
-        if (!state.answers.q4 && !state.answers.q5 && !state.answers.q8) {
-          return 'You skipped these prompts, which is completely fine!';
-        }
-        const shapeWhy = state.answers.q4 === 'B'
-          ? 'Humans naturally read sharp corners as a clear "stop here" line and round curves as open doors, so your brain grabbed the square cake to hold a firm boundary.'
-          : 'Your shape instinct shows how you naturally signal openness or structure when setting a limit with someone.';
-        const flavorWhy = state.answers.q5 === 'B'
-          ? 'Pairing a guarded moment with bright citrus or bitter notes captures that sharp, cool edge when a message feels chilly.'
-          : state.answers.q5
-            ? 'Your flavor choice shows how you handle social tension: even when a message feels guarded, your brain still reaches for familiar warmth or complexity rather than shutting down.'
-            : '';
-        return `Why this works: ${shapeWhy} ${flavorWhy}`.trim();
-      };
-
-      const getLayer3Story = () => {
+      // 2. Stress & Rest Textures (Crunch vs. Softness)
+      const getTextureStory = () => {
         if (!state.answers.q2 && !state.answers.q3) {
           return 'You skipped these prompts, which is completely fine!';
         }
         if (state.answers.q2 === 'B' && state.answers.q3 === 'B') {
-          return 'Why this works: Your nervous system knows exactly what it is doing here. Frustration builds up physical tension in your jaw and shoulders, so biting into something crisp and crunchy gives that restless energy a safe place to break apart. When you are exhausted, chewing feels like one more chore, so your brain instinctively asks for silky, zero-effort softness.';
+          return 'Your nervous system knows exactly what it needs here. Frustration builds up physical tension in your jaw and shoulders, so biting into something crisp and crunchy gives that restless energy a safe place to break apart. When you are exhausted, chewing feels like one more chore, so your brain instinctively asks for silky, zero-effort softness.';
         }
         if (state.answers.q2 === 'B') {
-          return 'Why this works: You instinctively reached for a crisp crunch to discharge restless frustration through your jaw, while picking a custom landing texture that feels easiest on your body when your battery is empty.';
+          return 'You reached for a crisp crunch to work off restless frustration through your jaw, while choosing a personal landing texture that feels easiest on your body when your battery is empty.';
         }
         if (state.answers.q3 === 'B') {
-          return 'Why this works: When your battery is drained, heavy chewing feels like work, so your brain smartly reached for zero-effort softness, while picking its own signature texture to work through frustration.';
+          return 'When your battery is drained, heavy chewing feels like work, so your brain smartly reached for zero-effort softness, while picking its own go-to texture to work through frustration.';
         }
-        return 'Why this works: Mouthfeel is one of the fastest ways your body regulates stress. Whether you crave resistance to burn off tension or smoothness to lower sensory effort, your food instincts are acting as a built-in reset button.';
+        return 'Texture is one of the fastest ways your body resets itself. Whether you crave something firm to chew through tension or something smooth to lower effort, your food instincts are acting as a built-in stress valve.';
       };
 
-      const getLayer4Story = () => {
-        if (!state.answers.q6 && !state.answers.q9) {
-          return 'You skipped these prompts, which is completely fine!';
-        }
-        if (state.answers.q6 === 'A') {
-          return 'Why this works: How you arrange toppings on a plate mirrors how you share yourself with other people. Tucking the richest filling safely inside the center layers means you protect your most tender energy for trusted people rather than leaving it exposed on the surface.';
-        }
-        if (state.answers.q6 === 'OTHER') {
-          return 'Why this works: How you arrange toppings on a plate mirrors how you share yourself with other people. Instead of boxing your energy into tidy borders or keeping it locked in the center, your custom approach lets your presence, humor, and energy spread naturally without micromanaging where it lands.';
-        }
-        return 'Why this works: How you arrange toppings on a plate mirrors how you share yourself with other people. Scattering flavor across the open surface reflects an expressive, generous style that prefers open sharing over keeping things guarded behind neat borders.';
-      };
-
-      const getLayer5Story = () => {
+      // 3. Real vs. Performative Signal (Cake Finish)
+      const getHonestyStory = () => {
         if (!state.answers.q7) {
           return 'You skipped this prompt, which is completely fine!';
         }
         if (state.answers.q7 === 'A') {
-          return 'Why this works: Humans are wired to spot the difference between real connection and someone putting on a show. You immediately felt how a rustic, crumb-peeking cake reads as "take me as I am," while mirror glaze and gold leaf feel like working overtime to earn approval.';
+          return 'Humans are wired to spot the difference between real connection and someone putting on a show. You immediately felt how a rustic, crumb-peeking cake reads as "take me as I am," while mirror glaze and gold leaf feel like working overtime to impress.';
         }
-        return 'Why this works: Visual finish sends an instant social signal before anyone takes a bite. Your choice highlights how your brain weighs careful polish and presentation against raw, unedited honesty.';
+        return 'Visual polish sends an instant social signal before anyone takes a bite. Your choice highlights how your brain weighs careful presentation against raw, unedited honesty.';
       };
 
-      const layers = [
+      const cards = [
         {
-          title: 'Layer 1: Room Vibe & Color',
-          answered: Boolean(state.answers.q1),
-          matched: state.answers.q1 === 'B',
-          picks: `You picked: ${getAnswerDisplay('q1')}`,
-          story: getLayer1Story()
+          title: '1. How You Set Your Vibe & Boundaries',
+          answered: Boolean(state.answers.q1 || state.answers.q4 || state.answers.q6),
+          tag: 'Your Space & Energy',
+          picks: [
+            state.answers.q1 ? `Calm room: ${getAnswerDisplay('q1')}` : '',
+            state.answers.q4 ? `Boundary shape: ${getAnswerDisplay('q4')}` : '',
+            state.answers.q6 ? `Sharing energy: ${getAnswerDisplay('q6')}` : ''
+          ].filter(Boolean).join(' • ') || 'Skipped',
+          story: getVibeAndBoundariesStory()
         },
         {
-          title: 'Layer 2: Boundaries & Tone',
-          answered: Boolean(state.answers.q4 || state.answers.q5 || state.answers.q8),
-          matched: state.answers.q4 === 'B' && state.answers.q5 === 'B' && state.answers.q8 === 'B',
-          picks: `Boundary shape: ${getAnswerDisplay('q4')} • Guarded text: ${getAnswerDisplay('q5')}`,
-          story: getLayer2Story()
-        },
-        {
-          title: 'Layer 3: Stress vs. Tired Textures',
+          title: '2. How Your Body Resets Under Stress vs. Exhaustion',
           answered: Boolean(state.answers.q2 || state.answers.q3),
-          matched: state.answers.q2 === 'B' && state.answers.q3 === 'B',
-          picks: `When frustrated: ${getAnswerDisplay('q2')} • When exhausted: ${getAnswerDisplay('q3')}`,
-          story: getLayer3Story()
+          tag: 'Your Nervous System',
+          picks: [
+            state.answers.q2 ? `When frustrated: ${getAnswerDisplay('q2')}` : '',
+            state.answers.q3 ? `When exhausted: ${getAnswerDisplay('q3')}` : ''
+          ].filter(Boolean).join(' • ') || 'Skipped',
+          story: getTextureStory()
         },
         {
-          title: 'Layer 4: How You Share Your Energy',
-          answered: Boolean(state.answers.q6 || state.answers.q9),
-          matched: state.answers.q6 === 'A' && state.answers.q9 === 'B',
-          picks: `Energy placement: ${getAnswerDisplay('q6')} • Decisive slice: ${getAnswerDisplay('q9')}`,
-          story: getLayer4Story()
-        },
-        {
-          title: 'Layer 5: Real vs. Performative',
+          title: '3. What Feels Real vs. Performative to You',
           answered: Boolean(state.answers.q7),
-          matched: state.answers.q7 === 'A',
-          picks: `You picked: ${getAnswerDisplay('q7')}`,
-          story: getLayer5Story()
+          tag: 'Your Social Radar',
+          picks: state.answers.q7 ? `You picked: ${getAnswerDisplay('q7')}` : 'Skipped',
+          story: getHonestyStory()
         }
       ];
 
       resultsCard.innerHTML = `
         <div class="readout-banner">
-          <span>${state.webhookSent ? '&#10003; Saved to Dimple\'s research sheet (' + answeredCount + ' of 10 answered)!' : '&#10024; Your Personal Sensory Field Notes are ready!'}</span>
+          <span>${state.webhookSent ? '&#10003; Saved to Dimple\'s research notes (' + answeredCount + ' of 10 answered)!' : '&#10024; Your Personal Sensory Snapshot is ready!'}</span>
           <span>For: ${escapeHtml(payload.participantName)}</span>
         </div>
 
-        <h2 style="font-size: 1.65rem; margin-bottom: 10px;">Why your instincts chose what they chose</h2>
+        <h2 style="font-size: 1.65rem; margin-bottom: 10px;">What your gut reactions say about you</h2>
         <p style="color: var(--text-muted); margin-bottom: 18px; line-height: 1.6;">
-          When you're tired, stressed, or overwhelmed, finding the right words takes energy your brain doesn't have. Your senses react faster than your vocabulary, so the colors, textures, and shapes you naturally reach for are your nervous system's built-in shorthand for what helps you feel safe, steady, or understood.
+          When you're tired, stressed, or overwhelmed, finding the right words takes energy your brain doesn't have. Your senses react faster than your vocabulary, so the colors, shapes, and textures you naturally reach for are your body's built-in shorthand for what helps you feel safe, steady, or understood.
         </p>
 
         <div class="score-summary-card">
           <div>
-            <span class="q-eyebrow" style="margin-bottom: 8px;">Your Sensory Snapshot</span>
-            <h3 style="font-size: 1.2rem; margin-bottom: 6px;">There are no right or wrong answers here</h3>
+            <span class="q-eyebrow" style="margin-bottom: 8px;">No Right or Wrong Answers</span>
+            <h3 style="font-size: 1.2rem; margin-bottom: 6px;">You shared ${answeredCount} of 10 gut instincts</h3>
             <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.55;">
-              You shared <strong>${answeredCount} of 10</strong> gut reactions. Below is the "why" behind each choice, showing where your instincts mirror classic human sensory patterns and where your own brain takes a distinct creative route.
+              There is no score to pass here. Below is a plain-English look at <strong>why</strong> your brain gravitated toward the colors, textures, and shapes you picked.
             </p>
           </div>
           <div class="score-circle">
             <span class="score-big">${answeredCount}/10</span>
-            <span class="score-sub">Prompts</span>
+            <span class="score-sub">Answered</span>
           </div>
         </div>
 
         ${hasQ10 ? `
           <div class="q10-showcase">
-            <span class="live-preview-label" style="color: var(--accent-lavender-dark);">Your Week on a Plate (Question 10)</span>
+            <span class="live-preview-label" style="color: var(--accent-lavender-dark);">Your Week on a Plate</span>
             <p class="live-preview-sentence" style="margin-bottom: 10px;">
               "My week's <strong>${escapeHtml(q10Parts.emotionVal || 'mood')}</strong> feels like a <strong>${escapeHtml(q10Parts.colorVal || 'signature')}</strong>, <strong>${escapeHtml(q10Parts.flavorVal || 'custom')}</strong> dessert with a <strong>${escapeHtml(q10Parts.textureVal || 'distinct')}</strong> bite."
             </p>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">
-              <strong>Why this fits:</strong> Instead of forcing yourself to explain how this week felt in a long paragraph, your brain translated an invisible mood into physical proof, using color to show emotional temperature, aroma to capture the lingering feeling, and bite texture to show how much effort you actually have in the tank right now.
+              <strong>Why this fits:</strong> Instead of forcing yourself to explain how this week felt in a long paragraph, your brain translated an invisible mood into physical proof, using color for emotional temperature, aroma for the lingering mood, and bite texture for how much energy you actually have left in the tank.
             </p>
           </div>
         ` : ''}
 
-        <h3 style="font-size: 1.25rem; margin-bottom: 6px;">The "Why" Behind Your 5 Layers</h3>
+        <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Why You Picked What You Picked</h3>
         <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
-          Here is what each of your picks reveals about how your nervous system handles calm, boundaries, stress, and honesty:
+          Here is what your choices reveal about how you recharge, set boundaries, and connect:
         </p>
 
-        ${layers.map(layer => `
-          <div class="layer-walkthrough-item ${layer.matched ? '' : 'personal-twist'}">
+        ${cards.map(card => `
+          <div class="layer-walkthrough-item">
             <div class="layer-head">
-              <span class="layer-name">${escapeHtml(layer.title)}</span>
-              <span class="layer-tag">${!layer.answered ? 'Skipped' : (layer.matched ? 'Classic Instinct' : 'Your Own Twist')}</span>
+              <span class="layer-name">${escapeHtml(card.title)}</span>
+              <span class="layer-tag">${card.answered ? escapeHtml(card.tag) : 'Skipped'}</span>
             </div>
-            <div class="layer-picks">${escapeHtml(layer.picks)}</div>
-            <p class="layer-story">${escapeHtml(layer.story)}</p>
+            <div class="layer-picks">${escapeHtml(card.picks)}</div>
+            <p class="layer-story">${escapeHtml(card.story)}</p>
           </div>
         `).join('')}
 
-        <div style="margin-top: 26px;">
+        <div class="q10-showcase" style="margin-top: 22px;">
+          <span class="live-preview-label" style="color: var(--accent-lavender-dark);">Why Dimple Is Collecting These Gut Reactions</span>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin: 8px 0 12px; line-height: 1.6;">
+            When people are overwhelmed, burned out, or trying to explain a complex feeling, spoken words often feel exhausting. I am researching whether everyday sensory instincts (like craving a crunch when frustrated or reaching for muted tones when tired) follow shared human patterns that can help us regulate stress and communicate without having to overexplain ourselves.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.55;">
+            Every answer and custom note you just shared helps test that idea in the real world. Want to experience how this comes to life with your hands?
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+            <a href="workshop.html" class="btn-primary" style="text-decoration: none; display: inline-block;">Explore McKinney Workshops</a>
+            <a href="shoppe.html" class="btn-secondary" style="text-decoration: none; display: inline-block;">See the Guided Journal</a>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
           <button type="button" id="resetSurveyBtn" class="btn-secondary" style="width: 100%;">
             Take Survey Again
           </button>
         </div>
       `;
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.getElementById('resetSurveyBtn').addEventListener('click', resetSurvey);
-    }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       document.getElementById('resetSurveyBtn').addEventListener('click', resetSurvey);
     }
